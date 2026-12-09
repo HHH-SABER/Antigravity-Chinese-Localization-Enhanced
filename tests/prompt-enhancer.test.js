@@ -1187,3 +1187,29 @@ test('Thought translation UI mounts pill, toggles 原文/译文 without mutating
   assert.equal(pill.textContent, '原文');
   assert.equal(translateCalls, 1);
 });
+
+test('Standalone inject-prompt-enhancer injects Prompt Enhancer & Thought Translator without DOM localization engine', () => {
+  const { applyPromptEnhancerOnly } = require('../scripts/inject-prompt-enhancer');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-pe-standalone-'));
+  try {
+    const tmpDist = path.join(tmpRoot, 'dist');
+    fs.mkdirSync(tmpDist, { recursive: true });
+    fs.writeFileSync(path.join(tmpDist, 'preload.js'), '"use strict";\nconst electron_1 = require("electron");\n', 'utf8');
+    fs.writeFileSync(path.join(tmpDist, 'ipcHandlers.js'), '"use strict";\nconst electron_1 = require("electron");\n', 'utf8');
+
+    applyPromptEnhancerOnly(tmpRoot);
+    applyPromptEnhancerOnly(tmpRoot);
+
+    const preload = fs.readFileSync(path.join(tmpDist, 'preload.js'), 'utf8');
+    const ipc = fs.readFileSync(path.join(tmpDist, 'ipcHandlers.js'), 'utf8');
+    assert.equal(preload.includes('\r'), false);
+    assert.equal(ipc.includes('\r'), false);
+    assert.equal(preload.includes('// Antigravity 2.0 Chinese Localization Engine'), false);
+    assert.equal(preload.split('// Antigravity Prompt Enhancer UI Start').length - 1, 1);
+    assert.equal(ipc.split('// Antigravity Prompt Enhancer IPC Start').length - 1, 1);
+    new vm.Script(preload, { filename: 'dist/preload.js' });
+    new vm.Script(ipc, { filename: 'dist/ipcHandlers.js' });
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});

@@ -18,6 +18,7 @@
     "now": "node localize.js --now",
     "restore": "node localize.js --auto-restore",
     "status": "node localize.js --check-status",
+    "enhancer:now": "node scripts/inject-prompt-enhancer.js --now",
     "build:ready": "node scripts/build-ready.js",
     "export:i18n": "node scripts/export-i18n-corpus.js",
     "test": "node tests/check-injection-syntax.js && node tests/prompt-enhancer.test.js",
