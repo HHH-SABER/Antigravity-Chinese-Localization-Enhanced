@@ -24,6 +24,9 @@
    - 在每条思考过程折叠按钮（如「思考了 4s」）旁挂载 **`译`** 按钮，调用已配置模型将英文思考链实时翻译为简体中文；
    - 使用安全纯 DOM Markdown 渲染（零 `innerHTML`），完整保留代码块、行内代码、路径、符号名与列表，并可随时点击 **`原文` / `译文`** 秒切；
    - 支持在 ✨ 设置面板勾选 **「自动翻译展开的思考过程」**，展开完成的英文思考链将自动静默翻译并缓存（中文内容自动跳过）。
+5. **内置中文协作规则模板（`rules/AGENTS.md`）**
+   - 内置面向 Antigravity 的全局协作与进度汇报规则模板（简体中文、第一人称队友口吻、每轮工具调用同步汇报、分阶段聚焦重点、大任务切片推进）；
+   - 双击 **`一键安装协作规则(AGENTS.md).bat`**（或执行 `npm run rules:install`）即可写入 `~/.gemini/config/AGENTS.md`，写入前如发现已有不同规则会自动生成带时间戳的 `.bak` 备份（可用 `npm run rules:restore` 一键还原）。
 
 ---
 
@@ -83,6 +86,10 @@ npm test
 
 # 运行核心词典与 DOM 免疫测试
 npm run test:i18n
+
+# 安装 / 还原全局协作规则 (AGENTS.md)
+npm run rules:install
+npm run rules:restore
 ```
 
 ---

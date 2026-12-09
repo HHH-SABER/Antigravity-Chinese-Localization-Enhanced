@@ -4,6 +4,15 @@
 
 ---
 
+<a id="v2390-rules-2026-12-10"></a>
+## v2.39.0+ (2026-12-10) — 新增全局中文协作规则模板 `rules/AGENTS.md` 与自动备份安装脚本
+
+- 新增 `rules/AGENTS.md`（`# Collaborative Execution & Progress Updates`），规范 Agent 全程使用简体中文、自然第一人称口吻、每轮工具调用同步汇报、大任务切片执行与分阶段聚焦汇报。
+- 新增跨平台脚本 `scripts/install-agent-rules.js`（`npm run rules:install` / `npm run rules:restore`）与 Windows 一键脚本 `一键安装协作规则(AGENTS.md).bat`（兼容无 Node.js 环境），安装前自动为已有不同 `AGENTS.md` 生成带时间戳备份 `AGENTS.md.bak.*`。
+- 新增单元测试 `tests/agent-rules.test.js` 并纳入 `npm test`。
+
+---
+
 <a id="v2390-2026-12-08"></a>
 ## v2.39.0 (2026-12-08) — 全面适配官方 2.39.0 大版本：会话派生、新版置顶侧栏、Settings Search 中文联想、个人 Gemini API 密钥、合并权限预设、5 小时滚动限流、全界面防误译与 Material 3 控制中心
 

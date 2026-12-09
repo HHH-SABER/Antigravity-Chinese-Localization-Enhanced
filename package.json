@@ -19,9 +19,11 @@
     "restore": "node localize.js --auto-restore",
     "status": "node localize.js --check-status",
     "enhancer:now": "node scripts/inject-prompt-enhancer.js --now",
+    "rules:install": "node scripts/install-agent-rules.js",
+    "rules:restore": "node scripts/install-agent-rules.js --restore",
     "build:ready": "node scripts/build-ready.js",
     "export:i18n": "node scripts/export-i18n-corpus.js",
-    "test": "node tests/check-injection-syntax.js && node tests/prompt-enhancer.test.js",
+    "test": "node tests/check-injection-syntax.js && node tests/prompt-enhancer.test.js && node tests/agent-rules.test.js",
     "test:i18n": "node tests/ticket-01-translation.test.js && node tests/ticket-02-dom-skip.test.js && node tests/ticket-58-chat-markdown-skip.test.js"
   }
 }
