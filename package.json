@@ -1,0 +1,26 @@
+{
+  "name": "antigravity-chinese-localization-enhanced",
+  "version": "2.39.0",
+  "private": true,
+  "description": "Clean-room MIT Chinese localization patch, Prompt Enhancer, and AI Thought Translator for Google Antigravity (v2.39.0+)",
+  "main": "localize.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced.git"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "start": "node localize.js",
+    "apply": "node localize.js --apply-only",
+    "now": "node localize.js --now",
+    "restore": "node localize.js --auto-restore",
+    "status": "node localize.js --check-status",
+    "build:ready": "node scripts/build-ready.js",
+    "export:i18n": "node scripts/export-i18n-corpus.js",
+    "test": "node tests/check-injection-syntax.js && node tests/prompt-enhancer.test.js",
+    "test:i18n": "node tests/ticket-01-translation.test.js && node tests/ticket-02-dom-skip.test.js && node tests/ticket-58-chat-markdown-skip.test.js"
+  }
+}

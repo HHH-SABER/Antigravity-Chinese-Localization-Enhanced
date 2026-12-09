@@ -1,0 +1,24 @@
+# Strictly exclude Google Antigravity proprietary/extracted files and built archives
+extracted/
+app.asar.ready
+*.asar
+*.asar.*
+*.orig
+*.bak
+*.zip
+backup/
+backups/
+downloads/
+.build-ready-*/
+release-assets/
+
+# Dependencies & runtime logs
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# User secrets, API keys & local config
+agy-prompt-enhancer.json
+.env
+.env.*

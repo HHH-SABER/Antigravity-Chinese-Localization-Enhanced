@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Antigravity 汉化</title>
+<meta name="localizer-csrf" content="__LOCALIZER_CSRF_TOKEN__">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #F8FAFD;
+  --sheet: #FFFFFF;
+  --tonal: #F0F4F9;
+  --hover: #E9EEF6;
+  --rail-pill: #C2E7FF;
+  --on-rail-pill: #001D35;
+  --ink: #1F1F1F;
+  --ink-2: #444746;
+  --ink-3: #747775;
+  --line: rgba(31, 31, 31, .09);
+  --line-2: rgba(31, 31, 31, .18);
+  --blue: #0B57D0;
+  --blue-2: #0842A0;
+  --on-blue: #FFFFFF;
+  --blue-soft: #D3E3FD;
+  --on-blue-soft: #041E49;
+  --blue-border: rgba(11, 87, 208, .28);
+  --blue-shadow: rgba(11, 87, 208, .26);
+  --info-bg: #E8F0FE;
+  --green: #146C2E;
+  --on-green: #FFFFFF;
+  --green-soft: #E6F4EA;
+  --on-green-soft: #072711;
+  --amber: #B06000;
+  --amber-soft: #FEF7E0;
+  --on-amber-soft: #3D2200;
+  --amber-border: rgba(176, 96, 0, .18);
+  --red: #B3261E;
+  --red-soft: #FCE8E6;
+  --inv-bg: #303030;
+  --inv-ink: #F2F2F2;
+  --inv-link: #A8C7FA;
+  --scrim: rgba(0, 0, 0, .42);
+  --sh-sm: 0 1px 2px rgba(60, 64, 67, .08), 0 1px 3px 1px rgba(60, 64, 67, .04);
+  --sh-md: 0 4px 16px rgba(60, 64, 67, .08), 0 1px 3px rgba(60, 64, 67, .06);
+  --ease: cubic-bezier(.2, 0, 0, 1);
+  --spring: cubic-bezier(.34, 1.4, .64, 1);
+  --gb: #4285F4; --gr: #EA4335; --gy: #FBBC04; --gg: #34A853;
+}
+:root[data-theme="dark"], body.dark {
+  color-scheme: dark;
+  --bg: #131314;
+  --sheet: #1E1F20;
+  --tonal: #282A2C;
+  --hover: #333537;
+  --rail-pill: #004A77;
+  --on-rail-pill: #C2E7FF;
+  --ink: #E3E3E3;
+  --ink-2: #C4C7C5;
+  --ink-3: #8E918F;
+  --line: rgba(255, 255, 255, .09);
+  --line-2: rgba(255, 255, 255, .2);
+  --blue: #A8C7FA;
+  --blue-2: #C2D7FC;
+  --on-blue: #062E6F;
+  --blue-soft: #0842A0;
+  --on-blue-soft: #D3E3FD;
+  --blue-border: rgba(168, 199, 250, .34);
+  --blue-shadow: rgba(0, 0, 0, .45);
+  --info-bg: rgba(168, 199, 250, .12);
+  --green: #6DD58C;
+  --on-green: #072711;
+  --green-soft: #103A20;
+  --on-green-soft: #C4EED0;
+  --amber: #FDD663;
+  --amber-soft: #3B2906;
+  --on-amber-soft: #FFEFC9;
+  --amber-border: rgba(253, 214, 99, .26);
+  --red: #F2B8B5;
+  --red-soft: #4A1917;
+  --inv-bg: #E3E3E3;
+  --inv-ink: #1F1F1F;
+  --inv-link: #0B57D0;
+  --scrim: rgba(0, 0, 0, .62);
+  --sh-sm: none;
+  --sh-md: 0 8px 28px rgba(0, 0, 0, .38);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+  font-family: "Google Sans Text", "Google Sans", Roboto, "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  transition: background-color .25s var(--ease), color .25s var(--ease);
+}
+button, input { font: inherit; color: inherit; }
+svg.ic { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; display: block; }
+svg.ic.sm { width: 16px; height: 16px; }
+code.mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; word-break: break-all; }
+
+/* Sticky Top App Bar */
+.topbar-wrap {
+  position: sticky; top: 0; z-index: 20; background: var(--bg);
+  transition: background-color .25s var(--ease);
+}
+.topbar {
+  height: 64px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  max-width: 1240px; margin: 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 12px; background: var(--sheet);
+  border: 1px solid var(--line); box-shadow: var(--sh-sm); flex-shrink: 0;
+  display: grid; place-items: center; transition: transform .35s var(--spring);
+}
+.brand:hover .brand-mark { transform: rotate(15deg) scale(1.06); }
+.brand h1 { margin: 0; font-size: 18px; font-weight: 400; letter-spacing: -.2px; white-space: nowrap; }
+.brand-ver {
+  font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 999px;
+  background: var(--tonal); color: var(--ink-2); white-space: nowrap;
+}
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.top-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+  border-radius: 999px; background: var(--sheet); border: 1px solid var(--line);
+  font-size: 12px; font-weight: 500; color: var(--ink-2); white-space: nowrap;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--gg);
+  box-shadow: 0 0 0 0 rgba(52, 168, 83, .55); animation: pulseDot 2.2s infinite; flex-shrink: 0;
+}
+.live-dot.idle { background: var(--ink-3); animation: none; }
+.live-dot.warn { background: var(--gy); animation: none; }
+.live-dot.err { background: var(--gr); animation: none; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent;
+  color: var(--ink-2); cursor: pointer; display: grid; place-items: center; position: relative; overflow: hidden;
+}
+.icon-btn svg { transition: transform .35s var(--spring); }
+.icon-btn.spin svg { animation: spin .75s var(--ease) infinite; }
+#theme-btn.flip svg { transform: rotate(180deg) scale(.85); }
+
+/* App Shell: Sticky 240px Left Rail + Rounded Workspace Sheet */
+.app-shell {
+  max-width: 1240px; margin: 0 auto; padding: 8px 20px 28px;
+  display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start;
+}
+.rail {
+  position: sticky; top: 72px; height: calc(100vh - 92px); max-height: calc(100vh - 92px);
+  display: flex; flex-direction: column; justify-content: space-between; padding-top: 4px;
+}
+.nav { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.nav-ind {
+  position: absolute; left: 0; top: 0; width: 100%; height: 48px; border-radius: 999px;
+  background: var(--rail-pill); pointer-events: none; z-index: 0;
+  transition: transform .3s var(--ease), width .3s var(--ease), height .3s var(--ease);
+}
+.nav button {
+  position: relative; z-index: 1; border: 0; background: transparent; cursor: pointer;
+  height: 48px; padding: 0 18px; border-radius: 999px; width: 100%;
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  font-size: 14px; font-weight: 500; color: var(--ink-2); transition: color .2s var(--ease);
+}
+.nav button[aria-selected="true"] { color: var(--on-rail-pill); }
+.nav .badge-dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.nav .badge-dot[hidden] { display: none; }
+
+.rail-card {
+  margin-top: 16px; padding: 14px; border-radius: 20px;
+  background: var(--sheet); border: 1px solid var(--line); box-shadow: var(--sh-sm);
+}
+.rail-card-top { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.rail-card-ver { display: block; font-size: 15px; font-weight: 500; color: var(--ink); margin: 4px 0 12px; }
+.rail-card-acts { display: flex; align-items: center; gap: 6px; }
+.rail-card .btn { flex: 1; min-width: 0; }
+.rail-card .btn-rail-stop {
+  width: 34px; height: 34px; padding: 0; flex: 0 0 34px;
+  border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--red-soft); color: var(--red);
+  display: inline-grid; place-items: center;
+  transition: transform .16s var(--ease), background-color .2s var(--ease);
+}
+.rail-card .btn-rail-stop:active { transform: scale(.96); }
+.rail-card .btn-rail-stop[hidden] { display: none; }
+.rail-card .btn-rail-stop[disabled] { opacity: .4; pointer-events: none; }
+
+/* Elevated Workspace Sheet */
+.sheet {
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 24px;
+  box-shadow: var(--sh-sm); padding: 28px 32px 24px; min-height: calc(100vh - 108px); min-width: 0;
+  display: flex; flex-direction: column;
+}
+
+/* Interactive Surface & Ripple */
+.sl { position: relative; overflow: hidden; }
+.sl::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: currentColor; opacity: 0; pointer-events: none; transition: opacity .15s ease;
+}
+.sl:hover::after { opacity: .07; }
+.sl:active::after { opacity: .12; }
+.sl:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.ripple {
+  position: absolute; border-radius: 50%; background: currentColor; opacity: .16;
+  transform: scale(0); animation: ripple .5s var(--ease) forwards; pointer-events: none;
+}
+
+/* Buttons */
+.btn {
+  height: 40px; padding: 0 20px; border-radius: 999px; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 14px; font-weight: 500; white-space: nowrap;
+  transition: transform .16s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease);
+}
+.btn:active { transform: scale(.98); }
+.btn.sm { height: 34px; padding: 0 14px; font-size: 13px; }
+.btn.filled { background: var(--blue); color: var(--on-blue); }
+.btn.filled:hover { background: var(--blue-2); box-shadow: 0 2px 8px var(--blue-shadow); }
+.btn.tonal { background: var(--blue-soft); color: var(--on-blue-soft); }
+.btn.outlined { background: transparent; color: var(--blue); border: 1px solid var(--line-2); }
+.btn.text { background: transparent; color: var(--blue); padding: 0 12px; }
+.btn[disabled] { opacity: .4; pointer-events: none; }
+.loader-ring {
+  width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; display: inline-block; animation: spin .75s linear infinite;
+}
+
+/* Views & Stagger */
+.view { display: none; }
+.view.active { display: block; margin-bottom: 24px; }
+body.anim-ready .view.active { animation: viewIn .26s var(--ease) both; }
+body.anim-ready .view.active .stagger { animation: rise .34s var(--ease) both; }
+body.anim-ready .view.active .stagger:nth-child(2) { animation-delay: 40ms; }
+body.anim-ready .view.active .stagger:nth-child(3) { animation-delay: 80ms; }
+
+/* ===== VIEW 1: OVERVIEW ===== */
+.hero {
+  position: relative; overflow: hidden; border-radius: 24px; padding: 28px;
+  background: linear-gradient(135deg, rgba(52, 168, 83, .08) 0%, var(--tonal) 55%);
+  border: 1px solid var(--line); transition: background .35s var(--ease);
+}
+.hero[data-tone="update"], .hero[data-tone="busy"] {
+  background: linear-gradient(135deg, rgba(66, 133, 244, .11) 0%, var(--tonal) 58%);
+}
+.hero[data-tone="warn"] {
+  background: linear-gradient(135deg, rgba(251, 188, 4, .13) 0%, var(--tonal) 58%);
+}
+.hero[data-tone="error"] {
+  background: linear-gradient(135deg, rgba(234, 67, 53, .11) 0%, var(--tonal) 58%);
+}
+.hero-grid { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center; }
+
+.emblem { position: relative; width: 88px; height: 88px; display: grid; place-items: center; flex-shrink: 0; }
+.emblem-ring { position: absolute; inset: 0; width: 88px; height: 88px; transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: var(--line); stroke-width: 3; }
+.ring-orbit {
+  fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 40 220; opacity: .6; transform-origin: 44px 44px;
+  animation: orbit 7s linear infinite; transition: stroke .3s var(--ease), opacity .25s ease;
+}
+.hero[data-tone="update"] .ring-orbit { stroke: var(--gb); opacity: .8; }
+.hero[data-tone="warn"] .ring-orbit { stroke: var(--amber); opacity: .8; }
+.hero[data-tone="error"] .ring-orbit { stroke: var(--red); opacity: .8; }
+.hero[data-tone="busy"] .ring-orbit { opacity: 0; }
+.ring-prog {
+  fill: none; stroke: var(--blue); stroke-width: 3.5; stroke-linecap: round;
+  stroke-dasharray: 252; stroke-dashoffset: 252; opacity: 0;
+  transition: stroke-dashoffset .22s linear, opacity .2s ease;
+}
+.hero[data-tone="busy"] .ring-prog { opacity: 1; }
+.emblem-core {
+  width: 60px; height: 60px; border-radius: 50%; background: var(--green-soft); color: var(--green);
+  display: grid; place-items: center; transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.hero[data-tone="update"] .emblem-core, .hero[data-tone="busy"] .emblem-core { background: var(--blue-soft); color: var(--blue); }
+.hero[data-tone="warn"] .emblem-core { background: var(--amber-soft); color: var(--amber); }
+.hero[data-tone="error"] .emblem-core { background: var(--red-soft); color: var(--red); }
+.emblem-core svg { width: 28px; height: 28px; }
+.check-path { fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 32; }
+.check-path.draw { animation: drawCheck .45s var(--ease) both; }
+.hero[data-tone="busy"] .emblem-core svg { animation: bob 1.1s ease-in-out infinite; }
+.emblem-pulse {
+  position: absolute; inset: 8px; border-radius: 50%; border: 2px solid var(--amber); opacity: 0; pointer-events: none;
+}
+.hero[data-tone="warn"] .emblem-pulse { animation: halo 2.3s var(--ease) infinite; }
+.hero[data-tone="update"] .emblem-pulse { border-color: var(--gb); animation: halo 2.3s var(--ease) infinite; }
+
+.sparks { position: absolute; inset: -12px; pointer-events: none; }
+.sparks span {
+  position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 50%;
+  opacity: 0; transform: translate(-50%, -50%) scale(0);
+}
+.sparks.pop span { animation: spark .72s var(--ease) forwards; }
+.sparks span:nth-child(1) { background: var(--gb); --tx: 0px; --ty: -52px; }
+.sparks span:nth-child(2) { background: var(--gr); --tx: 37px; --ty: -37px; }
+.sparks span:nth-child(3) { background: var(--gy); --tx: 52px; --ty: 0px; }
+.sparks span:nth-child(4) { background: var(--gg); --tx: 37px; --ty: 37px; }
+.sparks span:nth-child(5) { background: var(--gb); --tx: 0px; --ty: 52px; }
+.sparks span:nth-child(6) { background: var(--gr); --tx: -37px; --ty: 37px; }
+.sparks span:nth-child(7) { background: var(--gy); --tx: -52px; --ty: 0px; }
+.sparks span:nth-child(8) { background: var(--gg); --tx: -37px; --ty: -37px; }
+
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  background: var(--sheet); border: 1px solid var(--line); font-size: 12px; font-weight: 500; color: var(--ink-2);
+  margin-bottom: 8px;
+}
+.hero-title { margin: 0 0 6px; font-size: 26px; line-height: 1.25; font-weight: 400; letter-spacing: -.3px; }
+.hero-desc { margin: 0; font-size: 14px; color: var(--ink-2); }
+.hero-actions { margin-top: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.integrity-box {
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 18px;
+  padding: 12px 16px; min-width: 186px; display: flex; flex-direction: column; gap: 6px;
+}
+.int-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; }
+.int-row span { color: var(--ink-3); }
+.int-row strong { font-weight: 500; color: var(--ink); }
+.int-row strong.ok { color: var(--green); }
+.int-row strong.warn { color: var(--amber); }
+
+/* Contextual Update Banner */
+.update-banner {
+  margin-top: 12px; padding: 14px 18px; border-radius: 18px;
+  background: var(--amber-soft); color: var(--on-amber-soft); border: 1px solid var(--amber-border);
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.update-banner[hidden] { display: none; }
+.ub-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.ub-title { display: block; font-size: 14px; font-weight: 500; }
+.ub-desc { display: block; font-size: 12px; opacity: .88; }
+
+/* 3-stage install stepper */
+.install-flow {
+  margin-top: 18px; padding: 16px 18px; border-radius: 18px;
+  background: var(--sheet); border: 1px solid var(--line); animation: rise .28s var(--ease) both;
+}
+.install-flow[hidden] { display: none; }
+.flow-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; margin-bottom: 8px; }
+.flow-top strong { font-weight: 500; }
+.flow-top span { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.bar-track { height: 6px; border-radius: 999px; background: var(--hover); overflow: hidden; }
+.bar-fill {
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--gb), var(--gr), var(--gy), var(--gg), var(--gb));
+  background-size: 220% 100%; animation: shimmer 2s linear infinite; transition: width .2s linear;
+}
+.bar-fill.indet { width: 45%; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.step { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-3); }
+.step .dot {
+  width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line-2);
+  display: grid; place-items: center; font-size: 10px; flex-shrink: 0;
+}
+.step.active { color: var(--blue); font-weight: 500; }
+.step.active .dot { border-color: var(--blue); background: var(--blue-soft); }
+.step.done { color: var(--green); }
+.step.done .dot { border-color: var(--green); background: var(--green); color: var(--on-green); }
+.flow-err { margin: 10px 0 0; font-size: 12px; color: var(--red); }
+.flow-err[hidden] { display: none; }
+.flow-details { margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+.flow-details summary { cursor: pointer; color: var(--blue); font-weight: 500; user-select: none; }
+.flow-details p { margin: 6px 0 0; }
+.flow-acts { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* 3 Tonal Info Cards */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.tile {
+  background: var(--tonal); border: 1px solid transparent; border-radius: 20px;
+  padding: 18px 20px; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: transform .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.tile:hover { transform: translateY(-2px); background: var(--hover); border-color: var(--line); }
+.tile-top { display: flex; align-items: center; justify-content: space-between; color: var(--ink-3); font-size: 12px; }
+.tile-ic {
+  width: 34px; height: 34px; border-radius: 10px; background: var(--sheet);
+  color: var(--blue); display: grid; place-items: center; box-shadow: var(--sh-sm);
+}
+.tile-val { display: block; font-size: 17px; font-weight: 500; color: var(--ink); }
+.tile-sub { display: block; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Overview Lower 2-Column Dashboard Row */
+.home-lower { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-top: 14px; }
+.panel-card {
+  background: var(--tonal); border: 1px solid var(--line); border-radius: 20px;
+  padding: 18px 20px; display: flex; flex-direction: column; min-width: 0;
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.panel-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--ink); }
+.changelog-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.changelog-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+.changelog-list li::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+  margin-top: 7px; flex-shrink: 0; opacity: .75;
+}
+.panel-foot {
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-3);
+}
+.panel-foot a { color: var(--blue); text-decoration: none; font-weight: 500; }
+.quick-list { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.quick-row {
+  width: 100%; border: 0; background: var(--sheet); border-radius: 14px; padding: 10px 12px;
+  display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; min-width: 0;
+  transition: background-color .18s var(--ease), transform .16s var(--ease);
+}
+.quick-row:hover { background: var(--hover); }
+.quick-row[disabled] { opacity: .45; pointer-events: none; }
+.quick-row-ic {
+  width: 30px; height: 30px; border-radius: 9px; background: var(--tonal); color: var(--blue);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.quick-row.danger .quick-row-ic { color: var(--red); background: var(--red-soft); }
+.quick-row-txt { flex: 1; min-width: 0; }
+.quick-row-t { display: block; font-size: 13px; font-weight: 500; color: var(--ink); }
+.quick-row-d { display: block; font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.activity-dot { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; }
+.activity-dot span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ===== VIEW 2: RELEASES ===== */
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.sec-head h2 { margin: 0; font-size: 20px; font-weight: 400; letter-spacing: -.2px; }
+.chips { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.rel-search {
+  height: 32px; width: 196px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: var(--tonal); font-size: 12px; color: var(--ink);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.rel-search:focus { outline: none; border-color: var(--blue); background: var(--sheet); }
+.chip-btn {
+  height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2);
+  background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.chip-btn[aria-pressed="true"] { background: var(--blue-soft); color: var(--on-blue-soft); border-color: transparent; }
+
+.err-banner {
+  padding: 12px 16px; border-radius: 14px; background: var(--red-soft); color: var(--red);
+  font-size: 13px; margin-bottom: 12px;
+}
+.err-banner[hidden] { display: none; }
+.info-banner {
+  padding: 10px 14px; border-radius: 14px; background: var(--info-bg); color: var(--on-blue-soft);
+  border: 1px solid var(--blue-border); font-size: 12px; margin-bottom: 12px; line-height: 1.5;
+}
+.info-banner[hidden] { display: none; }
+.rel-empty { text-align: center; padding: 36px 16px; color: var(--ink-3); font-size: 13px; }
+.rel-more { margin-top: 14px; display: flex; justify-content: center; }
+
+.rel-list { display: flex; flex-direction: column; gap: 8px; }
+.rel-card {
+  background: var(--tonal); border: 1px solid transparent; border-radius: 18px; padding: 14px 18px;
+  transition: border-color .2s var(--ease), background-color .2s var(--ease);
+}
+.rel-card.featured { background: var(--sheet); border-color: var(--blue-border); box-shadow: var(--sh-sm); padding: 18px 20px; border-radius: 20px; }
+.rel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.rel-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rel-tag { font-size: 17px; font-weight: 500; }
+.pill { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+.pill.blue { background: var(--blue-soft); color: var(--on-blue-soft); }
+.pill.green { background: var(--green-soft); color: var(--on-green-soft); }
+.pill.warn { background: var(--amber-soft); color: var(--on-amber-soft); }
+.pill.err { background: var(--red-soft); color: var(--red); }
+.pill.neutral { background: var(--sheet); color: var(--ink-2); border: 1px solid var(--line); }
+.rel-meta { margin-top: 4px; font-size: 12px; color: var(--ink-3); display: flex; gap: 12px; flex-wrap: wrap; }
+.rel-meta .ok { color: var(--green); display: inline-flex; align-items: center; gap: 3px; }
+.rel-sum { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
+.rel-acts { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.rel-notes-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .26s var(--ease); }
+.rel-card.expanded .rel-notes-wrap { grid-template-rows: 1fr; }
+.rel-notes-wrap > div { overflow: hidden; }
+.rel-notes {
+  margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--sheet);
+  border: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--ink-2); white-space: pre-wrap; word-break: break-word;
+}
+.rel-foot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink-3); }
+.rel-foot a { color: var(--blue); text-decoration: none; font-weight: 500; }
+.link-btn {
+  border: 0; background: transparent; color: var(--blue); font-size: 12px; font-weight: 500; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 8px;
+}
+.link-btn .chev { transition: transform .25s var(--ease); }
+.rel-card.expanded .link-btn .chev { transform: rotate(180deg); }
+
+/* ===== VIEW 3: MAINTENANCE ===== */
+.sec-box { border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; margin-bottom: 14px; }
+.sec-box:last-child { margin-bottom: 0; }
+.sec-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.sec-h h3 { margin: 0; font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.health-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.health-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+  border-radius: 10px; background: var(--tonal); font-size: 12px; color: var(--ink-2);
+}
+.health-chip .d { width: 7px; height: 7px; border-radius: 50%; background: var(--gg); }
+.health-chip .d.amber { background: var(--gy); }
+.health-chip .d.red { background: var(--gr); }
+.path-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+.path-box {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px;
+  background: var(--tonal); font-family: ui-monospace, Consolas, monospace; font-size: 12px; min-width: 0;
+}
+.path-box span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.field-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+.field-row label { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; font-weight: 500; }
+.input-field {
+  width: 100%; height: 42px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 12px;
+  background: transparent; font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--ink);
+}
+.input-field:focus { outline: none; border: 2px solid var(--blue); padding: 0 13px; }
+.custom-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .24s var(--ease); }
+.custom-wrap.visible { grid-template-rows: 1fr; }
+.custom-wrap > div { overflow: hidden; }
+.tip-text { margin: 10px 0 0; font-size: 12px; color: var(--ink-3); }
+
+.tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tool-card {
+  border: 1px solid transparent; background: var(--tonal); border-radius: 18px;
+  padding: 15px 16px; text-align: left; cursor: pointer; display: flex; align-items: flex-start; gap: 12px;
+  transition: transform .18s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease);
+}
+.tool-card:hover { transform: translateY(-1px); background: var(--hover); border-color: var(--line); }
+.tool-card[disabled] { opacity: .45; pointer-events: none; }
+.tool-ic {
+  width: 36px; height: 36px; border-radius: 10px; background: var(--sheet); color: var(--blue);
+  display: grid; place-items: center; flex-shrink: 0; box-shadow: var(--sh-sm);
+}
+.tool-card.danger .tool-ic { color: var(--red); background: var(--red-soft); }
+.tool-card .t { display: block; font-size: 14px; font-weight: 500; color: var(--ink); }
+.tool-card .d { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+.console {
+  background: var(--tonal); border-radius: 14px; padding: 14px 16px; max-height: 200px; overflow: auto;
+  font-family: ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.75; color: var(--ink-2);
+}
+.console-line { white-space: pre-wrap; word-break: break-word; }
+.console-line.success { color: var(--green); }
+.console-line.error { color: var(--red); }
+.console-line.info { color: var(--blue); }
+
+/* Footer */
+.footer {
+  margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line);
+  text-align: center; font-size: 12px; color: var(--ink-3);
+  display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+}
+
+/* M3 Modal & Snackbar */
+.modal-bg {
+  position: fixed; inset: 0; background: var(--scrim); backdrop-filter: blur(4px);
+  display: grid; place-items: center; padding: 20px; z-index: 40;
+  opacity: 0; pointer-events: none; transition: opacity .2s var(--ease);
+}
+.modal-bg.active { opacity: 1; pointer-events: auto; }
+.modal {
+  width: 100%; max-width: 420px; background: var(--sheet); border-radius: 28px;
+  padding: 24px; box-shadow: var(--sh-md);
+  transform: scale(.92) translateY(8px); transition: transform .24s var(--spring);
+}
+.modal-bg.active .modal { transform: scale(1) translateY(0); }
+.modal h4 { margin: 0 0 8px; font-size: 20px; font-weight: 400; }
+.modal p { margin: 0 0 22px; font-size: 13px; color: var(--ink-2); line-height: 1.65; white-space: pre-wrap; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.snack {
+  position: fixed; left: 50%; bottom: 24px; z-index: 50;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  min-width: min(280px, calc(100vw - 32px)); max-width: calc(100vw - 32px); padding: 12px 10px 12px 16px;
+  border-radius: 12px; background: var(--inv-bg); color: var(--inv-ink); box-shadow: var(--sh-md);
+  display: flex; align-items: center; gap: 10px; transition: transform .26s var(--spring), opacity .2s ease;
+}
+.snack.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.snack-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--inv-link); }
+.snack[data-type="success"] .snack-dot { background: var(--gg); }
+.snack[data-type="warning"] .snack-dot { background: var(--gy); }
+.snack[data-type="error"] .snack-dot { background: var(--gr); }
+.snack span:not(.snack-dot) { flex: 1; font-size: 13px; }
+.snack button { border: 0; background: transparent; color: var(--inv-link); font-weight: 500; cursor: pointer; padding: 6px 10px; border-radius: 8px; flex-shrink: 0; }
+
+@keyframes viewIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@keyframes shimmer { from { background-position: 220% 0; } to { background-position: -220% 0; } }
+@keyframes ripple { to { transform: scale(2.8); opacity: 0; } }
+@keyframes drawCheck { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+@keyframes halo { 0% { transform: scale(.92); opacity: .55; } 70%, 100% { transform: scale(1.22); opacity: 0; } }
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(52, 168, 83, .55); }
+  70% { box-shadow: 0 0 0 7px rgba(52, 168, 83, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 168, 83, 0); }
+}
+@keyframes spark {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(.4); }
+  65% { opacity: 1; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx) * 1.15), calc(-50% + var(--ty) * 1.15)) scale(0); }
+}
+
+@media (max-width: 859px) {
+  .topbar { padding: 0 16px; }
+  .top-chip { display: none; }
+  .app-shell { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 6px 12px 28px; }
+  .rail { position: static; height: auto; max-height: none; padding-top: 0; align-items: center; min-width: 0; }
+  .rail-card { display: none; }
+  .nav {
+    flex-direction: row; background: var(--tonal); padding: 4px; border-radius: 999px;
+    border: 1px solid var(--line); width: auto; max-width: 100%;
+  }
+  .nav-ind { top: 4px; left: 4px; height: 36px; width: auto; background: var(--sheet); box-shadow: var(--sh-sm); }
+  .nav button { width: auto; height: 36px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
+  .nav button[aria-selected="true"] { color: var(--ink); }
+  .nav button svg { display: none; }
+  .sheet { padding: 20px 16px 24px; border-radius: 22px; min-height: 0; }
+  .hero { padding: 22px 18px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); text-align: center; gap: 14px; }
+  .hero-grid > * { min-width: 0; }
+  .emblem { margin: 0 auto; }
+  .hero-actions { justify-content: center; flex-direction: column; }
+  .hero-actions .btn { flex: none; width: 100%; }
+  .integrity-box { width: 100%; min-width: 0; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .bento, .tools-grid, .home-lower { grid-template-columns: minmax(0, 1fr); }
+  .tile, .rel-card, .sec-box, .panel-card { min-width: 0; }
+  .rel-search { width: 100%; }
+  .path-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .brand-ver { display: none; } }
+@media (max-width: 400px) { .nav button { padding: 0 10px; font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+<script>
+(function () {
+  // Every page load follows the OS appearance. Manual toggles are never persisted.
+  try { localStorage.removeItem('localizer_theme_mode'); } catch (_) {}
+  var isDark = false;
+  try { isDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (_) {}
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+})();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+  <symbol id="i-pkg" viewBox="0 0 24 24"><path d="M20 6h-3V4c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM9 4h6v2H9V4zm11 15H4V8h16v11z"/></symbol>
+  <symbol id="i-build" viewBox="0 0 24 24"><path d="m22.7 19-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm14-9h-4V3H9v8H5l7 7 7-7z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+  <symbol id="i-dark" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 0 1-7.54-7.54c-.44-.06-.9-.1-1.36-.1z"/></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM5.99 4.58a1 1 0 1 0-1.41 1.41l1.06 1.06a1 1 0 1 0 1.41-1.41L5.99 4.58zm12.37 12.37a1 1 0 1 0-1.41 1.41l1.06 1.06a1 1 0 1 0 1.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 1 0-1.41-1.41l-1.06 1.06a1 1 0 1 0 1.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 1 0-1.41-1.41l-1.06 1.06a1 1 0 1 0 1.41 1.41l1.06-1.06z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.95 8.95 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 0 1-4.9-1.69L18.31 7.1A8 8 0 0 1 12 20zm-6.31-3.1A8 8 0 0 1 16.9 5.69L5.69 16.9z"/></symbol>
+  <symbol id="i-clean" viewBox="0 0 24 24"><path d="M19 8l-4 4h3a6 6 0 0 1-8.8 5.3l-1.46 1.46A8 8 0 0 0 20 12h3l-4-4zM6 12a6 6 0 0 1 8.8-5.3l1.46-1.46A8 8 0 0 0 4 12H1l4 4 4-4H6z"/></symbol>
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2zm1 16h-2v-2h2v2zm0-4h-2v-4h2v4z"/></symbol>
+</svg>
+
+<div class="topbar-wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20">
+          <defs><linearGradient id="g-star" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"/><stop offset=".55" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs>
+          <path fill="url(#g-star)" d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/>
+        </svg>
+      </div>
+      <h1>Antigravity 汉化</h1>
+      <span class="brand-ver" id="version-display">控制中心 v2.39.0</span>
+    </div>
+    <div class="top-actions">
+      <span class="top-chip"><span class="live-dot" id="top-dot"></span><span id="top-status">正在连接控制中心…</span></span>
+      <button class="icon-btn sl" id="theme-btn" type="button" onclick="toggleTheme()" title="切换为深色模式" aria-label="切换为深色模式" aria-pressed="false"><svg class="ic"><use href="#i-dark" id="theme-ic"/></svg></button>
+    </div>
+  </header>
+</div>
+
+<div class="app-shell">
+  <aside class="rail">
+    <nav class="nav" role="tablist" aria-label="主导航">
+      <div class="nav-ind" id="nav-ind"></div>
+      <button role="tab" data-tab="home" aria-selected="true"><svg class="ic"><use href="#i-home"/></svg><span>首页概览</span></button>
+      <button role="tab" data-tab="releases" aria-selected="false"><svg class="ic"><use href="#i-pkg"/></svg><span>版本与补丁</span><span class="badge-dot" id="nav-dot" hidden></span></button>
+      <button role="tab" data-tab="tools" aria-selected="false"><svg class="ic"><use href="#i-build"/></svg><span>系统与维护</span></button>
+    </nav>
+
+    <div class="rail-card">
+      <div class="rail-card-top"><span class="live-dot idle" id="rail-dot"></span><span id="rail-state">正在检测客户端…</span></div>
+      <span class="rail-card-ver" id="rail-ver">Antigravity</span>
+      <div class="rail-card-acts">
+        <button class="btn tonal sm sl" id="btn-launch" type="button" onclick="launch()"><svg class="ic sm"><use href="#i-play" id="btn-launch-ic"/></svg><span id="btn-launch-txt">启动客户端</span></button>
+        <button class="btn-rail-stop sl" id="btn-rail-stop" type="button" onclick="killProcesses()" title="关闭运行中的客户端及后台进程" aria-label="关闭客户端" hidden><svg class="ic sm"><use href="#i-stop"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="sheet">
+    <!-- VIEW 1: OVERVIEW -->
+    <section class="view active" id="view-home" role="tabpanel">
+      <div class="hero stagger" id="hero" data-tone="ok">
+        <div class="hero-grid">
+          <div class="emblem">
+            <div class="emblem-pulse"></div>
+            <div class="sparks" id="sparks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <svg class="emblem-ring" viewBox="0 0 88 88">
+              <circle class="ring-track" cx="44" cy="44" r="40"/>
+              <circle class="ring-orbit" cx="44" cy="44" r="40"/>
+              <circle class="ring-prog" id="ring-prog" cx="44" cy="44" r="40"/>
+            </svg>
+            <div class="emblem-core" id="emblem-core">
+              <svg viewBox="0 0 24 24"><path class="check-path" d="M5 12.5 9.8 17 19 7.5"/></svg>
+            </div>
+          </div>
+
+          <div>
+            <div class="hero-pill"><span class="live-dot idle" id="hero-dot"></span><span id="hero-pill-txt">正在连接控制中心…</span></div>
+            <h2 class="hero-title" id="hero-title">正在检测客户端状态</h2>
+            <p class="hero-desc" id="hero-desc">正在读取当前安装版本、汉化状态与原版备份信息…</p>
+            <div class="hero-actions" id="hero-actions">
+              <button class="btn filled sl" id="hero-primary-btn" disabled><svg class="ic sm"><use href="#i-play"/></svg>启动 Antigravity</button>
+              <button class="btn outlined sl" data-go="releases">查看版本列表</button>
+            </div>
+          </div>
+
+          <div class="integrity-box">
+            <div class="int-row"><span>客户端</span><strong id="int-client">检测中…</strong></div>
+            <div class="int-row"><span>汉化状态</span><strong id="int-loc">检测中…</strong></div>
+            <div class="int-row"><span>原版备份</span><strong id="int-bak">检测中…</strong></div>
+          </div>
+        </div>
+
+        <div class="install-flow" id="install-flow" hidden>
+          <div class="flow-top"><strong id="flow-title">正在准备…</strong><span id="flow-stat">0%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+          <div class="steps">
+            <div class="step" id="st-1"><span class="dot">1</span>下载汉化包</div>
+            <div class="step" id="st-2"><span class="dot">2</span>SHA-256 校验</div>
+            <div class="step" id="st-3"><span class="dot">3</span>安全替换归档</div>
+          </div>
+          <p class="flow-err" id="flow-err" hidden></p>
+          <details class="flow-details" id="flow-details" hidden>
+            <summary>查看技术详情与校验信息</summary>
+            <p id="flow-verify"></p>
+            <p id="flow-hash"></p>
+            <p id="flow-path"></p>
+            <p id="flow-backup"></p>
+          </details>
+          <div class="flow-acts">
+            <button class="btn tonal sm sl" id="btn-install-cached" type="button" onclick="installDownloadedRelease()" hidden>安装已下载版本</button>
+            <button class="btn text sm sl" id="btn-progress-refresh" type="button" onclick="readReleaseDownload()" hidden>刷新进度</button>
+            <button class="btn text sm sl" id="btn-flow-dismiss" type="button" onclick="dismissInstallFlow()" hidden>关闭</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="update-banner stagger" id="update-banner" hidden>
+        <div class="ub-left">
+          <svg class="ic"><use href="#i-warn"/></svg>
+          <div>
+            <span class="ub-title" id="update-banner-title">检测到客户端处于原版状态</span>
+            <span class="ub-desc" id="update-banner-desc">本地已具备兼容补丁，可一键安全恢复汉化。</span>
+          </div>
+        </div>
+        <button class="btn tonal sm sl" id="btn-auto-restore" onclick="triggerAutoRestore()">立即恢复</button>
+      </div>
+
+      <div class="bento stagger">
+        <button class="tile sl" data-go="releases" data-filter="all">
+          <div class="tile-top"><span>可用最新版本</span><svg class="ic sm"><use href="#i-arrow"/></svg></div>
+          <div class="tile-ic"><svg class="ic"><use href="#i-pkg"/></svg></div>
+          <div>
+            <span class="tile-val" id="b-ver">正在获取…</span>
+            <span class="tile-sub" id="b-ver-sub">点击浏览全部发布版本</span>
+          </div>
+        </button>
+
+        <button class="tile sl" data-go="releases" data-filter="cached">
+          <div class="tile-top"><span>本地缓存</span><svg class="ic sm"><use href="#i-arrow"/></svg></div>
+          <div class="tile-ic"><svg class="ic"><use href="#i-shield"/></svg></div>
+          <div>
+            <span class="tile-val" id="b-cache">正在读取…</span>
+            <span class="tile-sub">SHA-256 校验 · 相同内容自动复用</span>
+          </div>
+        </button>
+
+        <button class="tile sl" data-go="tools">
+          <div class="tile-top"><span>安装位置与备份</span><svg class="ic sm"><use href="#i-arrow"/></svg></div>
+          <div class="tile-ic"><svg class="ic"><use href="#i-folder"/></svg></div>
+          <div>
+            <span class="tile-val" id="b-target">正在检测…</span>
+            <span class="tile-sub" id="b-target-sub">查看安装路径与原版备份</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="home-lower stagger">
+        <div class="panel-card">
+          <div class="panel-head">
+            <span class="panel-title">最新更新摘要 <span class="pill blue" id="summary-tag">获取中</span></span>
+            <button class="btn text sm sl" data-go="releases" data-filter="all">全部版本 →</button>
+          </div>
+          <ul class="changelog-list" id="summary-list">
+            <li>正在从 GitHub 读取最新版本更新说明…</li>
+          </ul>
+          <div class="panel-foot">
+            <span id="summary-meta">等待加载…</span>
+            <a id="summary-link" target="_blank" rel="noopener noreferrer" hidden>GitHub Release ↗</a>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <span class="panel-title">快捷维护</span>
+            <button class="btn text sm sl" data-go="tools">更多 →</button>
+          </div>
+          <div class="quick-list">
+            <button class="quick-row sl" id="quick-detect" onclick="manualDetectPath()">
+              <span class="quick-row-ic"><svg class="ic sm"><use href="#i-refresh"/></svg></span>
+              <span class="quick-row-txt"><span class="quick-row-t">刷新客户端状态</span><span class="quick-row-d">重新检测版本、路径与原版备份</span></span>
+              <svg class="ic sm" style="color:var(--ink-3)"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="quick-row sl" id="quick-cache" onclick="cleanCacheAction()">
+              <span class="quick-row-ic"><svg class="ic sm"><use href="#i-clean"/></svg></span>
+              <span class="quick-row-txt"><span class="quick-row-t">清理应用缓存</span><span class="quick-row-d">解决白屏与旧渲染缓存残留</span></span>
+              <svg class="ic sm" style="color:var(--ink-3)"><use href="#i-arrow"/></svg>
+            </button>
+            <button class="quick-row danger sl" id="quick-restore" onclick="restore()">
+              <span class="quick-row-ic"><svg class="ic sm"><use href="#i-restore"/></svg></span>
+              <span class="quick-row-txt"><span class="quick-row-t">还原英文原版</span><span class="quick-row-d">从安全备份无损恢复官方客户端</span></span>
+              <svg class="ic sm" style="color:var(--ink-3)"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+          <div class="panel-foot">
+            <span class="activity-dot"><span class="live-dot" id="activity-dot"></span><span id="activity-last">等待服务日志…</span></span>
+            <button class="btn text sm sl" data-go="tools">日志</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: RELEASES -->
+    <section class="view" id="view-releases" role="tabpanel">
+      <div class="sec-head stagger">
+        <h2>版本与补丁</h2>
+        <div class="chips">
+          <input class="rel-search" id="rel-search" type="search" placeholder="搜索版本号或更新内容…" aria-label="搜索版本">
+          <button class="chip-btn sl" id="rf-all" data-rf="all" aria-pressed="true">全部版本 (0)</button>
+          <button class="chip-btn sl" id="rf-cached" data-rf="cached" aria-pressed="false">已缓存 (0)</button>
+          <button class="icon-btn sl" id="btn-release-refresh" onclick="refreshAllReleases()" title="刷新版本与缓存" aria-label="刷新版本列表"><svg class="ic"><use href="#i-refresh"/></svg></button>
+        </div>
+      </div>
+      <div class="info-banner" id="release-source-banner" role="status" hidden></div>
+      <div class="err-banner" id="release-list-error" role="alert" hidden></div>
+      <div class="rel-list stagger" id="rel-list"></div>
+      <div class="rel-more stagger"><button class="btn outlined sm sl" id="btn-release-more" onclick="loadReleases(false)" hidden>加载更多旧版本</button></div>
+    </section>
+
+    <!-- VIEW 3: MAINTENANCE -->
+    <section class="view" id="view-tools" role="tabpanel">
+      <div class="sec-box stagger">
+        <div class="sec-h">
+          <h3><svg class="ic"><use href="#i-folder"/></svg>安装位置与环境检测</h3>
+          <div class="chips">
+            <button class="chip-btn sl" id="btn-path-default" type="button" aria-pressed="true">默认路径</button>
+            <button class="chip-btn sl" id="btn-path-custom" type="button" aria-pressed="false">自定义</button>
+          </div>
+        </div>
+        <div class="health-row">
+          <span class="health-chip" id="status-installed"><span class="d red"></span>未检测</span>
+          <span class="health-chip" id="status-backup"><span class="d red"></span>无备份</span>
+          <span class="health-chip" id="status-running"><span class="d red"></span>未运行</span>
+        </div>
+        <div class="path-row">
+          <div class="path-box">
+            <svg class="ic sm" style="color:var(--ink-3)"><use href="#i-folder"/></svg>
+            <span id="tools-path-display">正在检测安装路径…</span>
+          </div>
+          <button class="btn outlined sm sl" id="btn-detect" onclick="manualDetectPath()">重新检测</button>
+        </div>
+
+        <div style="position:absolute;top:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden;">
+          <input type="text" id="fake-username" name="username" autocomplete="username" tabindex="-1">
+          <input type="password" id="fake-password" name="password" autocomplete="current-password" tabindex="-1">
+        </div>
+        <input type="checkbox" id="chk-default-path" checked hidden onchange="togglePathInput(); updateStatus()">
+
+        <div class="field-grid">
+          <div class="field-row" id="win-owner-group">
+            <label for="tgt-win-owner" id="lbl-win-owner">Windows 账户名</label>
+            <input class="input-field" type="text" id="tgt-win-owner" name="tgt-win-owner" placeholder="例如: Administrator"
+                   autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false"
+                   readonly onfocus="this.removeAttribute('readonly')" onblur="this.setAttribute('readonly', true)"
+                   oninput="saveSettings()" onchange="saveAndTriggerStatus()">
+          </div>
+          <div class="custom-wrap" id="custom-path-wrapper">
+            <div class="field-row">
+              <label for="input-custom-path">自定义安装目录</label>
+              <input class="input-field" type="text" id="input-custom-path" name="custom-app-dir"
+                     placeholder="C:\Users\用户名\AppData\Local\Programs\antigravity"
+                     autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                     oninput="debouncedSaveAndTriggerStatus()" onchange="saveAndTriggerStatus()">
+            </div>
+          </div>
+        </div>
+        <p class="tip-text" id="macos-codesign-tip" hidden>macOS Apple Silicon 提示：替换内部归档后若系统提示“已损坏”，请在终端执行 <code class="mono">xattr -cr "/Applications/Antigravity.app" &amp;&amp; codesign --force --deep --sign - "/Applications/Antigravity.app"</code> 重签。</p>
+      </div>
+
+      <div class="sec-box stagger actions-panel">
+        <div class="sec-h"><h3><svg class="ic"><use href="#i-build"/></svg>快捷维护</h3></div>
+        <div class="tools-grid">
+          <button class="tool-card sl" id="btn-localize" onclick="localize()">
+            <span class="tool-ic"><svg class="ic"><use href="#i-translate"/></svg></span>
+            <span><span class="t">使用本地脚本汉化</span><span class="d">直接使用本地离线词库注入汉化</span></span>
+          </button>
+          <button class="tool-card danger sl" id="btn-restore" onclick="restore()">
+            <span class="tool-ic"><svg class="ic"><use href="#i-restore"/></svg></span>
+            <span><span class="t">还原英文原版</span><span class="d">从安全备份无损恢复官方客户端</span></span>
+          </button>
+          <button class="tool-card sl" id="btn-kill" onclick="killProcesses()" title="强行终止残留的 Antigravity 及后台语言服务器进程">
+            <span class="tool-ic"><svg class="ic"><use href="#i-stop"/></svg></span>
+            <span><span class="t">解除后台占用</span><span class="d">终止残留进程，释放文件锁</span></span>
+          </button>
+          <button class="tool-card sl" id="btn-cache" onclick="cleanCacheAction()" title="安全清理 Antigravity 临时渲染与编译缓存">
+            <span class="tool-ic"><svg class="ic"><use href="#i-clean"/></svg></span>
+            <span><span class="t">清理应用缓存</span><span class="d">清理临时渲染缓存，解决白屏</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sec-box stagger">
+        <div class="sec-h">
+          <h3><span class="live-dot"></span>实时运行日志</h3>
+          <div class="chips">
+            <button class="btn text sm sl" onclick="copyLogs()"><svg class="ic sm"><use href="#i-copy"/></svg>复制</button>
+            <button class="btn text sm sl" onclick="clearLogs()">清空</button>
+          </div>
+        </div>
+        <div class="console" id="console">
+          <div class="console-line info">[系统] 等待操作... 双击 "打开汉化控制中心.bat" 确保服务完全启动。</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="release-local-version">控制中心版本：正在读取…</span>
+      <span>·</span><span>备份按 SHA-256 去重保留</span>
+      <span>·</span><span>MIT License</span>
+    </footer>
+  </main>
+</div>
+
+<div class="modal-bg" id="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title-text">
+  <div class="modal">
+    <h4 id="modal-title-text">操作确认</h4>
+    <p id="modal-desc-text">提示内容</p>
+    <div class="modal-actions">
+      <button class="btn text sl" id="modal-btn-cancel">取消</button>
+      <button class="btn filled sl" id="modal-btn-confirm">确认</button>
+    </div>
+  </div>
+</div>
+
+<div class="snack" id="snack" role="status" aria-live="polite" data-type="info"><span class="snack-dot" aria-hidden="true"></span><span id="snack-msg"></span><button id="snack-ok" type="button">知道了</button></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const API_BASE = ['http:', 'https:'].includes(location.protocol) ? location.origin : 'http://127.0.0.1:3388';
+const CSRF_TOKEN = (document.querySelector('meta[name="localizer-csrf"]')?.getAttribute('content') || '').trim();
+const VALID_GH_URL = /^https:\/\/github\.com\/(?:liominsb|antigravity-cn-community)\/Antigravity-Chinese-Localization\/releases\//i;
+const consoleEl = document.getElementById('console');
+
+function createIconSvg(symbolId, cls = 'ic sm') {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', cls);
+  const use = document.createElementNS(SVG_NS, 'use');
+  use.setAttribute('href', symbolId);
+  svg.appendChild(use);
+  return svg;
+}
+
+function formatReleaseDate(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  return Number.isFinite(d.getTime()) ? d.toLocaleDateString('zh-CN') : '';
+}
+
+function buildApiHeaders(extraHeaders = {}, method = 'GET') {
+  const headers = { ...extraHeaders };
+  if (CSRF_TOKEN && CSRF_TOKEN !== '__LOCALIZER_CSRF_TOKEN__') {
+    headers['X-Localizer-Token'] = CSRF_TOKEN;
+  }
+  if (['POST', 'DELETE', 'PUT', 'PATCH'].includes(String(method).toUpperCase()) && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+  return headers;
+}
+
+/* Ripple */
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.sl');
+  if (!el) return;
+  const r = el.getBoundingClientRect(), sz = Math.max(r.width, r.height), sp = document.createElement('span');
+  sp.className = 'ripple';
+  sp.style.cssText = `width:${sz}px;height:${sz}px;left:${e.clientX-r.left-sz/2}px;top:${e.clientY-r.top-sz/2}px`;
+  el.appendChild(sp);
+  setTimeout(() => sp.remove(), 520);
+});
+
+/* Snackbar */
+let snackT;
+function showToast(message, type = 'info', duration = 3500) {
+  const snack = $('#snack');
+  $('#snack-msg').textContent = String(message);
+  snack.dataset.type = type || 'info';
+  snack.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
+  snack.classList.add('show');
+  clearTimeout(snackT);
+  snackT = setTimeout(() => snack.classList.remove('show'), duration);
+}
+$('#snack-ok').onclick = () => {
+  clearTimeout(snackT);
+  $('#snack').classList.remove('show');
+};
+
+/* Theme: every page load follows the OS. The toggle is a pure 2-state (light <-> dark)
+   switch for the current page only and never writes to storage. A later OS appearance
+   change is a fresh, explicit signal and always wins. */
+const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function osTheme() { return themeMedia && themeMedia.matches ? 'dark' : 'light'; }
+let currentTheme = osTheme();
+let themeFlipTimer = null;
+
+function applyTheme(theme) {
+  const resolved = theme === 'dark' ? 'dark' : 'light';
+  currentTheme = resolved;
+  const dark = resolved === 'dark';
+  document.body.classList.toggle('dark', dark);
+  document.documentElement.setAttribute('data-theme', resolved);
+  const ic = $('#theme-ic');
+  if (ic) ic.setAttribute('href', dark ? '#i-light' : '#i-dark');
+  const btn = $('#theme-btn');
+  if (btn) {
+    const nextLabel = dark ? '切换为浅色模式' : '切换为深色模式';
+    btn.title = nextLabel;
+    btn.setAttribute('aria-label', nextLabel);
+    btn.setAttribute('aria-pressed', String(dark));
+  }
+}
+function toggleTheme() {
+  const next = currentTheme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  const btn = $('#theme-btn');
+  if (btn) {
+    clearTimeout(themeFlipTimer);
+    btn.classList.remove('flip');
+    void btn.offsetWidth;
+    btn.classList.add('flip');
+    themeFlipTimer = setTimeout(() => btn.classList.remove('flip'), 220);
+  }
+  showToast(next === 'dark' ? '已切换为深色模式' : '已切换为浅色模式', 'info', 2200);
+}
+if (themeMedia) {
+  const onOsTheme = e => {
+    const isOsDark = e && typeof e.matches === 'boolean' ? e.matches : Boolean(themeMedia.matches);
+    applyTheme(isOsDark ? 'dark' : 'light');
+  };
+  if (themeMedia.addEventListener) themeMedia.addEventListener('change', onOsTheme);
+  else if (themeMedia.addListener) themeMedia.addListener(onOsTheme);
+}
+
+/* Sliding Nav */
+function moveInd(btn) {
+  const ind = $('#nav-ind');
+  if (!btn || !ind) return;
+  if (window.innerWidth <= 859) {
+    ind.style.width = btn.offsetWidth + 'px';
+    ind.style.height = btn.offsetHeight + 'px';
+    ind.style.transform = `translate(${btn.offsetLeft - 4}px, 0)`;
+  } else {
+    ind.style.width = '100%';
+    ind.style.height = btn.offsetHeight + 'px';
+    ind.style.transform = `translate(0, ${btn.offsetTop}px)`;
+  }
+}
+function switchTab(tab, opts = {}) {
+  if (opts.interactive) document.body.classList.add('anim-ready');
+  $$('.nav button').forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.setAttribute('aria-selected', String(on));
+    if (on) moveInd(b);
+  });
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+  if (tab === 'releases' && opts.filter) setRelFilter(opts.filter);
+}
+$$('.nav button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab, { interactive: true })));
+window.addEventListener('resize', () => moveInd($('.nav button[aria-selected="true"]')));
+
+/* Serial Confirmation Modal Queue */
+let confirmModalQueue = Promise.resolve();
+function showConfirm(title, desc, confirmText = '确认') {
+  const next = confirmModalQueue.then(() => new Promise(resolve => {
+    let settled = false;
+    const prevFocus = document.activeElement;
+    const overlay = $('#modal-overlay');
+    $('#modal-title-text').textContent = title;
+    $('#modal-desc-text').textContent = desc;
+    $('#modal-btn-confirm').textContent = confirmText;
+    overlay.setAttribute('aria-hidden', 'false');
+    overlay.classList.add('active');
+    try { $('#modal-btn-confirm').focus(); } catch (_) {}
+    function cleanup(res) {
+      if (settled) return;
+      settled = true;
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      $('#modal-btn-confirm').removeEventListener('click', onOk);
+      $('#modal-btn-cancel').removeEventListener('click', onCancel);
+      overlay.removeEventListener('click', onBg);
+      window.removeEventListener('keydown', onKey);
+      if (prevFocus && typeof prevFocus.focus === 'function') {
+        try { prevFocus.focus(); } catch (_) {}
+      }
+      resolve(res);
+    }
+    function onOk() { cleanup(true); }
+    function onCancel() { cleanup(false); }
+    function onBg(e) { if (e.target.id === 'modal-overlay') cleanup(false); }
+    function onKey(e) { if (e.key === 'Escape') cleanup(false); }
+    $('#modal-btn-confirm').addEventListener('click', onOk);
+    $('#modal-btn-cancel').addEventListener('click', onCancel);
+    overlay.addEventListener('click', onBg);
+    window.addEventListener('keydown', onKey);
+  }));
+  confirmModalQueue = next.catch(() => {});
+  return next;
+}
+
+/* Settings & Path Controls */
+let localScriptVersion = '';
+let statusRevision = 0;
+let lastStatusData = null;
+const inputUsername = $('#tgt-win-owner');
+const chkDefaultPath = $('#chk-default-path');
+const inputCustomPath = $('#input-custom-path');
+const customPathWrapper = $('#custom-path-wrapper');
+
+inputUsername.value = localStorage.getItem('localizer_username') || '';
+chkDefaultPath.checked = localStorage.getItem('localizer_use_default') !== 'false';
+inputCustomPath.value = localStorage.getItem('localizer_custom_path') || '';
+
+function syncPathButtons() {
+  const def = chkDefaultPath.checked;
+  $('#btn-path-default').setAttribute('aria-pressed', String(def));
+  $('#btn-path-custom').setAttribute('aria-pressed', String(!def));
+}
+$('#btn-path-default').onclick = () => { chkDefaultPath.checked = true; togglePathInput(); updateStatus(); };
+$('#btn-path-custom').onclick = () => { chkDefaultPath.checked = false; togglePathInput(); updateStatus(); };
+
+function togglePathInput() {
+  syncPathButtons();
+  customPathWrapper.classList.toggle('visible', !chkDefaultPath.checked);
+  saveSettings();
+}
+function getParams() {
+  return { username: inputUsername.value.trim(), useDefault: chkDefaultPath.checked, customPath: inputCustomPath.value.trim() };
+}
+function saveSettings() {
+  const p = getParams();
+  localStorage.setItem('localizer_username', p.username);
+  localStorage.setItem('localizer_use_default', p.useDefault);
+  localStorage.setItem('localizer_custom_path', p.customPath);
+}
+let statusDebounceTimer = null;
+function saveAndTriggerStatus() {
+  clearTimeout(statusDebounceTimer);
+  saveSettings();
+  updateStatus();
+}
+function debouncedSaveAndTriggerStatus() {
+  saveSettings();
+  clearTimeout(statusDebounceTimer);
+  statusDebounceTimer = setTimeout(() => updateStatus(), 300);
+}
+function openSettings(scroll = true) {
+  switchTab('tools', { interactive: true });
+  if (scroll) $('#tools-path-display').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* Logs */
+let clearedLogCount = 0, lastServerLogCount = 0, pollInterval = null, isServiceConnected = true, lastLogsHash = '';
+let lastLogSeq = null, lastLogGen = null, isLogConsolePlaceholder = true, currentPollMs = 2500;
+function appendLog(text) {
+  const line = document.createElement('div');
+  line.className = 'console-line';
+  if (text.includes('成功') || text.includes('完成') || text.includes('就绪')) line.classList.add('success');
+  else if (text.includes('失败') || text.includes('错误') || text.includes('Error')) line.classList.add('error');
+  else if (text.includes('===') || text.includes('等待')) line.classList.add('info');
+  line.textContent = text;
+  consoleEl.appendChild(line);
+  while (consoleEl.children.length > 500 && consoleEl.firstChild) {
+    consoleEl.removeChild(consoleEl.firstChild);
+  }
+  consoleEl.scrollTop = consoleEl.scrollHeight;
+}
+function copyLogs() {
+  const text = consoleEl.innerText;
+  if (!text || !text.trim()) { showToast('控制台暂无日志可复制', 'warning'); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('已复制全部日志到剪贴板', 'success')).catch(() => fallbackCopyText(text));
+  } else fallbackCopyText(text);
+}
+function fallbackCopyText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast('已复制全部日志到剪贴板', 'success'); }
+  catch (_) { showToast('复制日志失败，请手动复制', 'error'); }
+  document.body.removeChild(ta);
+}
+function clearLogs() {
+  clearedLogCount = lastServerLogCount;
+  lastLogsHash = '[]';
+  isLogConsolePlaceholder = true;
+  consoleEl.replaceChildren();
+  appendLog('[系统] 控制台已清空。等待后续操作...');
+  showToast('控制台日志已清空', 'info');
+}
+function startPolling(ms = 2500) {
+  currentPollMs = ms;
+  if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
+  if (document.hidden || document.visibilityState === 'hidden') return;
+  pollInterval = setInterval(fetchLogs, ms);
+}
+function setFastPolling(enabled) { startPolling(enabled ? 600 : 2500); }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || document.visibilityState === 'hidden') {
+    if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
+  } else {
+    startPolling(currentPollMs);
+    fetchLogs();
+    updateStatus();
+  }
+});
+
+async function fetchLogs() {
+  try {
+    const qs = lastLogSeq !== null
+      ? `?since=${encodeURIComponent(lastLogSeq)}&gen=${encodeURIComponent(lastLogGen ?? '')}`
+      : '';
+    const res = await fetch(`${API_BASE}/api/logs${qs}`, { headers: buildApiHeaders({}, 'GET') });
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    const serverLogs = Array.isArray(data.logs) ? data.logs : [];
+
+    if (typeof data.nextSeq === 'number') {
+      const needsReset = Boolean(data.reset) || lastLogSeq === null || data.generation !== lastLogGen;
+      if (needsReset) {
+        consoleEl.replaceChildren();
+        if (serverLogs.length === 0) {
+          isLogConsolePlaceholder = true;
+          appendLog('[系统] 本地服务在线，等待后续操作...');
+          $('#activity-last').textContent = '本地服务在线，等待后续操作';
+        } else {
+          isLogConsolePlaceholder = false;
+          serverLogs.forEach(appendLog);
+          $('#activity-last').textContent = serverLogs[serverLogs.length - 1];
+        }
+      } else if (serverLogs.length > 0) {
+        if (isLogConsolePlaceholder) {
+          consoleEl.replaceChildren();
+          isLogConsolePlaceholder = false;
+        }
+        serverLogs.forEach(appendLog);
+        $('#activity-last').textContent = serverLogs[serverLogs.length - 1];
+      }
+      lastLogSeq = data.nextSeq;
+      lastLogGen = data.generation;
+      if (!isServiceConnected) { isServiceConnected = true; updateStatus(); }
+      return;
+    }
+
+    if (serverLogs.length < clearedLogCount) clearedLogCount = 0;
+    lastServerLogCount = serverLogs.length;
+    const visibleLogs = serverLogs.slice(clearedLogCount);
+    const currentLogsStr = JSON.stringify(visibleLogs);
+    if (visibleLogs.length) $('#activity-last').textContent = visibleLogs[visibleLogs.length - 1];
+    else $('#activity-last').textContent = '本地服务在线，等待后续操作';
+    if (currentLogsStr === lastLogsHash) {
+      if (!isServiceConnected) { isServiceConnected = true; updateStatus(); }
+      return;
+    }
+    lastLogsHash = currentLogsStr;
+    consoleEl.replaceChildren();
+    if (visibleLogs.length === 0) {
+      appendLog(clearedLogCount > 0 ? '[系统] 控制台已清空。等待后续操作...' : '[系统] 本地服务在线，等待后续操作...');
+    } else {
+      visibleLogs.forEach(appendLog);
+    }
+    if (!isServiceConnected) { isServiceConnected = true; updateStatus(); }
+  } catch (_) {
+    isServiceConnected = false;
+    showDisconnectedStatus();
+  }
+}
+
+/* Hero Rendering & State Machine */
+function setEmblem(kind, animateCheck = false) {
+  const core = $('#emblem-core');
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  const path = document.createElementNS(SVG_NS, 'path');
+  if (kind === 'ok') {
+    path.setAttribute('class', animateCheck ? 'check-path draw' : 'check-path');
+    path.setAttribute('d', 'M5 12.5 9.8 17 19 7.5');
+  } else if (kind === 'warn' || kind === 'error') {
+    svg.setAttribute('fill', 'currentColor');
+    path.setAttribute('d', 'M12 2 1 21h22L12 2zm1 16h-2v-2h2v2zm0-4h-2v-4h2v4z');
+  } else {
+    svg.setAttribute('fill', 'currentColor');
+    path.setAttribute('d', 'M5 20h14v-2H5v2zm14-9h-4V3H9v8H5l7 7 7-7z');
+  }
+  svg.appendChild(path);
+  core.replaceChildren(svg);
+}
+function setHeroSteps(idx) {
+  [1, 2, 3].forEach(n => {
+    const el = $('#st-' + n);
+    el.classList.toggle('done', n < idx);
+    el.classList.toggle('active', n === idx);
+    el.querySelector('.dot').textContent = n < idx ? '✓' : String(n);
+  });
+}
+function celebrateSparks() {
+  const sp = $('#sparks');
+  sp.classList.remove('pop'); void sp.offsetWidth; sp.classList.add('pop');
+}
+function setHealthChip(id, color, text) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const dot = document.createElement('span');
+  dot.className = 'd' + (color === 'green' ? '' : ` ${color}`);
+  el.replaceChildren(dot, document.createTextNode(text));
+}
+
+async function retryConnection() {
+  const ok = await updateStatus();
+  if (ok === true) {
+    isServiceConnected = true;
+    fetchLogs();
+    if (!releaseItems.length || releaseListError) loadReleases(true);
+    loadReleaseCache();
+    showToast('已重新连接本地控制中心', 'success');
+  } else if (ok === 'missing_path') {
+    showToast('本地服务已连接，请填写自定义安装目录', 'warning');
+  } else {
+    showToast('仍无法连接控制中心，请先运行「打开汉化控制中心.bat」', 'error');
+  }
+}
+
+function showDisconnectedStatus() {
+  lastStatusData = null;
+  $('#top-dot').className = 'live-dot err';
+  $('#top-status').textContent = '控制中心未连接';
+  $('#rail-dot').className = 'live-dot err';
+  $('#rail-state').textContent = '服务未连接';
+  $('#rail-ver').textContent = '请启动 localize.js';
+  const btnLaunch = $('#btn-launch');
+  btnLaunch.disabled = true;
+  btnLaunch.title = '控制中心服务未连接';
+  $('#btn-launch-txt').textContent = '启动客户端';
+  const btnStop = $('#btn-rail-stop');
+  btnStop.hidden = true;
+  btnStop.disabled = true;
+  $('#btn-restore').disabled = true;
+  $('#quick-restore').disabled = true;
+  $('#hero').dataset.tone = 'error';
+  setEmblem('error');
+  $('#hero-dot').className = 'live-dot err';
+  $('#hero-pill-txt').textContent = '本地服务未连接';
+  $('#hero-title').textContent = '无法连接控制中心';
+  $('#hero-desc').textContent = '请通过「打开汉化控制中心.bat」或 node localize.js 启动服务。';
+  const actions = $('#hero-actions');
+  actions.replaceChildren();
+  const btnRetry = document.createElement('button');
+  btnRetry.className = 'btn filled sl';
+  btnRetry.type = 'button';
+  btnRetry.textContent = '重试连接';
+  btnRetry.onclick = retryConnection;
+  actions.append(btnRetry);
+  $('#int-client').textContent = '未连接';
+  $('#int-loc').textContent = '未知';
+  $('#int-loc').className = '';
+  $('#int-bak').textContent = '未知';
+  $('#int-bak').className = '';
+  $('#b-target').textContent = '未连接';
+  $('#b-target-sub').textContent = '请启动控制中心服务';
+  $('#update-banner').hidden = true;
+  setHealthChip('status-installed', 'red', '未连接服务');
+  setHealthChip('status-backup', 'red', '未连接服务');
+  setHealthChip('status-running', 'red', '未连接服务');
+}
+
+function renderHeroAndStatus() {
+  const data = lastStatusData;
+  if (!data) return;
+  const isDownloading = releaseDownload.status === 'downloading';
+  const busy = isDownloading || releaseInstallBusy || releaseDownloadStarting;
+  const flow = $('#install-flow');
+
+  // Top & Rail status
+  $('#top-dot').className = 'live-dot';
+  $('#top-status').textContent = '本地服务在线';
+  $('#rail-dot').className = data.isInstalled ? (data.isRunning ? 'live-dot' : 'live-dot idle') : 'live-dot err';
+  $('#rail-state').textContent = !data.isInstalled ? '未检测到客户端' : data.isRunning ? '客户端运行中' : '客户端已关闭';
+  $('#rail-ver').textContent = data.installedPackageVersion ? `Antigravity v${String(data.installedPackageVersion).replace(/^[vV]/, '')}` : (data.isInstalled ? 'Antigravity' : '未配置路径');
+  const btnLaunch = $('#btn-launch');
+  const btnStop = $('#btn-rail-stop');
+  btnLaunch.disabled = releaseInstallBusy || !data.isInstalled;
+  if (data.isInstalled && data.isRunning) {
+    $('#btn-launch-txt').textContent = '打开窗口';
+    btnLaunch.title = '客户端已在运行，点击唤起或新建窗口';
+    btnStop.hidden = false;
+    btnStop.disabled = releaseInstallBusy;
+  } else {
+    $('#btn-launch-txt').textContent = '启动客户端';
+    btnLaunch.title = data.isInstalled ? '启动 Antigravity 客户端' : '未检测到客户端安装路径';
+    btnStop.hidden = true;
+    btnStop.disabled = true;
+  }
+
+  // Integrity Box
+  const cliVer = data.installedPackageVersion ? `v${String(data.installedPackageVersion).replace(/^[vV]/, '')}` : (data.isInstalled ? '版本未知' : '未找到');
+  $('#int-client').textContent = cliVer;
+  const locEl = $('#int-loc');
+  locEl.textContent = data.isInstalled ? (data.isLocalized ? '已汉化' : '未汉化') : '未安装';
+  locEl.className = data.isInstalled && data.isLocalized ? 'ok' : (data.isInstalled ? 'warn' : '');
+  const bakEl = $('#int-bak');
+  bakEl.textContent = data.hasBackup ? '已备份' : '无备份';
+  bakEl.className = data.hasBackup ? 'ok' : '';
+
+  const actions = $('#hero-actions');
+  actions.replaceChildren();
+
+  if (busy) {
+    $('#hero').dataset.tone = 'busy';
+    setEmblem('busy');
+    $('#hero-dot').className = 'live-dot';
+    const tag = releaseDownload.tag || (pendingReleaseInstall && pendingReleaseInstall.tag) || '';
+    $('#hero-pill-txt').textContent = `正在处理 ${tag || '汉化包'} · 请勿关闭窗口`;
+    $('#hero-title').textContent = releaseInstallBusy ? `正在安装 ${tag || '汉化包'}` : `正在下载 ${tag || '汉化包'}`;
+    $('#hero-desc').textContent = '自动保留原版备份，相同内容将自动复用本地缓存。';
+    flow.hidden = false;
+    return;
+  }
+
+  // Idle / Error / Ready hero states
+  const latestStable = releaseItems.find(item => !item.prerelease) || releaseItems[0];
+  const hasRemoteUpdate = Boolean(latestCheckResult && latestCheckResult.hasUpdate);
+
+  if (!data.isInstalled) {
+    $('#hero').dataset.tone = 'warn';
+    setEmblem('warn');
+    $('#hero-dot').className = 'live-dot warn';
+    $('#hero-pill-txt').textContent = '未检测到客户端';
+    $('#hero-title').textContent = '请设置 Antigravity 安装目录';
+    $('#hero-desc').textContent = '未在当前路径找到 app.asar，请前往「系统与维护」配置自定义安装路径。';
+    const btnCfg = document.createElement('button');
+    btnCfg.className = 'btn filled sl';
+    btnCfg.textContent = '配置安装路径';
+    btnCfg.onclick = () => openSettings(true);
+    actions.append(btnCfg);
+  } else if (data.isUpdateOverwritten && data.patchAvailable && !data.patchIsMatch) {
+    $('#hero').dataset.tone = 'warn';
+    setEmblem('warn');
+    $('#hero-dot').className = data.isRunning ? 'live-dot' : 'live-dot idle';
+    $('#hero-pill-txt').textContent = `Antigravity ${cliVer} · 防白屏保护`;
+    $('#hero-title').textContent = '已拦截不匹配的旧补丁';
+    $('#hero-desc').textContent = `客户端为 ${cliVer}，本地补丁为 v${data.patchVersion}。请下载对应版本以确保正常启动。`;
+    if (latestStable) {
+      const btnDl = document.createElement('button');
+      btnDl.className = 'btn filled sl';
+      btnDl.textContent = `下载并安装 ${latestStable.tag}`;
+      btnDl.onclick = () => startReleaseAction(latestStable, true);
+      actions.append(btnDl);
+    }
+    const btnList = document.createElement('button');
+    btnList.className = 'btn outlined sl';
+    btnList.textContent = '选择版本';
+    btnList.onclick = () => switchTab('releases', { interactive: true });
+    actions.append(btnList);
+  } else if (data.isUpdateOverwritten && data.patchAvailable && data.patchIsMatch) {
+    $('#hero').dataset.tone = 'update';
+    setEmblem('update');
+    $('#hero-dot').className = data.isRunning ? 'live-dot' : 'live-dot idle';
+    $('#hero-pill-txt').textContent = `Antigravity ${cliVer} · 原版状态`;
+    $('#hero-title').textContent = `可恢复汉化 (v${data.patchVersion})`;
+    $('#hero-desc').textContent = '检测到客户端处于英文原版状态，本地已有匹配汉化包，可一键无损恢复。';
+    const btnRec = document.createElement('button');
+    btnRec.className = 'btn filled sl';
+    btnRec.textContent = '一键恢复汉化';
+    btnRec.onclick = triggerAutoRestore;
+    const btnVer = document.createElement('button');
+    btnVer.className = 'btn outlined sl';
+    btnVer.textContent = '查看全部版本';
+    btnVer.onclick = () => switchTab('releases', { interactive: true });
+    actions.append(btnRec, btnVer);
+  } else if (!data.isLocalized) {
+    $('#hero').dataset.tone = 'update';
+    setEmblem('update');
+    $('#hero-dot').className = data.isRunning ? 'live-dot' : 'live-dot idle';
+    $('#hero-pill-txt').textContent = `Antigravity ${cliVer} · 未汉化`;
+    $('#hero-title').textContent = '客户端尚未汉化';
+    $('#hero-desc').textContent = '请选择并下载适配当前客户端版本的中文补丁，安装前会自动保留原版备份。';
+    if (latestStable) {
+      const btnDl = document.createElement('button');
+      btnDl.className = 'btn filled sl';
+      btnDl.textContent = `下载并安装 ${latestStable.tag}`;
+      btnDl.onclick = () => startReleaseAction(latestStable, true);
+      actions.append(btnDl);
+    }
+    const btnList = document.createElement('button');
+    btnList.className = 'btn outlined sl';
+    btnList.textContent = '选择版本';
+    btnList.onclick = () => switchTab('releases', { interactive: true });
+    actions.append(btnList);
+  } else {
+    $('#hero').dataset.tone = hasRemoteUpdate ? 'update' : 'ok';
+    setEmblem(hasRemoteUpdate ? 'update' : 'ok', false);
+    $('#hero-dot').className = data.isRunning ? 'live-dot' : 'live-dot idle';
+    $('#hero-pill-txt').textContent = `Antigravity ${cliVer} · ${data.isRunning ? '运行中' : '已退出 · 就绪'}`;
+    $('#hero-title').textContent = hasRemoteUpdate ? `发现新版补丁 v${latestCheckResult.latestVersion}` : '中文补丁已生效';
+    $('#hero-desc').textContent = hasRemoteUpdate
+      ? 'GitHub 已发布新版汉化补丁，可前往「版本与补丁」更新。'
+      : `当前客户端已完成中文汉化，原版备份${data.hasBackup ? '完整保留' : '将在下次安装时自动生成'}。`;
+    if (hasRemoteUpdate) {
+      if (latestStable) {
+        const btnUpd = document.createElement('button');
+        btnUpd.className = 'btn filled sl';
+        btnUpd.type = 'button';
+        btnUpd.textContent = `更新至 ${latestStable.tag}`;
+        btnUpd.onclick = () => startReleaseAction(latestStable, true);
+        actions.append(btnUpd);
+      } else {
+        const btnViewUpd = document.createElement('button');
+        btnViewUpd.className = 'btn filled sl';
+        btnViewUpd.type = 'button';
+        btnViewUpd.textContent = `查看新版 v${latestCheckResult.latestVersion}`;
+        btnViewUpd.onclick = () => { switchTab('releases', { filter: 'all', interactive: true }); loadReleases(true); };
+        actions.append(btnViewUpd);
+      }
+      const btnLaunch = document.createElement('button');
+      btnLaunch.className = 'btn outlined sl';
+      btnLaunch.type = 'button';
+      btnLaunch.textContent = data.isRunning ? '打开窗口' : '启动客户端';
+      btnLaunch.onclick = launch;
+      actions.append(btnLaunch);
+    } else {
+      const btnLaunch = document.createElement('button');
+      btnLaunch.className = 'btn filled sl';
+      btnLaunch.type = 'button';
+      btnLaunch.textContent = data.isRunning ? '打开 Antigravity 窗口' : '启动 Antigravity';
+      btnLaunch.onclick = launch;
+      const btnSwitch = document.createElement('button');
+      btnSwitch.className = 'btn outlined sl';
+      btnSwitch.type = 'button';
+      btnSwitch.textContent = '切换版本';
+      btnSwitch.onclick = () => switchTab('releases', { filter: 'all', interactive: true });
+      actions.append(btnLaunch, btnSwitch);
+    }
+  }
+}
+
+/* Status Polling & Updates */
+async function updateStatus() {
+  const revision = ++statusRevision;
+  const params = getParams();
+  if (!params.useDefault && !params.customPath) {
+    setHealthChip('status-installed', 'red', '等待输入自定义路径');
+    setHealthChip('status-backup', 'amber', '等待配置');
+    setHealthChip('status-running', 'amber', '等待配置');
+    $('#tools-path-display').textContent = '请在下方填写自定义安装目录';
+    $('#b-target').textContent = '未配置路径';
+    $('#b-target-sub').textContent = '请填写自定义目录';
+    return 'missing_path';
+  }
+
+  try {
+    const queryStr = `?username=${encodeURIComponent(params.username)}&useDefault=${params.useDefault}&customPath=${encodeURIComponent(params.customPath)}`;
+    const res = await fetch(`${API_BASE}/api/status${queryStr}`, { headers: buildApiHeaders({}, 'GET') });
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    if (revision !== statusRevision) return;
+    lastStatusData = data;
+
+    const isWin = data.platform === 'win32';
+    const isMac = data.platform === 'darwin';
+    const sysLabel = isWin ? 'Windows' : isMac ? 'macOS' : data.platform === 'linux' ? 'Linux' : data.platform;
+    $('#lbl-win-owner').textContent = `${sysLabel} 账户名`;
+    $('#win-owner-group').hidden = isMac;
+    $('#macos-codesign-tip').hidden = !isMac;
+
+    if (data.defaultUsername) {
+      inputUsername.placeholder = `例如: ${data.defaultUsername}`;
+      if (!inputUsername.value) { inputUsername.value = data.defaultUsername; saveSettings(); }
+    }
+    inputCustomPath.placeholder = isWin ? 'C:\\Users\\用户名\\AppData\\Local\\Programs\\antigravity'
+      : isMac ? '/Applications/Antigravity.app' : '/home/用户名/Antigravity/Antigravity-x64';
+
+    const panelVer = data.releaseVersion || data.currentVersion;
+    if (panelVer) setLocalScriptVersion(panelVer);
+
+    // Update Banner (required by tests & auto-restore flow)
+    const banner = $('#update-banner');
+    if (data.isInstalled && data.isUpdateOverwritten) {
+      banner.hidden = false;
+      const titleEl = $('#update-banner-title');
+      const descEl = $('#update-banner-desc');
+      const btnEl = $('#btn-auto-restore');
+      if (data.patchAvailable && data.patchIsMatch) {
+        titleEl.textContent = `检测到客户端处于原版状态 (v${data.installedPackageVersion || '未知'})`;
+        descEl.textContent = `本地已就绪匹配汉化包 (v${data.patchVersion})，点击一键恢复汉化。`;
+        btnEl.textContent = '一键恢复';
+        btnEl.onclick = triggerAutoRestore;
+        btnEl.disabled = false;
+      } else if (data.patchAvailable && !data.patchIsMatch) {
+        titleEl.textContent = `检测到官方新版本 (v${data.installedPackageVersion || '未知'})`;
+        descEl.textContent = `本地补丁为 v${data.patchVersion}，为防白屏已安全拦截，请下载对应新版本。`;
+        btnEl.textContent = '选择版本';
+        btnEl.onclick = () => switchTab('releases', { interactive: true });
+        btnEl.disabled = false;
+      } else {
+        titleEl.textContent = `检测到客户端未汉化 (v${data.installedPackageVersion || '未知'})`;
+        descEl.textContent = '本地暂无就绪汉化包，请在版本列表中选择并下载匹配版本。';
+        btnEl.textContent = '下载汉化';
+        btnEl.onclick = () => switchTab('releases', { interactive: true });
+        btnEl.disabled = false;
+      }
+    } else {
+      banner.hidden = true;
+    }
+
+    const pathText = data.asarPath || (params.useDefault ? '默认安装路径' : params.customPath);
+    $('#tools-path-display').textContent = pathText;
+    $('#b-target').textContent = data.isInstalled ? (params.useDefault ? '默认路径' : '自定义路径') : '未找到程序';
+    $('#b-target-sub').textContent = data.hasBackup ? '已保留英文原版备份' : (data.isInstalled ? '安装时自动创建备份' : '请检查安装目录');
+
+    setHealthChip('status-installed', data.isInstalled ? 'green' : 'red', data.isInstalled ? '已检测到程序' : '未检测到');
+    setHealthChip('status-backup', data.hasBackup ? 'green' : 'amber', data.hasBackup ? '已备份' : '无备份');
+    setHealthChip('status-running', data.isRunning ? 'amber' : 'green', data.isRunning ? '运行中 (占锁)' : '已关闭 (就绪)');
+
+    const restoreDisabled = releaseInstallBusy || !data.hasBackup;
+    $('#btn-restore').disabled = restoreDisabled;
+    $('#quick-restore').disabled = restoreDisabled;
+
+    renderHeroAndStatus();
+    if (!data.isInstalled && $('.nav button[aria-selected="true"]').dataset.tab === 'home') {
+      // Keep user on overview if they didn't open tools, hero already links to settings
+    }
+    return true;
+  } catch (_) {
+    if (revision !== statusRevision) return false;
+    showDisconnectedStatus();
+    return false;
+  }
+}
+
+/* Loading Button Helper (DOM node preservation, zero innerHTML) */
+const buttonOriginalNodes = new WeakMap();
+function setButtonLoading(btnId, isLoading, loadingText = '') {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  if (isLoading) {
+    if (!buttonOriginalNodes.has(btn)) {
+      buttonOriginalNodes.set(btn, [...btn.childNodes]);
+    }
+    btn.disabled = true;
+    btn.classList.add('is-loading');
+    const ring = document.createElement('span');
+    ring.className = 'loader-ring';
+    const txt = document.createElement('span');
+    txt.textContent = loadingText;
+    btn.replaceChildren(ring, document.createTextNode(' '), txt);
+  } else {
+    btn.disabled = false;
+    btn.classList.remove('is-loading');
+    const orig = buttonOriginalNodes.get(btn);
+    if (orig) {
+      btn.replaceChildren(...orig);
+      buttonOriginalNodes.delete(btn);
+    }
+  }
+}
+
+/* Business Actions */
+async function localize() {
+  const confirmed = await showConfirm('一键汉化部署确认', '汉化流程将临时关闭正在运行的 Antigravity 2.0 及后台语言服务，解包并注入全功能深度汉化模块。是否立即开始？');
+  if (!confirmed) return;
+  setButtonLoading('btn-localize', true, '正在汉化打包中…');
+  setFastPolling(true);
+  try {
+    const res = await fetch(`${API_BASE}/api/localize`, { method: 'POST', headers: buildApiHeaders({}, 'POST'), body: JSON.stringify(getParams()) });
+    const data = await res.json();
+    await fetchLogs();
+    if (data.success) { showToast('汉化打包部署成功！', 'success'); celebrateSparks(); }
+    else showToast('汉化失败: ' + data.error, 'error');
+  } catch (_) { showToast('服务无响应，请确保 localize.js 正在运行。', 'error'); }
+  finally { setFastPolling(false); setButtonLoading('btn-localize', false); updateStatus(); }
+}
+
+async function restore() {
+  const confirmed = await showConfirm('还原英文原版确认', '确定要从本地官方安全备份还原为纯英文原版吗？此操作将移除当前汉化修改。');
+  if (!confirmed) return;
+  setButtonLoading('btn-restore', true, '还原中...');
+  $('#quick-restore').disabled = true;
+  setFastPolling(true);
+  try {
+    const res = await fetch(`${API_BASE}/api/restore`, { method: 'POST', headers: buildApiHeaders({}, 'POST'), body: JSON.stringify(getParams()) });
+    const data = await res.json();
+    await fetchLogs();
+    if (data.success) showToast('已成功还原为官方英文版！', 'success');
+    else showToast('还原失败: ' + data.error, 'error');
+  } catch (_) { showToast('服务无响应。', 'error'); }
+  finally {
+    setFastPolling(false);
+    setButtonLoading('btn-restore', false);
+    await updateStatus();
+  }
+}
+
+async function triggerAutoRestore() {
+  const params = getParams();
+  let isRunning = Boolean(lastStatusData && lastStatusData.isRunning);
+  try {
+    const qs = `?username=${encodeURIComponent(params.username)}&useDefault=${params.useDefault}&customPath=${encodeURIComponent(params.customPath)}`;
+    const statusRes = await fetch(`${API_BASE}/api/status${qs}`, { headers: buildApiHeaders({}, 'GET') });
+    if (statusRes.ok) isRunning = Boolean((await statusRes.json()).isRunning);
+  } catch (_) {}
+  if (isRunning) {
+    const confirmed = await showConfirm('恢复汉化确认', '检测到 Antigravity 正在运行。恢复汉化需要关闭客户端以解除文件占用，请先保存未完成的工作。是否继续？');
+    if (!confirmed) return;
+  }
+  const btn = $('#btn-auto-restore');
+  if (btn) { btn.disabled = true; btn.textContent = '恢复中...'; }
+  setFastPolling(true);
+  try {
+    const res = await fetch(`${API_BASE}/api/auto-restore`, { method: 'POST', headers: buildApiHeaders({}, 'POST'), body: JSON.stringify(params) });
+    const data = await res.json();
+    await fetchLogs();
+    if (data.success) { showToast(data.result && data.result.message ? data.result.message : '汉化已成功恢复！', 'success'); celebrateSparks(); }
+    else showToast(data.error || '恢复汉化失败', 'error');
+  } catch (_) { showToast('请求服务失败，请检查服务状态。', 'error'); }
+  finally {
+    setFastPolling(false);
+    if (btn) { btn.disabled = false; btn.textContent = '一键恢复'; }
+    await updateStatus();
+  }
+}
+
+async function launch() {
+  const wasRunning = Boolean(lastStatusData && lastStatusData.isRunning);
+  try {
+    const res = await fetch(`${API_BASE}/api/launch`, { method: 'POST', headers: buildApiHeaders({}, 'POST'), body: JSON.stringify(getParams()) });
+    const data = await res.json();
+    await fetchLogs();
+    if (data.success) showToast(wasRunning ? '已发送唤起 Antigravity 窗口指令！' : 'Antigravity 启动指令已发送！', 'success');
+    else showToast('启动失败: ' + data.error, 'error');
+  } catch (_) { showToast('服务无响应。', 'error'); }
+  finally { setTimeout(updateStatus, 2000); }
+}
+
+async function killProcesses() {
+  const confirmed = await showConfirm('解除后台进程占用', '将强制终止正在运行的 Antigravity 2.0 以及伴生语言服务 (language_server) 进程，彻底释放文件锁。是否继续？');
+  if (!confirmed) return;
+  setButtonLoading('btn-kill', true, '正在释放占用...');
+  const btnStop = $('#btn-rail-stop');
+  if (btnStop) btnStop.disabled = true;
+  try {
+    const res = await fetch(`${API_BASE}/api/kill`, { method: 'POST', headers: buildApiHeaders({}, 'POST'), body: '{}' });
+    const data = await res.json();
+    await fetchLogs();
+    if (data.success) showToast('已成功解除后台占用，文件锁已释放！', 'success');
+    else showToast('解除占用失败: ' + data.error, 'error');
+  } catch (_) { showToast('服务无响应。', 'error'); }
+  finally { setButtonLoading('btn-kill', false); await updateStatus(); }
+}
+
+async function cleanCacheAction() {
+  const confirmed = await showConfirm('安全清理应用缓存', '将安全清理 Antigravity 的临时渲染、GPU 与编译缓存（Cache/Code Cache/GPUCache/DawnCache）。不会删除您的项目配置、模型配置与账号登录凭据。是否继续？');
+  if (!confirmed) return;
+  setButtonLoading('btn-cache', true, '正在清理缓存...');
+  $('#quick-cache').disabled = true;
+  try {
+    const res = await fetch(`${API_BASE}/api/clean-cache`, { method: 'POST', headers: buildApiHeaders({}, 'POST'), body: JSON.stringify(getParams()) });
+    const data = await res.json();
+    await fetchLogs();
+    if (data.success) showToast(`临时缓存清理完成！共清理 ${data.cleanedCount} 处临时缓存目录。`, 'success');
+    else showToast('清理缓存失败: ' + data.error, 'error');
+  } catch (_) { showToast('服务无响应。', 'error'); }
+  finally { setButtonLoading('btn-cache', false); $('#quick-cache').disabled = releaseInstallBusy; }
+}
+
+async function manualDetectPath() {
+  saveSettings();
+  appendLog('[系统] 正在检测配置的安装路径，请稍候...');
+  setButtonLoading('btn-detect', true, '正在检测...');
+  $('#quick-detect').disabled = true;
+  try {
+    const ok = await updateStatus();
+    if (ok === 'missing_path') {
+      appendLog('[系统] 请先填写自定义安装目录后再检测。');
+      showToast('请先填写自定义安装目录', 'warning');
+      return;
+    }
+    if (!ok) throw new Error('service_offline');
+    appendLog('[系统] 检测路径完成。');
+    showToast('安装路径检测完成', 'info');
+  } catch (_) {
+    appendLog('[系统] 检测失败，服务未响应。');
+    showToast('检测失败，服务未响应', 'error');
+  } finally { setButtonLoading('btn-detect', false); $('#quick-detect').disabled = releaseInstallBusy; }
+}
+
+/* ===== Release Manager Integration ===== */
+let isCheckingRelease = false;
+let latestCheckResult = null;
+let releaseItems = [];
+let cachedFiles = [];
+let releasePage = 0;
+let releaseHasMore = false;
+let releaseListLoading = false;
+let releaseSource = '';
+let releaseListError = '';
+let releaseDownload = { status: 'idle' };
+let releaseDownloadStarting = false;
+let releaseDownloadPolling = false;
+let releaseDownloadTimer = null;
+let releaseDownloadRevision = 0;
+let releaseCacheLoading = false;
+let releaseCacheRefreshPending = false;
+let releaseInstallBusy = false;
+let pendingReleaseInstall = null;
+let lastReleaseInstallation = null;
+let relFilter = 'all';
+let relQuery = '';
+const expandedReleaseIds = new Set();
+const releaseInstallControlStates = new Map();
+const deletingReleaseCaches = new Set();
+const releaseElement = id => document.getElementById(id);
+
+function setLocalScriptVersion(version) {
+  localScriptVersion = String(version).replace(/^[vV]/, '');
+  releaseElement('release-local-version').textContent = `控制中心版本：v${localScriptVersion}`;
+  const vd = releaseElement('version-display');
+  if (vd && !vd.textContent.includes('发现新版')) vd.textContent = `控制中心 v${localScriptVersion}`;
+}
+function formatReleaseBytes(value) {
+  const bytes = Number(value);
+  if (!Number.isFinite(bytes) || bytes <= 0) return '未知大小';
+  if (bytes < 1024) return `${bytes} B`;
+  const units = ['KB', 'MB', 'GB'];
+  let amount = bytes / 1024, unit = 0;
+  while (amount >= 1024 && unit < units.length - 1) { amount /= 1024; unit++; }
+  return `${amount.toFixed(1)} ${units[unit]}`;
+}
+function releaseWriteBusy() {
+  return releaseInstallBusy || releaseDownloadStarting || releaseDownload.status === 'downloading' || Boolean(pendingReleaseInstall) || deletingReleaseCaches.size > 0;
+}
+async function releaseRequest(endpoint, options = {}, requireSuccess = true) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
+  try {
+    const method = (options && options.method) || 'GET';
+    const mergedHeaders = buildApiHeaders((options && options.headers) || {}, method);
+    const response = await fetch(`${API_BASE}${endpoint}`, { ...options, headers: mergedHeaders, signal: controller.signal });
+    let data;
+    try { data = await response.json(); }
+    catch (_) { throw new Error('本地服务未返回有效数据，请确认已启动新版控制中心服务。'); }
+    if (!response.ok || (requireSuccess && !data.success)) {
+      const error = new Error(data.error || `请求失败（HTTP ${response.status}）`);
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  } catch (error) {
+    if (error.name === 'AbortError') throw new Error('请求超时，请稍后重试。');
+    if (error instanceof TypeError) throw new Error('无法连接本地服务，请确认 localize.js 服务正在运行。');
+    throw error;
+  } finally { clearTimeout(timeout); }
+}
+
+function updateSummaryCard() {
+  const latestStable = releaseItems.find(item => !item.prerelease) || releaseItems[0];
+  const tagPill = $('#summary-tag');
+  const list = $('#summary-list');
+  const link = $('#summary-link');
+
+  if (latestStable) {
+    $('#b-ver').textContent = latestStable.tag;
+    $('#b-ver-sub').textContent = releaseSource === 'web-fallback'
+      ? '网页通道 · 点击浏览版本'
+      : (latestStable.prerelease ? '最新预发布版' : '最新正式版 · 点击切换');
+    tagPill.className = 'pill blue';
+    tagPill.textContent = latestStable.tag;
+    list.replaceChildren();
+    const lines = String(latestStable.body || '').split(/\r?\n/).map(l => l.replace(/^[\s#>*\-•·]+/, '').trim()).filter(l => l && !/^-{3,}$/.test(l)).slice(0, 4);
+    const shown = lines.length ? lines : ['点击「全部版本」查看完整更新说明与下载选项'];
+    shown.forEach(t => {
+      const li = document.createElement('li');
+      li.textContent = t;
+      list.appendChild(li);
+    });
+    const dateStr = formatReleaseDate(latestStable.publishedAt);
+    const sizeStr = latestStable.asset && latestStable.asset.size ? formatReleaseBytes(latestStable.asset.size) : '';
+    const verifyLabel = releaseSource === 'web-fallback' ? '网页通道 · 下载时校验 SHA-256' : 'SHA-256 校验';
+    $('#summary-meta').textContent = [dateStr, sizeStr, verifyLabel].filter(Boolean).join(' · ');
+    const valid = VALID_GH_URL.test(latestStable.releaseUrl || '');
+    link.hidden = !valid;
+    if (valid) link.href = latestStable.releaseUrl;
+    else link.removeAttribute('href');
+    return;
+  }
+
+  if (latestCheckResult && latestCheckResult.latestVersion) {
+    const verLabel = `v${String(latestCheckResult.latestVersion).replace(/^[vV]/, '')}`;
+    $('#b-ver').textContent = verLabel;
+    $('#b-ver-sub').textContent = latestCheckResult.source === 'web-fallback' ? '网页通道检测 · 点击查看版本' : '已检测到最新版本';
+    tagPill.className = 'pill blue';
+    tagPill.textContent = verLabel;
+    list.replaceChildren();
+    const lines = String(latestCheckResult.body || '').split(/\r?\n/).map(l => l.replace(/^[\s#>*\-•·]+/, '').trim()).filter(l => l && !/^-{3,}$/.test(l)).slice(0, 4);
+    const fallbackLines = lines.length
+      ? lines
+      : [releaseListError || '已检测到最新版本，前往「版本与补丁」刷新列表或前往 GitHub 查看详情。'];
+    fallbackLines.forEach(t => {
+      const li = document.createElement('li');
+      li.textContent = t;
+      list.appendChild(li);
+    });
+    const dateStr = formatReleaseDate(latestCheckResult.publishedAt);
+    $('#summary-meta').textContent = [dateStr, latestCheckResult.source === 'web-fallback' ? '网页通道' : '版本检查'].filter(Boolean).join(' · ');
+    const valid = VALID_GH_URL.test(latestCheckResult.releaseUrl || '');
+    link.hidden = !valid;
+    if (valid) link.href = latestCheckResult.releaseUrl;
+    else link.removeAttribute('href');
+    return;
+  }
+
+  if (releaseListError) {
+    const isRateLimit = /限流|403|429/.test(releaseListError);
+    $('#b-ver').textContent = isRateLimit ? 'API 限流' : '获取失败';
+    $('#b-ver-sub').textContent = '点击前往版本页查看详情或重试';
+    tagPill.className = 'pill err';
+    tagPill.textContent = isRateLimit ? '访问受限' : '加载失败';
+    list.replaceChildren();
+    const li = document.createElement('li');
+    li.textContent = releaseListError;
+    list.appendChild(li);
+    $('#summary-meta').textContent = isRateLimit
+      ? '可切换代理节点、配置 GITHUB_TOKEN 或前往版本页刷新重试'
+      : '请检查网络连接后前往「版本与补丁」重试';
+    link.hidden = true;
+    link.removeAttribute('href');
+    return;
+  }
+
+  if (!releaseListLoading) {
+    $('#b-ver').textContent = '暂无版本';
+    $('#b-ver-sub').textContent = '暂未发现可下载资产';
+    tagPill.className = 'pill neutral';
+    tagPill.textContent = '暂无';
+    list.replaceChildren();
+    const li = document.createElement('li');
+    li.textContent = '暂未获取到包含可用汉化包的发布版本，请点击「全部版本」刷新。';
+    list.appendChild(li);
+    $('#summary-meta').textContent = '等待刷新';
+    link.hidden = true;
+    link.removeAttribute('href');
+  }
+}
+
+function setRelFilter(f) {
+  relFilter = f;
+  $$('[data-rf]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rf === f)));
+  renderReleasesList();
+}
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) switchTab(go.dataset.go, { filter: go.dataset.filter, interactive: true });
+  const rf = e.target.closest('[data-rf]');
+  if (rf) setRelFilter(rf.dataset.rf);
+});
+$('#rel-search').oninput = e => { relQuery = e.target.value; renderReleasesList(); };
+
+function findCacheForRelease(item) {
+  return cachedFiles.find(f => !f.modified && String(f.releaseId) === String(item.id)) ||
+    cachedFiles.find(f => !f.modified && f.tag && item.tag && f.tag === item.tag) ||
+    cachedFiles.find(f => String(f.releaseId) === String(item.id)) ||
+    cachedFiles.find(f => f.tag && item.tag && f.tag === item.tag) || null;
+}
+
+function makePill(text, cls) {
+  const s = document.createElement('span');
+  s.className = `pill ${cls}`;
+  s.textContent = text;
+  return s;
+}
+
+function renderReleasesList() {
+  const listEl = $('#rel-list');
+  listEl.replaceChildren();
+  const busy = releaseWriteBusy();
+  const latestStable = releaseItems.find(item => !item.prerelease);
+  const q = relQuery.trim().toLowerCase();
+
+  $('#rf-all').textContent = `全部版本 (${releaseItems.length})`;
+  $('#rf-cached').textContent = `已缓存 (${cachedFiles.length})`;
+  $('#b-cache').textContent = `${cachedFiles.length} 个版本`;
+
+  const matched = [];
+  const usedCacheIds = new Set();
+  releaseItems.forEach(item => {
+    const cache = findCacheForRelease(item);
+    if (cache) usedCacheIds.add(cache.cacheId);
+    if (relFilter === 'cached' && !cache) return;
+    if (q) {
+      const hay = `${item.tag} ${item.name || ''} ${item.body || ''}`.toLowerCase();
+      if (!hay.includes(q)) return;
+    }
+    matched.push({ item, cache });
+  });
+
+  // Also show orphan cached files (e.g., from older pages) when viewing cached or searching
+  const orphanCaches = cachedFiles.filter(f => !usedCacheIds.has(f.cacheId)).filter(f => {
+    if (relFilter !== 'cached' && !q) return false;
+    if (!q) return true;
+    return `${f.tag || ''} ${f.filename || ''}`.toLowerCase().includes(q);
+  });
+
+  if (!matched.length && !orphanCaches.length) {
+    const empty = document.createElement('div');
+    empty.className = 'rel-empty';
+    empty.textContent = releaseListLoading ? '正在读取 GitHub 发布版本…' : (q ? '没有找到匹配的汉化版本' : (relFilter === 'cached' ? '暂无本地缓存版本，可切换至「全部版本」下载' : '没有可下载的汉化包'));
+    listEl.appendChild(empty);
+  }
+
+  matched.forEach(({ item, cache }) => {
+    const isFeatured = item === latestStable;
+    const itemKey = String(item.id);
+    const isExpanded = expandedReleaseIds.has(itemKey);
+    const card = document.createElement('article');
+    card.className = 'rel-card' + (isFeatured ? ' featured' : '') + (isExpanded ? ' expanded' : '');
+
+    const top = document.createElement('div');
+    top.className = 'rel-top';
+    const info = document.createElement('div');
+    info.style.cssText = 'min-width:0;flex:1';
+
+    const titleRow = document.createElement('div');
+    titleRow.className = 'rel-title-row';
+    const tagEl = document.createElement('span');
+    tagEl.className = 'rel-tag';
+    tagEl.textContent = item.tag;
+    titleRow.appendChild(tagEl);
+    if (isFeatured) titleRow.appendChild(makePill('最新正式版', 'blue'));
+    if (item.prerelease) titleRow.appendChild(makePill('预发布', 'warn'));
+    if (cache) {
+      if (cache.modified) titleRow.appendChild(makePill('缓存异常', 'err'));
+      else if (lastReleaseInstallation && lastReleaseInstallation.cacheId === cache.cacheId) titleRow.appendChild(makePill('本次已安装', 'green'));
+      else titleRow.appendChild(makePill('已缓存', 'neutral'));
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'rel-meta';
+    const sizeSpan = document.createElement('span');
+    sizeSpan.textContent = item.asset ? formatReleaseBytes(item.asset.size) : '未知大小';
+    const dateSpan = document.createElement('span');
+    const pubDate = formatReleaseDate(item.publishedAt);
+    dateSpan.textContent = pubDate ? `${pubDate} 发布` : '未知发布时间';
+    const shaSpan = document.createElement('span');
+    shaSpan.className = 'ok';
+    shaSpan.append(createIconSvg('#i-shield', 'ic sm'), document.createTextNode('SHA-256'));
+    meta.append(sizeSpan, dateSpan, shaSpan);
+
+    const sum = document.createElement('p');
+    sum.className = 'rel-sum';
+    const firstLine = String(item.body || '').split(/\r?\n/).map(l => l.replace(/^[\s#>*\-•·]+/, '').trim()).find(l => l && !/^-{3,}$/.test(l));
+    sum.textContent = item.name && item.name !== item.tag ? item.name : (firstLine || '点击下方查看完整更新说明');
+    info.append(titleRow, meta, sum);
+
+    const acts = document.createElement('div');
+    acts.className = 'rel-acts';
+    if (cache && !cache.modified) {
+      const btnInst = document.createElement('button');
+      btnInst.className = `btn ${isFeatured ? 'filled' : 'tonal'} sm sl`;
+      btnInst.type = 'button';
+      btnInst.textContent = '立即安装';
+      btnInst.disabled = busy;
+      btnInst.onclick = () => installReleaseCache(cache);
+      acts.appendChild(btnInst);
+    } else {
+      const btnDl = document.createElement('button');
+      btnDl.className = `btn ${isFeatured ? 'filled' : 'tonal'} sm sl`;
+      btnDl.type = 'button';
+      btnDl.textContent = '下载并安装';
+      btnDl.disabled = busy;
+      btnDl.onclick = () => startReleaseAction(item, true);
+      const btnOnly = document.createElement('button');
+      btnOnly.className = 'btn text sm sl';
+      btnOnly.type = 'button';
+      btnOnly.textContent = '仅下载';
+      btnOnly.disabled = busy;
+      btnOnly.onclick = () => startReleaseAction(item, false);
+      acts.append(btnDl, btnOnly);
+    }
+    if (cache) {
+      const btnDel = document.createElement('button');
+      btnDel.className = 'icon-btn sl';
+      btnDel.type = 'button';
+      btnDel.title = '删除缓存';
+      btnDel.setAttribute('aria-label', `删除 ${item.tag} 缓存`);
+      btnDel.disabled = busy || deletingReleaseCaches.has(cache.cacheId);
+      btnDel.appendChild(createIconSvg('#i-del', 'ic sm'));
+      btnDel.onclick = () => deleteReleaseCache(cache, btnDel);
+      acts.appendChild(btnDel);
+    }
+    top.append(info, acts);
+
+    const notesWrap = document.createElement('div');
+    notesWrap.className = 'rel-notes-wrap';
+    const notesInner = document.createElement('div');
+    const notesPre = document.createElement('div');
+    notesPre.className = 'rel-notes';
+    notesPre.textContent = item.body || '该发布没有填写更新说明。';
+    notesInner.appendChild(notesPre);
+    notesWrap.appendChild(notesInner);
+
+    const foot = document.createElement('div');
+    foot.className = 'rel-foot';
+    const toggleBtn = document.createElement('button');
+    toggleBtn.className = 'link-btn sl';
+    toggleBtn.type = 'button';
+    const toggleLabel = document.createElement('span');
+    toggleLabel.textContent = isExpanded ? '收起说明' : '查看更新说明';
+    toggleBtn.append(toggleLabel, createIconSvg('#i-chev', 'ic sm chev'));
+    toggleBtn.onclick = () => {
+      const exp = card.classList.toggle('expanded');
+      if (exp) expandedReleaseIds.add(itemKey);
+      else expandedReleaseIds.delete(itemKey);
+      toggleLabel.textContent = exp ? '收起说明' : '查看更新说明';
+    };
+    foot.appendChild(toggleBtn);
+    if (VALID_GH_URL.test(item.releaseUrl || '')) {
+      const a = document.createElement('a');
+      a.href = item.releaseUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'GitHub Release ↗';
+      foot.appendChild(a);
+    }
+    card.append(top, notesWrap, foot);
+    listEl.appendChild(card);
+  });
+
+  orphanCaches.forEach(cache => {
+    const card = document.createElement('article');
+    card.className = 'rel-card';
+    const top = document.createElement('div');
+    top.className = 'rel-top';
+    const info = document.createElement('div');
+    info.style.cssText = 'min-width:0;flex:1';
+    const titleRow = document.createElement('div');
+    titleRow.className = 'rel-title-row';
+    const tagEl = document.createElement('span');
+    tagEl.className = 'rel-tag';
+    tagEl.textContent = cache.tag || cache.filename;
+    titleRow.append(tagEl, makePill(cache.modified ? '缓存异常' : '已缓存', cache.modified ? 'err' : 'neutral'));
+    const meta = document.createElement('div');
+    meta.className = 'rel-meta';
+    const s1 = document.createElement('span');
+    const dlDate = formatReleaseDate(cache.downloadedAt);
+    s1.textContent = [formatReleaseBytes(cache.size), dlDate ? `${dlDate} 下载` : '已下载'].filter(Boolean).join(' · ');
+    meta.appendChild(s1);
+    const pPath = document.createElement('p');
+    pPath.className = 'rel-sum';
+    pPath.textContent = cache.path;
+    info.append(titleRow, meta, pPath);
+
+    const acts = document.createElement('div');
+    acts.className = 'rel-acts';
+    const btnInst = document.createElement('button');
+    btnInst.className = 'btn tonal sm sl';
+    btnInst.type = 'button';
+    btnInst.textContent = '立即安装';
+    btnInst.disabled = busy || Boolean(cache.modified);
+    btnInst.onclick = () => installReleaseCache(cache);
+    const btnDel = document.createElement('button');
+    btnDel.className = 'icon-btn sl';
+    btnDel.type = 'button';
+    btnDel.title = '删除缓存';
+    btnDel.setAttribute('aria-label', `删除 ${cache.tag || cache.filename} 缓存`);
+    btnDel.disabled = busy || deletingReleaseCaches.has(cache.cacheId);
+    btnDel.appendChild(createIconSvg('#i-del', 'ic sm'));
+    btnDel.onclick = () => deleteReleaseCache(cache, btnDel);
+    acts.append(btnInst, btnDel);
+    top.append(info, acts);
+    card.appendChild(top);
+    listEl.appendChild(card);
+  });
+
+  const moreBtn = $('#btn-release-more');
+  moreBtn.hidden = !releaseHasMore || relFilter === 'cached';
+  moreBtn.disabled = releaseListLoading || releaseInstallBusy;
+}
+
+function clearInstallFlowDetails() {
+  $('#flow-verify').textContent = '';
+  $('#flow-hash').textContent = '';
+  $('#flow-path').textContent = '';
+  $('#flow-backup').textContent = '';
+}
+
+function dismissInstallFlow() {
+  if (releaseInstallBusy || releaseDownloadStarting || releaseDownload.status === 'downloading') return;
+  $('#install-flow').hidden = true;
+  $('#flow-err').hidden = true;
+  $('#flow-details').hidden = true;
+  clearInstallFlowDetails();
+  if (releaseDownload.status !== 'idle') {
+    releaseDownload = { status: 'idle' };
+  }
+  renderHeroAndStatus();
+  updateReleaseControls();
+}
+
+function updateReleaseControls() {
+  $('#btn-release-refresh').disabled = releaseListLoading || releaseInstallBusy;
+  const alreadyInstalled = Boolean(lastReleaseInstallation && releaseDownload.cacheId && lastReleaseInstallation.cacheId === releaseDownload.cacheId);
+  const canInstallCached = releaseDownload.status === 'completed' && Boolean(releaseDownload.cacheId) && !alreadyInstalled;
+  $('#btn-install-cached').hidden = !canInstallCached;
+  $('#btn-install-cached').disabled = releaseWriteBusy() || !canInstallCached;
+  const busy = releaseInstallBusy || releaseDownloadStarting || releaseDownload.status === 'downloading';
+  const flowVisible = !$('#install-flow').hidden;
+  $('#btn-flow-dismiss').hidden = busy || !flowVisible;
+  renderReleasesList();
+}
+
+async function loadReleases(reset = true) {
+  if (releaseListLoading || releaseInstallBusy) return;
+  releaseListLoading = true;
+  releaseListError = '';
+  const errBanner = $('#release-list-error');
+  const srcBanner = $('#release-source-banner');
+  errBanner.hidden = true;
+  updateReleaseControls();
+  try {
+    let page = reset ? 1 : releasePage + 1;
+    let items = reset ? [] : [...releaseItems];
+    let more;
+    let source = releaseSource || 'api';
+    do {
+      const data = await releaseRequest(`/api/releases?page=${page}`);
+      if (!Array.isArray(data.releases)) throw new Error('服务返回的版本列表格式不正确。');
+      source = data.source || 'api';
+      const byId = new Map(items.map(item => [String(item.id), item]));
+      data.releases.filter(item => item.asset).forEach(item => byId.set(String(item.id), item));
+      items = [...byId.values()].sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0));
+      more = Boolean(data.hasMore);
+      if (!reset || items.some(item => !item.prerelease) || !more || page >= 5) break;
+      page++;
+    } while (more);
+    releaseItems = items;
+    releasePage = page;
+    releaseHasMore = more;
+    releaseSource = source;
+    if (releaseSource === 'web-fallback') {
+      srcBanner.textContent = 'GitHub API 当前受限，已自动切换至网页通道加载近期版本；配置环境变量 GITHUB_TOKEN 可恢复完整分页。';
+      srcBanner.hidden = false;
+    } else {
+      srcBanner.hidden = true;
+    }
+    updateSummaryCard();
+    renderHeroAndStatus();
+  } catch (error) {
+    releaseListError = error.message || '加载发布版本失败';
+    errBanner.textContent = releaseListError;
+    errBanner.hidden = false;
+    srcBanner.hidden = true;
+    updateSummaryCard();
+    renderHeroAndStatus();
+  } finally {
+    releaseListLoading = false;
+    updateReleaseControls();
+  }
+}
+
+async function loadReleaseCache() {
+  if (releaseCacheLoading || deletingReleaseCaches.size) { releaseCacheRefreshPending = true; return; }
+  releaseCacheRefreshPending = false;
+  releaseCacheLoading = true;
+  try {
+    const data = await releaseRequest('/api/release-cache');
+    if (!Array.isArray(data.files)) throw new Error('服务返回的缓存列表格式不正确。');
+    cachedFiles = data.files;
+    renderReleasesList();
+  } catch (error) {
+    appendLog(`[缓存] 读取缓存失败: ${error.message}`);
+  } finally {
+    releaseCacheLoading = false;
+    if (releaseCacheRefreshPending) loadReleaseCache();
+  }
+}
+
+function refreshAllReleases() {
+  const btn = $('#btn-release-refresh');
+  btn.classList.add('spin');
+  Promise.all([loadReleases(true), loadReleaseCache(), checkReleaseUpdate(true)]).finally(() => {
+    setTimeout(() => btn.classList.remove('spin'), 400);
+  });
+}
+
+function renderReleaseDownload(state) {
+  releaseDownload = state || { status: 'idle' };
+  const status = releaseDownload.status;
+  const flow = $('#install-flow');
+  const errEl = $('#flow-err');
+  const details = $('#flow-details');
+
+  if (status === 'idle' && !releaseInstallBusy) {
+    flow.hidden = true;
+    $('#ring-prog').style.strokeDashoffset = 252;
+    errEl.hidden = true;
+    details.hidden = true;
+    renderHeroAndStatus();
+    updateReleaseControls();
+    return;
+  }
+
+  flow.hidden = false;
+  const received = formatReleaseBytes(releaseDownload.receivedBytes || 0);
+  const total = Number(releaseDownload.totalBytes);
+  const rawPercent = releaseDownload.percent == null ? (total > 0 ? 100 * Number(releaseDownload.receivedBytes || 0) / total : NaN) : Number(releaseDownload.percent);
+  const percent = Math.max(0, Math.min(100, rawPercent));
+  const tag = releaseDownload.tag || '';
+  const bar = $('#bar-fill');
+
+  if (status === 'downloading') {
+    setHeroSteps(1);
+    $('#flow-title').textContent = `正在下载 ${tag || '汉化包'}`;
+    $('#flow-stat').textContent = `${received}${total > 0 ? ` / ${formatReleaseBytes(total)}` : ''}${Number.isFinite(percent) ? ` · ${percent.toFixed(0)}%` : ''}`;
+    bar.classList.toggle('indet', !Number.isFinite(percent));
+    bar.style.width = Number.isFinite(percent) ? `${percent}%` : '45%';
+    $('#ring-prog').style.strokeDashoffset = Number.isFinite(percent) ? String(252 - 252 * percent / 100) : '180';
+    errEl.hidden = true;
+    details.hidden = true;
+  } else if (status === 'completed') {
+    setHeroSteps(releaseInstallBusy ? 3 : 2);
+    $('#flow-title').textContent = releaseInstallBusy ? `正在备份原版并替换 app.asar (${tag})` : `${tag} 下载完成 · SHA-256 校验通过`;
+    $('#flow-stat').textContent = `${received} · 100%`;
+    bar.classList.remove('indet');
+    bar.style.width = '100%';
+    $('#ring-prog').style.strokeDashoffset = '0';
+    errEl.hidden = true;
+    details.hidden = false;
+    clearInstallFlowDetails();
+    $('#flow-verify').textContent = releaseDownload.verified ? '校验状态：SHA-256 校验通过，文件已安全缓存。' : '校验状态：文件已缓存。';
+    $('#flow-hash').textContent = releaseDownload.sha256 ? `SHA-256：${releaseDownload.sha256}` : '';
+    $('#flow-path').textContent = releaseDownload.path ? `缓存路径：${releaseDownload.path}` : '';
+  } else if (status === 'failed') {
+    pendingReleaseInstall = null;
+    bar.classList.remove('indet');
+    bar.style.width = '0%';
+    $('#ring-prog').style.strokeDashoffset = '252';
+    $('#flow-title').textContent = `${tag || '汉化包'} 下载失败`;
+    $('#flow-stat').textContent = '已中止';
+    errEl.textContent = releaseDownload.error || '下载未完成，请重试。';
+    errEl.hidden = false;
+    details.hidden = true;
+    clearInstallFlowDetails();
+  }
+
+  $('#btn-progress-refresh').hidden = true;
+  renderHeroAndStatus();
+  updateReleaseControls();
+}
+
+function scheduleReleaseDownloadPoll(delay = 1000) {
+  if (releaseDownloadTimer) clearTimeout(releaseDownloadTimer);
+  releaseDownloadTimer = releaseDownload.status === 'downloading' ? setTimeout(readReleaseDownload, delay) : null;
+}
+
+async function readReleaseDownload() {
+  if (releaseDownloadPolling) return;
+  releaseDownloadPolling = true;
+  const requestRevision = releaseDownloadRevision;
+  if (releaseDownloadTimer) clearTimeout(releaseDownloadTimer);
+  releaseDownloadTimer = null;
+  try {
+    const data = await releaseRequest('/api/release-download');
+    if (requestRevision !== releaseDownloadRevision) return;
+    const wasDownloading = releaseDownload.status === 'downloading';
+    renderReleaseDownload(data.download);
+    if (wasDownloading && releaseDownload.status === 'completed') {
+      showToast(`${releaseDownload.tag} 下载完成，文件已缓存。`, 'success');
+      loadReleaseCache();
+    }
+    if (wasDownloading && releaseDownload.status === 'failed') showToast(`下载失败：${releaseDownload.error || '请查看详情'}`, 'error');
+    maybeInstallPendingRelease();
+  } catch (error) {
+    if (requestRevision !== releaseDownloadRevision) return;
+    $('#install-flow').hidden = false;
+    $('#flow-err').textContent = `无法读取下载状态：${error.message}`;
+    $('#flow-err').hidden = false;
+    $('#btn-progress-refresh').hidden = false;
+  } finally {
+    releaseDownloadPolling = false;
+    scheduleReleaseDownloadPoll(1500);
+  }
+}
+
+async function startReleaseAction(item, installAfterDownload = false) {
+  if (!item || releaseWriteBusy()) return;
+  switchTab('home', { interactive: true });
+  pendingReleaseInstall = installAfterDownload ? { releaseId: item.id, tag: item.tag } : null;
+  releaseDownloadStarting = true;
+  releaseDownloadRevision++;
+  $('#install-flow').hidden = false;
+  setHeroSteps(1);
+  $('#flow-title').textContent = `正在准备下载 ${item.tag}…`;
+  $('#flow-stat').textContent = '连接中';
+  $('#bar-fill').classList.add('indet');
+  $('#bar-fill').style.width = '45%';
+  $('#flow-err').hidden = true;
+  $('#flow-details').hidden = true;
+  clearInstallFlowDetails();
+  renderHeroAndStatus();
+  updateReleaseControls();
+  try {
+    const data = await releaseRequest('/api/release-download', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ releaseId: item.id })
+    });
+    renderReleaseDownload(data.download);
+    if (releaseDownload.status === 'completed') {
+      showToast(`${item.tag} 已下载并保存在缓存中。`, 'success');
+      loadReleaseCache();
+    }
+    scheduleReleaseDownloadPoll();
+  } catch (error) {
+    pendingReleaseInstall = null;
+    $('#install-flow').hidden = false;
+    $('#flow-title').textContent = `${item.tag} 下载启动失败`;
+    $('#flow-stat').textContent = '失败';
+    $('#bar-fill').classList.remove('indet');
+    $('#bar-fill').style.width = '0%';
+    $('#flow-err').textContent = error.message;
+    $('#flow-err').hidden = false;
+    $('#flow-details').hidden = true;
+    $('#btn-progress-refresh').hidden = false;
+    showToast(error.message, 'error');
+  } finally {
+    releaseDownloadStarting = false;
+    renderHeroAndStatus();
+    updateReleaseControls();
+    maybeInstallPendingRelease();
+  }
+}
+
+async function maybeInstallPendingRelease() {
+  if (!pendingReleaseInstall || releaseDownloadStarting || releaseInstallBusy || releaseDownload.status !== 'completed') return;
+  const intent = pendingReleaseInstall;
+  pendingReleaseInstall = null;
+  updateReleaseControls();
+  if (String(releaseDownload.releaseId) !== String(intent.releaseId)) return;
+  await installReleaseCache({ cacheId: releaseDownload.cacheId, tag: releaseDownload.tag || intent.tag, path: releaseDownload.path });
+}
+
+function installDownloadedRelease() {
+  if (releaseDownload.status !== 'completed') return;
+  installReleaseCache({ cacheId: releaseDownload.cacheId, tag: releaseDownload.tag, path: releaseDownload.path });
+}
+
+function setReleaseInstallBusy(busy) {
+  releaseInstallBusy = busy;
+  const controls = [
+    'btn-localize', 'btn-restore', 'btn-launch', 'btn-rail-stop', 'btn-kill', 'btn-cache',
+    'btn-detect', 'btn-path-default', 'btn-path-custom', 'btn-auto-restore',
+    'tgt-win-owner', 'chk-default-path', 'input-custom-path',
+    'quick-detect', 'quick-cache', 'quick-restore'
+  ];
+  controls.forEach(id => {
+    const control = releaseElement(id);
+    if (!control) return;
+    if (busy) { releaseInstallControlStates.set(id, control.disabled); control.disabled = true; }
+    else { control.disabled = releaseInstallControlStates.get(id) || false; }
+  });
+  if (!busy) releaseInstallControlStates.clear();
+  renderHeroAndStatus();
+  updateReleaseControls();
+}
+
+async function installReleaseCache(file) {
+  if (releaseWriteBusy()) return;
+  if (!file.cacheId || !file.path) { showToast('没有可安装的下载缓存，请重新下载。', 'error'); return; }
+  const params = getParams();
+  if (!params.useDefault && !params.customPath) { openSettings(); showToast('请先填写要安装到的自定义路径。', 'warning'); return; }
+  if (document.querySelector('.actions-panel .is-loading')) { showToast('当前有其他操作正在进行，请完成后再安装。', 'warning'); return; }
+
+  switchTab('home', { interactive: true });
+  setReleaseInstallBusy(true);
+  const flow = $('#install-flow');
+  flow.hidden = false;
+  setHeroSteps(3);
+  $('#flow-title').textContent = `正在确认 ${file.tag} 的安装目标…`;
+  $('#flow-stat').textContent = '准备中';
+  $('#flow-err').hidden = true;
+  $('#flow-details').hidden = true;
+  clearInstallFlowDetails();
+  let confirmed = false;
+  try {
+    const target = await releaseRequest(`/api/status?${new URLSearchParams(params)}`, {}, false);
+    if (!target.asarPath) throw new Error('无法读取安装目标，请检查路径配置。');
+    const cfg = params.useDefault ? `默认安装路径（账户：${params.username || target.defaultUsername || '当前账户'}）` : `自定义目录：${params.customPath}`;
+    confirmed = await showConfirm(
+      '安装所选汉化版本',
+      `汉化包版本：${file.tag}\n安装目标：${target.asarPath}\n目标配置：${cfg}\n\n请先保存所有未保存的编辑。确认后，如客户端正在运行，将强制结束所有 Antigravity 实例及后台语言服务，再备份并安装。\n\n相同文件直接跳过；相同内容的备份会复用。`,
+      target.isRunning ? '结束进程并安装' : '确认安装'
+    );
+    if (!confirmed) {
+      $('#flow-title').textContent = '已取消安装，下载缓存保留。';
+      $('#flow-stat').textContent = '已取消';
+      return;
+    }
+    $('#flow-title').textContent = `正在检查进程并安装 ${file.tag}…`;
+    $('#flow-stat').textContent = '安装中';
+    const data = await releaseRequest('/api/release-install', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cacheId: file.cacheId, ...params, forceStop: true })
+    });
+    if (!data.installed || !data.installed.asarPath) throw new Error('服务未返回安装结果，请检查日志。');
+    lastReleaseInstallation = { cacheId: file.cacheId, ...data.installed };
+    const skipped = data.installed.skipped === true;
+    $('#flow-title').textContent = skipped ? `${data.installed.tag || file.tag} 已是当前安装文件（已跳过重复替换）` : `${data.installed.tag || file.tag} 安装完成`;
+    $('#flow-stat').textContent = '100%';
+    $('#bar-fill').classList.remove('indet');
+    $('#bar-fill').style.width = '100%';
+    setHeroSteps(4);
+    $('#flow-details').hidden = false;
+    clearInstallFlowDetails();
+    $('#flow-verify').textContent = '校验状态：已通过 SHA-256 校验并安全部署。';
+    $('#flow-path').textContent = `安装目标：${data.installed.asarPath}`;
+    $('#flow-backup').textContent = data.installed.backupPath ? `安装前备份：${data.installed.backupPath}` : '';
+    showToast(skipped ? '已安装相同文件，无需重复安装。' : `${data.installed.tag || file.tag} 汉化包已安装！`, 'success');
+    if (!skipped) celebrateSparks();
+    loadReleaseCache();
+  } catch (error) {
+    $('#flow-title').textContent = confirmed ? '安装未完成，下载缓存保留' : '安装准备未完成';
+    $('#flow-stat').textContent = '失败';
+    $('#flow-err').textContent = error.message;
+    $('#flow-err').hidden = false;
+    showToast(`安装未完成：${error.message}`, 'error');
+  } finally {
+    setReleaseInstallBusy(false);
+    updateStatus();
+  }
+}
+
+async function deleteReleaseCache(file, button) {
+  if (releaseCacheLoading || releaseWriteBusy()) return;
+  deletingReleaseCaches.add(file.cacheId);
+  if (button) button.disabled = true;
+  updateReleaseControls();
+  let removed = false;
+  try {
+    const confirmed = await showConfirm('删除已下载版本', `是否删除 ${file.tag} 的下载缓存？\n${file.path}\n\n此操作仅删除下载文件，不会更改已安装的 Antigravity。`);
+    if (!confirmed) return;
+    const result = await releaseRequest('/api/release-cache', {
+      method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cacheId: file.cacheId })
+    });
+    removed = true;
+    showToast(`已删除 ${file.tag} 的下载缓存。${result.warning || ''}`, result.warning ? 'info' : 'success');
+  } catch (error) {
+    showToast(`删除失败：${error.message}`, 'error');
+  } finally {
+    deletingReleaseCaches.delete(file.cacheId);
+    if (button) button.disabled = false;
+    if (removed) {
+      if (releaseDownload.path === file.path) {
+        releaseDownloadRevision++;
+        renderReleaseDownload({ status: 'idle' });
+      }
+      loadReleaseCache();
+    } else if (releaseCacheRefreshPending) loadReleaseCache();
+    updateReleaseControls();
+  }
+}
+
+async function checkReleaseUpdate(isSilent = false) {
+  if (!isSilent) switchTab('releases', { interactive: true });
+  if (isCheckingRelease) return;
+  isCheckingRelease = true;
+  try {
+    const data = await releaseRequest('/api/check-release');
+    latestCheckResult = data;
+    const panelVer = data.releaseVersion || data.currentVersion;
+    if (panelVer) setLocalScriptVersion(panelVer);
+    const navDot = $('#nav-dot');
+    const vd = $('#version-display');
+    if (data.hasUpdate) {
+      if (navDot) navDot.hidden = false;
+      if (vd) vd.textContent = `发现新版 v${data.latestVersion}（控制中心 v${localScriptVersion}）`;
+      showToast(`发现新版本 v${data.latestVersion}，可在「版本与补丁」中安装。`, 'info', 5000);
+    } else {
+      if (navDot) navDot.hidden = true;
+      if (vd && localScriptVersion) vd.textContent = `控制中心 v${localScriptVersion}`;
+    }
+    updateSummaryCard();
+    renderHeroAndStatus();
+  } catch (err) {
+    appendLog(`[系统] 检查词库更新未完成: ${err.message}`);
+    if (!isSilent) showToast(`检查更新失败：${err.message}`, 'error');
+  } finally {
+    isCheckingRelease = false;
+  }
+}
+
+/* Init */
+applyTheme(currentTheme);
+togglePathInput();
+const ind = $('#nav-ind');
+ind.style.transition = 'none';
+moveInd($('.nav button[aria-selected="true"]'));
+requestAnimationFrame(() => { moveInd($('.nav button[aria-selected="true"]')); ind.style.transition = ''; });
+
+updateStatus();
+fetchLogs();
+startPolling(2500);
+loadReleases(true);
+readReleaseDownload();
+loadReleaseCache();
+setTimeout(() => checkReleaseUpdate(true), 1200);
+</script>
+</body>
+</html>
