@@ -1,6 +1,6 @@
 # Antigravity 中文汉化与增强套件 (Clean-Room Edition)
 
-专为 **Google Antigravity Desktop（适配 v2.39.0+）** 打造的**纯净无侵权源码补丁仓库**，基于开源社区 **[antigravity-cn-community/Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)**（MIT 协议）进行二次增强，新增 **提示词增强插件（Prompt Enhancer）**、**AI 思考过程实时汉化** 及 **Windows 体验优化**。
+专为 **Google Antigravity Desktop（适配 v2.40.0+）** 打造的**纯净无侵权源码补丁仓库**，基于开源社区 **[antigravity-cn-community/Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)**（MIT 协议）进行二次增强，新增 **提示词增强插件（Prompt Enhancer）**、**AI 思考过程实时汉化** 及 **Windows 体验优化**。
 
 > [!IMPORTANT]
 > **版权合规与纯净仓库声明（Clean-Room Guarantee）**  
@@ -10,7 +10,7 @@
 
 ## 核心功能一览
 
-1. **Antigravity v2.39.0 全量界面汉化（继承上游 MIT 引擎）**
+1. **Antigravity v2.40.0 全量界面汉化（继承上游 MIT 引擎）**
    - 覆盖主界面、5 小时滚动限流提示、规划模式、系统设置、安全沙盒、Remote SSH、Computer Use 桌面控制、原生菜单与托盘等核心模块，严格保持代码编辑器、用户输入与 AI 对话 Markdown 正文物理免疫。
 2. **Windows 专属体验优化**
    - 自动注入 `lang="zh-CN"` 与微软雅黑 UI 字体回退（不干扰等宽代码字体）；
@@ -33,7 +33,7 @@
 ## 快速安装指南
 
 ### 前置条件
-- 已安装官方 **Google Antigravity Desktop**（当前已适配 `v2.39.0`）；
+- 已安装官方 **Google Antigravity Desktop**（当前已适配 `v2.40.0`）；
 - 已安装 **Node.js >= 18.18.0**（用于本地解包、注入并重打包你自己的 `app.asar`）。
 
 ### Windows 一键安装
