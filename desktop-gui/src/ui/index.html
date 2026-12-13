@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Antigravity 汉化与增强工具箱</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-text: #ffffff;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --info: #1d4ed8;
+    --info-bg: #dbeafe;
+    --log-bg: #0f172a;
+    --log-text: #e2e8f0;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  html[data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #263248;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-text: #ffffff;
+    --ok: #4ade80;
+    --ok-bg: rgba(34, 197, 94, 0.16);
+    --warn: #fbbf24;
+    --warn-bg: rgba(245, 158, 11, 0.16);
+    --err: #f87171;
+    --err-bg: rgba(239, 68, 68, 0.16);
+    --info: #60a5fa;
+    --info-bg: rgba(59, 130, 246, 0.16);
+    --log-bg: #060a14;
+    --log-text: #cbd5e1;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.45;
+    user-select: none;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 16px 18px;
+    gap: 12px;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  }
+  h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--info-bg);
+    color: var(--info);
+  }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.err { background: var(--err-bg); color: var(--err); }
+  .badge.neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  .path-bar {
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .path-bar label {
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .path-bar input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12.5px;
+    outline: none;
+  }
+  .path-bar input:focus { border-color: var(--primary); }
+
+  .btn {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-text);
+  }
+  .btn.primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+  .btn.danger:hover:not(:disabled) { border-color: var(--err); color: var(--err); }
+  .btn.sm { height: 27px; padding: 0 9px; font-size: 12px; }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stat {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-label {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .stat-val {
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .action-card {
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .action-card.featured {
+    border-color: rgba(37, 99, 235, 0.35);
+    background: linear-gradient(180deg, rgba(37, 99, 235, 0.045), transparent 65%), var(--surface);
+  }
+  .action-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .action-desc {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .action-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .log-card {
+    flex: 1;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .log-head {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .log-body {
+    flex: 1;
+    background: var(--log-bg);
+    color: var(--log-text);
+    padding: 10px 12px;
+    overflow-y: auto;
+    font-family: Consolas, "Cascadia Mono", "Microsoft YaHei UI", monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    user-select: text;
+  }
+  .log-line { margin: 0 0 2px 0; word-break: break-all; }
+  .log-line.success { color: #4ade80; }
+  .log-line.warn { color: #fbbf24; }
+  .log-line.error { color: #f87171; }
+  .log-ts { color: #64748b; margin-right: 6px; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 99;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 680px;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  .modal-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    user-select: text;
+  }
+  .modal-body pre {
+    margin: 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    white-space: pre-wrap;
+    font-family: Consolas, "Microsoft YaHei UI", monospace;
+    font-size: 12px;
+  }
+  .modal-foot {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="title-wrap">
+      <div class="logo">译✨</div>
+      <h1>Antigravity 汉化与增强工具箱</h1>
+      <span class="badge" id="badge-target">加载中...</span>
+      <span class="badge neutral">Clean-Room MIT · 离线单文件</span>
+    </div>
+    <button class="btn sm" id="btn-theme" type="button">切换深色/浅色</button>
+  </header>
+
+  <section class="card path-bar">
+    <label for="app-dir">客户端目录</label>
+    <input id="app-dir" type="text" placeholder="正在自动检测 %LOCALAPPDATA%\Programs\antigravity ..." />
+    <button class="btn" id="btn-browse" type="button">浏览</button>
+    <button class="btn" id="btn-open-dir" type="button">打开目录</button>
+    <button class="btn" id="btn-refresh" type="button">刷新状态</button>
+  </section>
+
+  <section class="status-grid">
+    <div class="card stat">
+      <span class="stat-label">客户端版本</span>
+      <div class="stat-val" id="st-version">检测中...</div>
+    </div>
+    <div class="card stat">
+      <span class="stat-label">中文界面状态</span>
+      <div class="stat-val" id="st-loc">检测中...</div>
+    </div>
+    <div class="card stat">
+      <span class="stat-label">提示词增强 &amp; 思考翻译</span>
+      <div class="stat-val" id="st-enh">检测中...</div>
+    </div>
+    <div class="card stat">
+      <span class="stat-label">原版备份 &amp; AGENTS.md</span>
+      <div class="stat-val" id="st-bak">检测中...</div>
+    </div>
+  </section>
+
+  <section class="actions-grid">
+    <div class="card action-card featured">
+      <div>
+        <h2 class="action-title">一键全量汉化 + 增强</h2>
+        <p class="action-desc">注入全量简体中文界面、✨ 提示词增强、译 思考过程实时翻译，以及 Windows 字体与托盘优化（版本不匹配会自动拦截防白屏）。</p>
+      </div>
+      <div class="action-btns">
+        <button class="btn primary" id="btn-full" type="button">立即安装全量汉化与增强</button>
+      </div>
+    </div>
+
+    <div class="card action-card">
+      <div>
+        <h2 class="action-title">仅装提示词增强 &amp; 思考翻译</h2>
+        <p class="action-desc">保留官方英文界面，仅在输入框旁挂载 ✨ 增强按钮、在思考栏旁挂载「译 / 原文」按钮，跨小版本更通用。</p>
+      </div>
+      <div class="action-btns">
+        <button class="btn" id="btn-enhancer" type="button">仅安装增强插件</button>
+      </div>
+    </div>
+
+    <div class="card action-card">
+      <div>
+        <h2 class="action-title">全局中文协作规则（AGENTS.md）</h2>
+        <p class="action-desc" id="rules-desc">写入 ~/.gemini/config/AGENTS.md（全程简体中文、第一人称同步、分阶段汇报、大任务切片），自动备份旧规则。</p>
+      </div>
+      <div class="action-btns">
+        <button class="btn" id="btn-rules-install" type="button">安装 / 更新规则</button>
+        <button class="btn" id="btn-rules-restore" type="button">还原备份</button>
+        <button class="btn" id="btn-rules-preview" type="button">预览内容</button>
+      </div>
+    </div>
+
+    <div class="card action-card">
+      <div>
+        <h2 class="action-title">还原官方英文原版</h2>
+        <p class="action-desc">从已保存的同版本纯净 app.asar.bak 校验 SHA-256 后无损还原为官方英文客户端。</p>
+      </div>
+      <div class="action-btns">
+        <button class="btn danger" id="btn-restore" type="button">安全还原英文原版</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="options-row">
+    <label class="checkbox-label">
+      <input type="checkbox" id="chk-autolaunch" checked />
+      操作完成后自动重启 Antigravity
+    </label>
+    <span id="busy-hint">就绪</span>
+  </div>
+
+  <section class="card log-card">
+    <div class="log-head">
+      <span>执行日志</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn sm" id="btn-copy-log" type="button">复制日志</button>
+        <button class="btn sm" id="btn-clear-log" type="button">清空</button>
+      </div>
+    </div>
+    <div class="log-body" id="log-body"></div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="modal-rules">
+  <div class="card modal">
+    <div class="modal-head">
+      <span>内置全局协作规则模板（~/.gemini/config/AGENTS.md）</span>
+      <button class="btn sm" id="btn-modal-close" type="button">关闭</button>
+    </div>
+    <div class="modal-body">
+      <pre id="rules-preview-text"></pre>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" id="btn-modal-close-2" type="button">关闭</button>
+      <button class="btn primary" id="btn-modal-install" type="button">安装此规则</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const pending = new Map();
+  let nextId = 1;
+  let busy = false;
+  let agentsPreviewCache = '';
+
+  const el = (id) => document.getElementById(id);
+  const logBody = el('log-body');
+
+  function applyTheme(mode) {
+    document.documentElement.setAttribute('data-theme', mode);
+    try { localStorage.setItem('agy_toolbox_theme', mode); } catch (_) {}
+  }
+  const savedTheme = (() => { try { return localStorage.getItem('agy_toolbox_theme'); } catch (_) { return null; } })();
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+  el('btn-theme').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  function appendLog(level, message) {
+    const now = new Date();
+    const ts = [now.getHours(), now.getMinutes(), now.getSeconds()]
+      .map(n => String(n).padStart(2, '0')).join(':');
+    const div = document.createElement('div');
+    div.className = 'log-line ' + (level || 'info');
+    const span = document.createElement('span');
+    span.className = 'log-ts';
+    span.textContent = '[' + ts + ']';
+    div.appendChild(span);
+    div.appendChild(document.createTextNode(String(message || '')));
+    logBody.appendChild(div);
+    logBody.scrollTop = logBody.scrollHeight;
+  }
+
+  function setBusy(flag, label) {
+    busy = flag;
+    el('busy-hint').textContent = flag ? (label || '处理中，请稍候...') : '就绪';
+    for (const id of [
+      'btn-browse', 'btn-refresh', 'btn-full', 'btn-enhancer',
+      'btn-rules-install', 'btn-rules-restore', 'btn-restore', 'btn-modal-install'
+    ]) {
+      const node = el(id);
+      if (node) node.disabled = flag;
+    }
+  }
+
+  function callIpc(action, payload = {}) {
+    return new Promise((resolve, reject) => {
+      const id = nextId++;
+      pending.set(id, { resolve, reject });
+      window.ipc.postMessage(JSON.stringify({ id, action, ...payload }));
+    });
+  }
+
+  window.__agyOnLog = (level, msg) => appendLog(level, msg);
+  window.__agyOnResult = (res) => {
+    const entry = pending.get(res.id);
+    if (!entry) return;
+    pending.delete(res.id);
+    if (res.ok) entry.resolve(res.data);
+    else entry.reject(new Error(res.error || '操作失败'));
+  };
+
+  function makeBadge(text, cls) {
+    const s = document.createElement('span');
+    s.className = 'badge ' + cls;
+    s.textContent = text;
+    return s;
+  }
+
+  function renderStatus(data) {
+    const { client, rules, targetVersion, agentsMd } = data;
+    agentsPreviewCache = agentsMd || '';
+    el('rules-preview-text').textContent = agentsPreviewCache;
+    el('badge-target').textContent = '适配 v' + targetVersion;
+
+    if (!el('app-dir').value.trim() && client.appDir) {
+      el('app-dir').value = client.appDir;
+    }
+
+    const stVer = el('st-version');
+    stVer.innerHTML = '';
+    if (!client.isInstalled) {
+      stVer.appendChild(makeBadge('未检测到客户端', 'err'));
+    } else {
+      const vText = client.appVersion ? ('v' + client.appVersion) : '版本未知';
+      stVer.appendChild(document.createTextNode(vText));
+      stVer.appendChild(makeBadge(
+        client.versionMatches ? '版本匹配' : ('与 v' + targetVersion + ' 不同'),
+        client.versionMatches ? 'ok' : 'warn'
+      ));
+      if (client.isRunning) {
+        stVer.appendChild(makeBadge('运行中', 'neutral'));
+      }
+    }
+
+    const stLoc = el('st-loc');
+    stLoc.innerHTML = '';
+    stLoc.appendChild(client.isLocalized
+      ? makeBadge('已汉化', 'ok')
+      : makeBadge('官方英文原版', 'neutral'));
+
+    const stEnh = el('st-enh');
+    stEnh.innerHTML = '';
+    stEnh.appendChild(client.hasPromptEnhancer
+      ? makeBadge('✨ 增强 & 译 已安装', 'ok')
+      : makeBadge('未安装', 'neutral'));
+
+    const stBak = el('st-bak');
+    stBak.innerHTML = '';
+    const bakBadgeMap = {
+      clean_match: ['原版备份有效', 'ok'],
+      polluted: ['备份被污染', 'err'],
+      stale: ['备份版本过旧', 'warn'],
+      invalid: ['备份异常', 'err'],
+      none: ['暂无原版备份', 'neutral']
+    };
+    const [bTxt, bCls] = bakBadgeMap[client.backupStatus] || ['未知', 'neutral'];
+    stBak.appendChild(makeBadge(bTxt, bCls));
+
+    const ruleBadgeMap = {
+      installed_latest: ['规则已最新', 'ok'],
+      installed_custom: ['存在自定义规则', 'warn'],
+      not_installed: ['未安装规则', 'neutral']
+    };
+    const [rTxt, rCls] = ruleBadgeMap[rules.status] || ['未知', 'neutral'];
+    stBak.appendChild(makeBadge(rTxt, rCls));
+
+    const rulesDesc = el('rules-desc');
+    if (rules.legacyWarning) {
+      rulesDesc.textContent = '目标路径: ' + rules.targetPath + '（提示：旧路径 ' + rules.legacyWarning + ' 也存在规则，建议按需清理以免重复）';
+    } else {
+      rulesDesc.textContent = '目标路径: ' + rules.targetPath + '（更新时自动生成 .bak 备份）';
+    }
+  }
+
+  async function refreshStatus(quiet = false) {
+    const appDir = el('app-dir').value.trim();
+    const data = await callIpc('status', { appDir });
+    renderStatus(data);
+    if (!quiet) appendLog('info', '状态刷新完成。');
+  }
+
+  async function runAction(label, action, extra = {}) {
+    if (busy) return;
+    setBusy(true, label);
+    try {
+      const appDir = el('app-dir').value.trim();
+      const autoLaunch = el('chk-autolaunch').checked;
+      const data = await callIpc(action, { appDir, autoLaunch, ...extra });
+      if (data && data.client && data.rules) renderStatus(data);
+      else await refreshStatus(true);
+    } catch (err) {
+      appendLog('error', err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  el('btn-browse').addEventListener('click', async () => {
+    if (busy) return;
+    setBusy(true, '等待选择目录...');
+    try {
+      const chosen = await callIpc('pick_dir', { appDir: el('app-dir').value.trim() });
+      if (chosen) {
+        el('app-dir').value = chosen;
+        await refreshStatus(false);
+      }
+    } catch (err) {
+      appendLog('error', err.message);
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  el('btn-open-dir').addEventListener('click', () => {
+    callIpc('open_dir', { appDir: el('app-dir').value.trim() }).catch(e => appendLog('error', e.message));
+  });
+
+  el('btn-refresh').addEventListener('click', () => runAction('正在检测状态...', 'status'));
+  el('btn-full').addEventListener('click', () => runAction('正在执行全量汉化与增强...', 'install_full'));
+  el('btn-enhancer').addEventListener('click', () => runAction('正在注入提示词增强与思考翻译...', 'install_enhancer'));
+  el('btn-restore').addEventListener('click', () => runAction('正在还原官方英文原版...', 'restore_official'));
+  el('btn-rules-install').addEventListener('click', () => runAction('正在安装 AGENTS.md...', 'install_rules'));
+  el('btn-rules-restore').addEventListener('click', () => runAction('正在还原 AGENTS.md 备份...', 'restore_rules'));
+
+  const modal = el('modal-rules');
+  el('btn-rules-preview').addEventListener('click', () => modal.classList.add('open'));
+  el('btn-modal-close').addEventListener('click', () => modal.classList.remove('open'));
+  el('btn-modal-close-2').addEventListener('click', () => modal.classList.remove('open'));
+  el('btn-modal-install').addEventListener('click', () => {
+    modal.classList.remove('open');
+    runAction('正在安装 AGENTS.md...', 'install_rules');
+  });
+
+  el('btn-clear-log').addEventListener('click', () => { logBody.innerHTML = ''; });
+  el('btn-copy-log').addEventListener('click', async () => {
+    const txt = Array.from(logBody.querySelectorAll('.log-line')).map(n => n.textContent).join('\n');
+    try {
+      await navigator.clipboard.writeText(txt);
+      appendLog('info', '已复制当前日志到剪贴板。');
+    } catch (_) {
+      appendLog('warn', '复制失败，请手动选中日志复制。');
+    }
+  });
+
+  appendLog('info', '工具箱已就绪，正在检测本机 Antigravity 客户端状态...');
+  refreshStatus(true).catch(e => appendLog('error', e.message));
+})();
+</script>
+</body>
+</html>

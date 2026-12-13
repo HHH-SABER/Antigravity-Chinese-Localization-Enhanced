@@ -4,6 +4,14 @@
 
 ---
 
+<a id="v2400-gui-2026-12-13"></a>
+## v2.40.0+ (2026-12-13) — 新增 Rust + WebView2 轻量单文件便携 GUI 工具箱（~1.1 MB）
+
+- 新增构建期补丁清单导出器 `scripts/export-patch-manifest.js`（`npm run build:gui-manifest`），从 `localize.js`、`src/build-injection.js` 与 `rules/AGENTS.md` 自动提取并压缩全量规则。
+- 新增 `desktop-gui/` 原生 Rust 桌面工具箱（`tao` + `wry` WebView2，通过 `npm run build:gui` 编译为 ~1.1 MB 单文件 `.exe`）：内置纯内存级 ASAR 增量重写与 SHA-256 `integrity` 校验，无需 Node.js，支持一键全量汉化+增强、仅装提示词增强、一键安装/还原/预览 `AGENTS.md` 及还原英文原版。
+
+---
+
 <a id="v2400-2026-12-12"></a>
 ## v2.40.0 (2026-12-12) — 适配官方 Antigravity v2.40.0
 

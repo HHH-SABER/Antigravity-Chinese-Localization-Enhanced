@@ -1,0 +1,23 @@
+[package]
+name = "antigravity-cn-toolbox"
+version = "2.40.0"
+edition = "2021"
+description = "Clean-Room MIT single-file portable GUI toolbox for Google Antigravity Chinese Localization, Prompt Enhancer, Thought Translator & AGENTS.md"
+license = "MIT"
+
+[dependencies]
+tao = "0.38"
+wry = "0.58"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+hex = "0.4"
+flate2 = "1"
+chrono = "0.4"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

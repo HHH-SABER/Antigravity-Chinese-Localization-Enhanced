@@ -22,3 +22,8 @@ Thumbs.db
 agy-prompt-enhancer.json
 .env
 .env.*
+
+# Rust GUI toolbox build artifacts & generated manifest
+desktop-gui/target/
+desktop-gui/generated/
+*.exe
