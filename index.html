@@ -953,6 +953,19 @@ body.anim-ready .view.active .stagger:nth-child(3) { animation-delay: 80ms; }
           <div class="console-line info">[系统] 等待操作... 双击 "打开汉化控制中心.bat" 确保服务完全启动。</div>
         </div>
       </div>
+
+      <div class="sec-box stagger">
+        <div class="sec-h">
+          <h3>进阶生态推荐 · 姊妹插件</h3>
+          <div class="chips">
+            <a class="btn text sm sl" href="https://github.com/HHH-SABER/mcp-cli-relay" target="_blank" rel="noopener noreferrer">查看 GitHub (v0.6.0)</a>
+            <button class="btn text sm sl" type="button" onclick="copyCompanionCmd()"><svg class="ic sm"><use href="#i-copy"/></svg>复制安装命令</button>
+          </div>
+        </div>
+        <p class="tip-text" style="margin:0;">
+          <strong>mcp-cli-relay</strong>：独立 Antigravity 多模型 CLI 桥接插件（不侵入汉化主包），支持串联豆包 / WorkBuddy / Qoder 及 Claude Code / Codex / Gemini CLI，内置原生「多模型控制台」、跨会话自动记账与智能接力降级，大幅节省主模型额度。
+        </p>
+      </div>
     </section>
 
     <footer class="footer">
@@ -1224,6 +1237,12 @@ function copyLogs() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => showToast('已复制全部日志到剪贴板', 'success')).catch(() => fallbackCopyText(text));
   } else fallbackCopyText(text);
+}
+function copyCompanionCmd() {
+  const cmd = 'git clone https://github.com/HHH-SABER/mcp-cli-relay.git && cd mcp-cli-relay && pip install -e . && .\\scripts\\install-plugin.ps1';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cmd).then(() => showToast('已复制 mcp-cli-relay 插件安装命令到剪贴板', 'success')).catch(() => fallbackCopyText(cmd));
+  } else fallbackCopyText(cmd);
 }
 function fallbackCopyText(text) {
   const ta = document.createElement('textarea');

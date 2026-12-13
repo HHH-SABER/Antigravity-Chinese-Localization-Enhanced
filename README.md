@@ -101,6 +101,23 @@ npm run rules:restore
 
 ---
 
+## 进阶生态推荐（姊妹插件）
+
+如果你想在汉化之外进一步**大幅节省主模型额度**，推荐使用同一作者维护的独立姊妹项目 —— **[mcp-cli-relay (`v0.6.0`)](https://github.com/HHH-SABER/mcp-cli-relay)**（标准 Antigravity Plugin，独立仓库按需安装，不增加汉化主包体积与依赖）：
+
+- **多模型低成本接力**：通过标准 MCP 串联本机 **豆包 / WorkBuddy / Qoder**，并支持一键自动扫描与可视化接入 **Claude Code、Codex CLI、Gemini CLI、OpenCode、Aider** 等任意编码 CLI，按“低成本扫库 → 主大脑窄视野规划 → 智能接力施工”大幅省额度；
+- **原生交互式「多模型控制台」**：基于 Antigravity 原生 MCP App（侧边栏 + 左侧全局入口），可视化查看跨会话消耗战报、一键校准余量、调整接力链顺位与 CLI 健康体检（面板操作零主模型 Token 消耗）。
+
+```bash
+# 快速安装为 Antigravity 标准插件（独立仓）
+git clone https://github.com/HHH-SABER/mcp-cli-relay.git
+cd mcp-cli-relay
+pip install -e .
+# Windows: .\scripts\install-plugin.ps1   |   macOS/Linux: bash ./scripts/install-plugin.sh
+```
+
+---
+
 ## 致谢与协议
 
 - 上游核心汉化引擎与词典来自 **[antigravity-cn-community/Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)**，谨向原作者 `@aabbWei` 及社区贡献者致谢。

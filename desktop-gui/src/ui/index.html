@@ -432,6 +432,17 @@
     <span id="busy-hint">就绪</span>
   </div>
 
+  <div class="card path-bar" style="padding:8px 12px;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <span style="font-size:12px;color:var(--muted);">
+      <strong style="color:var(--text);">进阶生态推荐：</strong>
+      姊妹插件 <strong style="color:var(--primary);">mcp-cli-relay (v0.6.0)</strong> — 多模型 CLI 省额度桥接 + 原生多模型控制台（独立按需安装）
+    </span>
+    <div style="display:flex;gap:6px;">
+      <button class="btn sm" id="btn-copy-relay-url" type="button">复制仓库链接</button>
+      <button class="btn sm" id="btn-copy-relay-cmd" type="button">复制安装命令</button>
+    </div>
+  </div>
+
   <section class="card log-card">
     <div class="log-head">
       <span>执行日志</span>
@@ -660,6 +671,24 @@
   });
 
   el('btn-clear-log').addEventListener('click', () => { logBody.innerHTML = ''; });
+  el('btn-copy-relay-url').addEventListener('click', async () => {
+    const url = 'https://github.com/HHH-SABER/mcp-cli-relay';
+    try {
+      await navigator.clipboard.writeText(url);
+      appendLog('info', '已复制姊妹插件仓库地址：' + url);
+    } catch (_) {
+      appendLog('warn', '复制失败，请手动访问：' + url);
+    }
+  });
+  el('btn-copy-relay-cmd').addEventListener('click', async () => {
+    const cmd = 'git clone https://github.com/HHH-SABER/mcp-cli-relay.git && cd mcp-cli-relay && pip install -e . && .\\scripts\\install-plugin.ps1';
+    try {
+      await navigator.clipboard.writeText(cmd);
+      appendLog('info', '已复制 mcp-cli-relay 一键安装命令到剪贴板。');
+    } catch (_) {
+      appendLog('warn', '复制失败，请在终端运行：' + cmd);
+    }
+  });
   el('btn-copy-log').addEventListener('click', async () => {
     const txt = Array.from(logBody.querySelectorAll('.log-line')).map(n => n.textContent).join('\n');
     try {
