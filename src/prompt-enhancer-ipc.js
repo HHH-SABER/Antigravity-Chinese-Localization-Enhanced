@@ -144,6 +144,15 @@
     return str.replace(/\/+$/, '');
   }
 
+  function isLocalLoopbackUrl(rawUrl) {
+    try {
+      const host = new URL(String(rawUrl || '').trim()).hostname.toLowerCase();
+      return host === '127.0.0.1' || host === 'localhost' || host === '::1' || host === '[::1]';
+    } catch (_) {
+      return false;
+    }
+  }
+
   function sanitizeConfig(input, fallbackConfig) {
     const base = Object.assign({}, DEFAULT_CONFIG, fallbackConfig || {});
     const src = input && typeof input === 'object' ? input : {};
@@ -218,8 +227,8 @@
     if (!model) {
       throw new Error('模型名称（Model）不能为空');
     }
-    if (preset.requiresKey && !cfg.apiKey) {
-      throw new Error('请先配置大模型 API Key（或切换为本地 Ollama）后再使用提示词增强');
+    if (preset.requiresKey && !isLocalLoopbackUrl(cleanBase) && !cfg.apiKey) {
+      throw new Error('请先配置大模型 API Key（或切换为本地 Ollama / 127.0.0.1 本地接口）后再使用提示词增强');
     }
 
     const isGemini = cfg.provider === 'gemini' || preset.apiFormat === 'gemini';
@@ -437,13 +446,16 @@
   }
 
   async function callAiEndpoint(spec, timeoutMs) {
-    if (typeof globalThis.fetch !== 'function') {
+    const fetchFn = (electronMod && electronMod.net && typeof electronMod.net.fetch === 'function')
+      ? electronMod.net.fetch.bind(electronMod.net)
+      : globalThis.fetch;
+    if (typeof fetchFn !== 'function') {
       throw new Error('当前运行环境不支持 fetch 网络请求');
     }
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
     try {
-      const response = await globalThis.fetch(spec.url, {
+      const response = await fetchFn(spec.url, {
         method: 'POST',
         headers: spec.headers,
         body: JSON.stringify(spec.body),
@@ -503,11 +515,12 @@
     const style = typeof req.styleOverride === 'string' && req.styleOverride ? req.styleOverride : config.style;
     const preset = PROVIDER_PRESETS[config.provider] || PROVIDER_PRESETS.custom;
 
-    if (preset.requiresKey && !config.apiKey) {
+    const effectiveBaseUrl = config.baseUrl || preset.baseUrl || '';
+    if (preset.requiresKey && !isLocalLoopbackUrl(effectiveBaseUrl) && !config.apiKey) {
       return {
         ok: false,
         code: 'MISSING_API_KEY',
-        error: '请先配置大模型 API Key（或切换为本地 Ollama）后再使用提示词增强',
+        error: '请先配置大模型 API Key（或切换为本地 Ollama / 127.0.0.1 本地接口）后再使用提示词增强',
       };
     }
 
@@ -568,11 +581,12 @@
       };
     }
 
-    if (preset.requiresKey && !config.apiKey) {
+    const effectiveBaseUrl = config.baseUrl || preset.baseUrl || '';
+    if (preset.requiresKey && !isLocalLoopbackUrl(effectiveBaseUrl) && !config.apiKey) {
       return {
         ok: false,
         code: 'MISSING_API_KEY',
-        error: '请先配置大模型 API Key（或切换为本地 Ollama）后再翻译思考过程',
+        error: '请先配置大模型 API Key（或切换为本地 Ollama / 127.0.0.1 本地接口）后再翻译思考过程',
       };
     }
 

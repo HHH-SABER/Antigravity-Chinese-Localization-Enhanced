@@ -35,6 +35,15 @@
 
   const { ipcRenderer, webFrame } = resolveElectronApis();
 
+  function isLocalLoopbackUrl(rawUrl) {
+    try {
+      const host = new URL(String(rawUrl || '').trim()).hostname.toLowerCase();
+      return host === '127.0.0.1' || host === 'localhost' || host === '::1' || host === '[::1]';
+    } catch (_) {
+      return false;
+    }
+  }
+
   const COMPOSER_SELECTOR = '[data-lexical-editor="true"][contenteditable="true"], [role="textbox"][contenteditable="true"], [role="combobox"][contenteditable="true"], textarea';
   const COMPOSER_ARIA_RE = /Message input|消息输入框|Ask|输入/i;
   const PROTECTED_ANCESTOR_SELECTOR = '[data-testid="user-message-content"], .user-message, pre, code, .monaco-editor, .editor-instance, [data-agy-prompt-enhancer-popover="true"]';
@@ -982,7 +991,7 @@
       '<input type="text" data-pe-field="baseUrl" placeholder="https://api.deepseek.com/v1" style="' + inputStyle + '" />',
       '<label style="' + labelStyle + '">API Key</label>',
       '<div style="display:flex;gap:6px;">',
-      '  <input type="password" data-pe-field="apiKey" placeholder="sk-... / AIza...（本地 Ollama 可留空）" style="' + inputStyle + ';flex:1;" />',
+      '  <input type="password" data-pe-field="apiKey" placeholder="sk-... / AIza...（本地 Ollama / 127.0.0.1 接口可留空）" style="' + inputStyle + ';flex:1;" />',
       '  <button type="button" data-pe-toggle-key="true" style="border:1px solid ' + palette.inputBorder + ';background:' + palette.secondaryBg + ';color:' + palette.text + ';border-radius:6px;padding:0 8px;cursor:pointer;font-size:11px;">显示</button>',
       '</div>',
       '<label style="' + labelStyle + '">模型名称（Model）</label>',
@@ -1465,7 +1474,9 @@
     if (!cfg || typeof cfg !== 'object') return configSummary;
     const presetMap = presets && typeof presets === 'object' ? presets : {};
     const p = presetMap[cfg.provider];
-    const requiresKey = p ? Boolean(p.requiresKey) : cfg.provider !== 'ollama';
+    const effectiveBaseUrl = cfg.baseUrl || (p && p.baseUrl) || '';
+    const isLocalEndpoint = isLocalLoopbackUrl(effectiveBaseUrl);
+    const requiresKey = !isLocalEndpoint && (p ? Boolean(p.requiresKey) : cfg.provider !== 'ollama');
     const configured = !requiresKey || Boolean(cfg.apiKey && String(cfg.apiKey).trim());
     configSummary = {
       autoTranslateThought: cfg.autoTranslateThought !== false,

@@ -45,6 +45,7 @@ function loadIpcModule(options = {}) {
         return userDataDir;
       },
     },
+    net: options.net,
   };
 
   const sandbox = {
@@ -1211,5 +1212,128 @@ test('Standalone inject-prompt-enhancer injects Prompt Enhancer & Thought Transl
     new vm.Script(ipc, { filename: 'dist/ipcHandlers.js' });
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('Keyless local OpenAI-compatible endpoints (127.0.0.1 / localhost) work without API key and remote custom still requires key', async () => {
+  const { exportsBag, handlers, userDataDir } = loadIpcModule({
+    async fetch(url, init) {
+      assert.equal(url, 'http://127.0.0.1:8081/v1/chat/completions');
+      const body = JSON.parse(init.body);
+      assert.equal(body.model, 'qwen4-35b-a3b-compact');
+      assert.equal(Object.prototype.hasOwnProperty.call(init.headers, 'Authorization'), false);
+      return {
+        ok: true,
+        status: 200,
+        async text() {
+          return JSON.stringify({ choices: [{ message: { content: '本地模型增强成功' } }] });
+        },
+      };
+    },
+  });
+  try {
+    const { buildAiRequestSpec } = exportsBag;
+    const localSpec = buildAiRequestSpec(
+      { provider: 'custom', baseUrl: 'http://127.0.0.1:8081/v1', apiKey: '', model: 'qwen4-35b-a3b-compact' },
+      'sys',
+      'hello'
+    );
+    assert.equal(localSpec.url, 'http://127.0.0.1:8081/v1/chat/completions');
+    assert.equal(Object.prototype.hasOwnProperty.call(localSpec.headers, 'Authorization'), false);
+
+    const localhostSpec = buildAiRequestSpec(
+      { provider: 'custom', baseUrl: 'http://localhost:8081/v1', apiKey: '', model: 'qwen4-35b-a3b-compact' },
+      'sys',
+      'hello'
+    );
+    assert.equal(localhostSpec.url, 'http://localhost:8081/v1/chat/completions');
+
+    assert.throws(
+      () => buildAiRequestSpec(
+        { provider: 'custom', baseUrl: 'https://api.example.com/v1', apiKey: '', model: 'gpt-4o-mini' },
+        'sys',
+        'hello'
+      ),
+      /API Key/
+    );
+
+    await handlers.get('agy-prompt-enhancer:save-config')(null, {
+      provider: 'custom',
+      baseUrl: 'http://127.0.0.1:8081/v1',
+      apiKey: '',
+      model: 'qwen4-35b-a3b-compact',
+    });
+    const res = await handlers.get('agy-prompt-enhancer:enhance')(null, { text: '测试本地模型' });
+    assert.equal(res.ok, true);
+    assert.equal(res.enhanced, '本地模型增强成功');
+    assert.equal(res.model, 'qwen4-35b-a3b-compact');
+  } finally {
+    fs.rmSync(userDataDir, { recursive: true, force: true });
+  }
+});
+
+test('callAiEndpoint prefers electron.net.fetch and falls back to globalThis.fetch', async () => {
+  let netFetchCalled = false;
+  let globalFetchCalled = false;
+  const netObj = {
+    async fetch(url) {
+      assert.equal(this, netObj, 'electron.net.fetch should stay bound to electron.net');
+      netFetchCalled = true;
+      return {
+        ok: true,
+        status: 200,
+        async text() {
+          return JSON.stringify({ choices: [{ message: { content: 'from net.fetch' } }] });
+        },
+      };
+    },
+  };
+  const withNet = loadIpcModule({
+    net: netObj,
+    async fetch() {
+      globalFetchCalled = true;
+      throw new Error('global fetch should not be called when net.fetch exists');
+    },
+  });
+  try {
+    await withNet.handlers.get('agy-prompt-enhancer:save-config')(null, {
+      provider: 'ollama',
+      baseUrl: 'http://127.0.0.1:11434/v1',
+      model: 'qwen3.5-9b:8k',
+    });
+    const res = await withNet.handlers.get('agy-prompt-enhancer:enhance')(null, { text: 'hello' });
+    assert.equal(res.ok, true);
+    assert.equal(res.enhanced, 'from net.fetch');
+    assert.equal(netFetchCalled, true);
+    assert.equal(globalFetchCalled, false);
+  } finally {
+    fs.rmSync(withNet.userDataDir, { recursive: true, force: true });
+  }
+
+  let fallbackCalled = false;
+  const withoutNet = loadIpcModule({
+    async fetch() {
+      fallbackCalled = true;
+      return {
+        ok: true,
+        status: 200,
+        async text() {
+          return JSON.stringify({ choices: [{ message: { content: 'from global fetch' } }] });
+        },
+      };
+    },
+  });
+  try {
+    await withoutNet.handlers.get('agy-prompt-enhancer:save-config')(null, {
+      provider: 'ollama',
+      baseUrl: 'http://127.0.0.1:11434/v1',
+      model: 'qwen3.5-9b:8k',
+    });
+    const res = await withoutNet.handlers.get('agy-prompt-enhancer:enhance')(null, { text: 'hello' });
+    assert.equal(res.ok, true);
+    assert.equal(res.enhanced, 'from global fetch');
+    assert.equal(fallbackCalled, true);
+  } finally {
+    fs.rmSync(withoutNet.userDataDir, { recursive: true, force: true });
   }
 });
