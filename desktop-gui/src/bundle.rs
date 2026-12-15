@@ -13,6 +13,8 @@ pub struct PatchBundle {
     pub version: String,
     #[allow(dead_code)]
     pub release_version: String,
+    #[serde(default)]
+    pub compatible_versions: Vec<String>,
     pub payloads: HashMap<String, String>,
     pub full_ops: Vec<PatchOp>,
     pub enhancer_only_ops: Vec<PatchOp>,
@@ -60,5 +62,21 @@ impl PatchBundle {
             .read_to_string(&mut json_str)
             .map_err(|e| format!("解压内置补丁清单失败: {e}"))?;
         serde_json::from_str(&json_str).map_err(|e| format!("解析内置补丁清单 JSON 失败: {e}"))
+    }
+
+    pub fn supports_version(&self, ver: &str) -> bool {
+        self.version == ver || self.compatible_versions.iter().any(|v| v == ver)
+    }
+
+    pub fn supported_versions_display(&self) -> String {
+        if self.compatible_versions.is_empty() {
+            format!("v{}", self.version)
+        } else {
+            self.compatible_versions
+                .iter()
+                .map(|v| format!("v{v}"))
+                .collect::<Vec<_>>()
+                .join(" / ")
+        }
     }
 }

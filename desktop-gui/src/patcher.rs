@@ -394,7 +394,10 @@ pub fn check_client_status(app_dir: &Path, bundle: &PatchBundle) -> ClientStatus
 
     let markers = inspect_asar(&asar_path).unwrap_or_default();
     let app_ver = markers.version.clone();
-    let version_matches = app_ver.as_deref() == Some(bundle.version.as_str());
+    let version_matches = app_ver
+        .as_deref()
+        .map(|v| bundle.supports_version(v))
+        .unwrap_or(false);
 
     let primary_bak = resources_dir.join("app.asar.bak");
     let (has_clean_backup, backup_version, backup_status) =
@@ -559,18 +562,18 @@ where
         .clone()
         .ok_or_else(|| "无法读取当前客户端 app.asar 版本信息".to_string())?;
 
-    if mode == PatchMode::Full && app_ver != bundle.version {
+    if mode == PatchMode::Full && !bundle.supports_version(&app_ver) {
         return Err(format!(
-            "版本不匹配安全拦截：当前客户端为 v{app_ver}，本工具箱全量汉化适配 v{}。为避免客户端白屏，已中止写入（若仅需✨提示词增强与「译」思考翻译，可点击「仅装增强插件」尝试通用注入）。",
-            bundle.version
+            "版本不匹配安全拦截：当前客户端为 v{app_ver}，本工具箱全量汉化适配 {}。为避免客户端白屏，已中止写入（若仅需✨提示词增强与「译」思考翻译，可点击「仅装增强插件」尝试通用注入）。",
+            bundle.supported_versions_display()
         ));
     }
-    if mode == PatchMode::EnhancerOnly && app_ver != bundle.version {
+    if mode == PatchMode::EnhancerOnly && !bundle.supports_version(&app_ver) {
         log_cb(
             "warn",
             &format!(
-                "提示：客户端为 v{app_ver}（工具箱参考版本 v{}），纯增强插件仅按标记安全注入 preload.js / ipcHandlers.js。",
-                bundle.version
+                "提示：客户端为 v{app_ver}（工具箱参考适配 {}），纯增强插件仅按标记安全注入 preload.js / ipcHandlers.js。",
+                bundle.supported_versions_display()
             ),
         );
     }

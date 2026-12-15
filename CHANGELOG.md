@@ -4,6 +4,15 @@
 
 ---
 
+<a id="v2411-2026-12-15"></a>
+## v2.41.1 (2026-12-15) — 同步上游 v2.41.1 引擎（12 项核心更新）+ 多版本工具箱（适配 v2.40.0 / v2.40.1 / v2.41.1）
+
+- **同步上游最新 12 个提交至 v2.41.1**：引入上游 47 项核心引擎/代理/安装器/控制中心修复、零依赖 Windows/macOS 系统代理支持（`src/proxy-https.js`）、Chrome DevTools MCP 根目录保留解包修复（`#170`）、Web UI 词典扩充至 6,728 条、动态规则扩充至 806 组及 `[data-markdown-root]` / `isProtectedV241UserContentSelf` 防误伤护盾。
+- **提示词增强网络与本地模型升级**：主进程请求优先使用 Electron `net.fetch` 自动遵循系统代理；「自定义 OpenAI 兼容」遇到 `127.0.0.1` / `localhost` / `::1` 本地回环地址时自动免除 API Key 校验（直接支持 Strata `Qwen4-35B-A3B`、llama.cpp、LM Studio 等本地推理服务）。
+- **单文件 Rust 工具箱多版本适配**：`desktop-gui` 新增 `compatibleVersions` 多版本清单支持，同一套工具箱即可同时为 `v2.40.0`、`v2.40.1` 及 `v2.41.1` 客户端提供安全的全量汉化与提示词增强注入。
+
+---
+
 <a id="v2400-gui-2026-12-13"></a>
 ## v2.40.0+ (2026-12-13) — 新增 Rust + WebView2 轻量单文件便携 GUI 工具箱（~1.1 MB）
 

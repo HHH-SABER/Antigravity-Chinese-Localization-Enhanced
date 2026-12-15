@@ -1,6 +1,6 @@
 # Antigravity 中文汉化与增强套件 (Clean-Room Edition)
 
-专为 **Google Antigravity Desktop（适配 v2.40.0+）** 打造的**纯净无侵权源码补丁仓库**，基于开源社区 **[antigravity-cn-community/Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)**（MIT 协议）进行二次增强，新增 **提示词增强插件（Prompt Enhancer）**、**AI 思考过程实时汉化** 及 **Windows 体验优化**。
+专为 **Google Antigravity Desktop（兼容适配 v2.40.0 / v2.40.1 / v2.41.1+）** 打造的**纯净无侵权源码补丁仓库**，基于开源社区 **[antigravity-cn-community/Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)**（MIT 协议）进行二次增强，新增 **提示词增强插件（Prompt Enhancer）**、**AI 思考过程实时汉化** 及 **Windows 体验优化**。
 
 > [!IMPORTANT]
 > **版权合规与纯净仓库声明（Clean-Room Guarantee）**  
@@ -10,15 +10,16 @@
 
 ## 核心功能一览
 
-1. **Antigravity v2.40.0 全量界面汉化（继承上游 MIT 引擎）**
-   - 覆盖主界面、5 小时滚动限流提示、规划模式、系统设置、安全沙盒、Remote SSH、Computer Use 桌面控制、原生菜单与托盘等核心模块，严格保持代码编辑器、用户输入与 AI 对话 Markdown 正文物理免疫。
+1. **Antigravity v2.40.0–v2.41.1 全量界面汉化（继承上游 MIT 引擎）**
+   - 覆盖主界面、5 小时滚动限流提示、规划模式、系统设置、安全沙盒、Remote SSH、Computer Use 桌面控制、原生菜单与托盘等核心模块，严格保持代码编辑器、用户输入与 AI 对话 Markdown 正文物理免疫；已同步上游最新 6,728 条词典与 806 组动态规则、Chrome DevTools MCP 解包修复与零依赖系统代理支持。
 2. **Windows 专属体验优化**
    - 自动注入 `lang="zh-CN"` 与微软雅黑 UI 字体回退（不干扰等宽代码字体）；
    - Windows 系统托盘悬停实时显示运行中的智能体数量；
    - WSL / SSH 断连过渡页中文与字体优化，以及浏览器控制 / 桌面预览兜底错误提示汉化。
 3. **内置提示词增强插件（Prompt Enhancer）**
    - 在对话输入框旁自动挂载 **✨** 按钮（快捷键 `Ctrl+Shift+E` / `Cmd+Shift+E`），支持一键润色并支持 **↺** 无损撤销（`Ctrl+Shift+X` 重置状态）；
-   - 支持 **DeepSeek、Google Gemini、智谱 BigModel、硅基流动、OpenAI 兼容接口及本地 Ollama**；
+   - 支持 **DeepSeek、Google Gemini、智谱 BigModel、硅基流动、OpenAI 兼容接口、本地 Ollama 及本地无鉴权回环接口**（如 `127.0.0.1` / `localhost` 下的 Strata `Qwen4-35B-A3B`、llama.cpp、LM Studio）；
+   - 优先使用 Electron `net.fetch` 自动遵循 Windows 系统代理（无需 TUN 模式即可直达 Gemini / OpenAI），同时对本地回环接口直连；
    - 支持自动 / 编程 / 调试 / 架构 / 专业英文 / 自定义 System Prompt，并自动剥离思考标签与套话。
 4. **AI 思考过程实时汉化（Thinking Process Translator）**
    - 在每条思考过程折叠按钮（如「思考了 4s」）旁挂载 **`译`** 按钮，调用已配置模型将英文思考链实时翻译为简体中文；
@@ -33,13 +34,13 @@
 ## 快速安装指南
 
 ### 前置条件
-- 已安装官方 **Google Antigravity Desktop**（当前已适配 `v2.40.0`）；
+- 已安装官方 **Google Antigravity Desktop**（单文件工具箱现同时适配 `v2.40.0` / `v2.40.1` / `v2.41.1`）；
 - 已安装 **Node.js >= 18.18.0**（用于本地解包、注入并重打包你自己的 `app.asar`）。
 
 ### Windows 一键安装
 
 **方式 A：单文件桌面 GUI 工具箱（推荐，无需 Node.js，仅 ~1.1 MB）**
-1. 前往 [Releases](https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced/releases) 下载 **`Antigravity-Toolbox-v2.40.0-win-x64.exe`**；
+1. 前往 [Releases](https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced/releases) 下载 **`Antigravity-Toolbox-v2.41.1-win-x64.exe`**；
 2. 双击直接运行，无需安装，界面内支持一键**全量汉化+增强**、**仅装增强插件**、**安装/还原 `AGENTS.md`** 及**安全还原英文原版**。
 > 本地自行从源码编译工具箱（需 Rust toolchain + Node.js）：运行 `npm run build:gui`。
 
@@ -74,7 +75,7 @@ node localize.js --now
 ## 配置提示词增强与思考过程翻译
 
 1. 启动 Antigravity 后，右键或 `Alt+点击` 输入框旁的 **✨** 按钮（或点击任意思考过程旁的 **译** 按钮）打开设置面板；
-2. 选择模型服务商（推荐 DeepSeek / 智谱 `glm-4-flash` / Gemini / 本地 Ollama）并填入 API Key（Ollama 无需 Key）；
+2. 选择模型服务商（推荐 DeepSeek / 智谱 `glm-4-flash` / Gemini / 本地 Ollama / 本地 `127.0.0.1` OpenAI 兼容服务）并填入 API Key（本地 Ollama 与 `127.0.0.1` / `localhost` 接口无需 Key）；
 3. 个人配置仅保存在本机用户目录（Windows 为 `%APPDATA%\Antigravity\agy-prompt-enhancer.json`，权限 `0600`），不会写入代码仓库。
 
 ---

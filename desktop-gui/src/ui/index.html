@@ -546,10 +546,11 @@
   }
 
   function renderStatus(data) {
-    const { client, rules, targetVersion, agentsMd } = data;
+    const { client, rules, targetVersion, supportedDisplay, agentsMd } = data;
+    const displayVer = supportedDisplay || ('v' + targetVersion);
     agentsPreviewCache = agentsMd || '';
     el('rules-preview-text').textContent = agentsPreviewCache;
-    el('badge-target').textContent = '适配 v' + targetVersion;
+    el('badge-target').textContent = '适配 ' + displayVer;
 
     if (!el('app-dir').value.trim() && client.appDir) {
       el('app-dir').value = client.appDir;
@@ -563,7 +564,7 @@
       const vText = client.appVersion ? ('v' + client.appVersion) : '版本未知';
       stVer.appendChild(document.createTextNode(vText));
       stVer.appendChild(makeBadge(
-        client.versionMatches ? '版本匹配' : ('与 v' + targetVersion + ' 不同'),
+        client.versionMatches ? '版本匹配' : ('与 ' + displayVer + ' 不匹配'),
         client.versionMatches ? 'ok' : 'warn'
       ));
       if (client.isRunning) {

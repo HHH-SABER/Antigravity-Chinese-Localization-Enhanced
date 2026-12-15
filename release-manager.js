@@ -10,6 +10,8 @@ const crypto = require('crypto');
 const { Transform, pipeline: streamPipeline } = require('stream');
 const { promisify } = require('util');
 const { verifySameOriginAndToken, readJsonBody } = require('./src/http-security');
+const { proxyHttpsRequest } = require('./src/proxy-https');
+const { normalizeVersion, baseClientVersion, compareNormalizedVersionsDesc } = require('./src/backup-utils');
 const pipeline = promisify(streamPipeline);
 
 const REPOSITORY = 'antigravity-cn-community/Antigravity-Chinese-Localization';
@@ -149,16 +151,298 @@ function decodeXmlText(value) {
   return out;
 }
 
-function htmlToPlainText(html) {
+function resolveMarkdownLinkHref(rawHref) {
+  if (typeof rawHref !== 'string' || !rawHref) return '';
+  let href = decodeHtmlEntities(rawHref).trim();
+  if (!href) return '';
+  if (href.startsWith('/') && !href.startsWith('//')) {
+    href = `https://github.com${href}`;
+  }
+  if (!/^https?:\/\/[^\s<>"'`\u0000-\u001f]+$/i.test(href)) return '';
+  return href;
+}
+
+function wrapInlineMarker(text, marker) {
+  if (!text) return '';
+  const leadMatch = /^(\s*)/.exec(text);
+  const trailMatch = /(\s*)$/.exec(text);
+  const lead = leadMatch ? leadMatch[1] : '';
+  const trail = trailMatch ? trailMatch[1] : '';
+  const core = text.slice(lead.length, text.length - trail.length);
+  if (!core) return text;
+  return `${lead}${marker}${core}${marker}${trail}`;
+}
+
+function formatInlineCodeMarkdown(text) {
+  if (!text) return '';
+  let maxRun = 0;
+  const runs = text.match(/`+/g);
+  if (runs) {
+    for (const r of runs) {
+      if (r.length > maxRun) maxRun = r.length;
+    }
+  }
+  const fence = '`'.repeat(maxRun + 1);
+  const needsPad = text.startsWith('`') || text.endsWith('`') || (maxRun > 0 && text.trim() === '');
+  return needsPad ? `${fence} ${text} ${fence}` : `${fence}${text}${fence}`;
+}
+
+function formatFencedCodeMarkdown(text) {
+  const cleaned = String(text || '').replace(/^\n+|\n+$/g, '');
+  let maxRun = 2;
+  const runs = cleaned.match(/`{3,}/g);
+  if (runs) {
+    for (const r of runs) {
+      if (r.length > maxRun) maxRun = r.length;
+    }
+  }
+  const fence = '`'.repeat(maxRun + 1);
+  return `\n\n${fence}\n${cleaned}\n${fence}\n\n`;
+}
+
+function htmlToMarkdown(html) {
   if (typeof html !== 'string' || !html) return '';
-  return decodeHtmlEntities(
-    html
-      .replace(/<\s*br\s*\/?>/gi, '\n')
-      .replace(/<\s*li\b[^>]*>/gi, '\n- ')
-      .replace(/<\/\s*(?:p|div|h[1-6]|li|tr|blockquote|pre|ul|ol)\s*>/gi, '\n')
-      .replace(/<\s*hr\s*\/?>/gi, '\n---\n')
-      .replace(/<[^>]+>/g, '')
-  )
+  const stack = [{ kind: 'root', text: '' }];
+  const listStack = [];
+  const tableStack = [];
+  let skipDepth = 0;
+  let preDepth = 0;
+
+  const topFrame = () => stack[stack.length - 1];
+  const appendText = (chunk) => {
+    if (chunk) topFrame().text += chunk;
+  };
+  const popMatchingFrame = (kind) => {
+    for (let i = stack.length - 1; i >= 1; i--) {
+      if (stack[i].kind === kind) {
+        while (stack.length - 1 > i) {
+          const orphan = stack.pop();
+          topFrame().text += orphan.text;
+        }
+        return stack.pop();
+      }
+    }
+    return null;
+  };
+
+  const tokenRegex = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z0-9:-]+)((?:"[^"]*"|'[^']*'|[^'">])*)>/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = tokenRegex.exec(html)) !== null) {
+    if (match.index > lastIndex && skipDepth === 0) {
+      const rawText = html.slice(lastIndex, match.index);
+      const decoded = decodeHtmlEntities(rawText);
+      if (preDepth > 0) {
+        appendText(decoded);
+      } else {
+        const collapsed = decoded.replace(/\r\n?/g, '\n').replace(/[ \t\n]+/g, ' ');
+        const cur = topFrame().text;
+        if (collapsed === ' ' && (!cur || /[\n ]$/.test(cur))) {
+          // Collapse leading/redundant inter-tag whitespace outside <pre>.
+        } else {
+          appendText(collapsed);
+        }
+      }
+    }
+    lastIndex = tokenRegex.lastIndex;
+
+    if (!match[2]) continue; // HTML comment
+    const isClose = match[1] === '/';
+    const tag = match[2].toLowerCase();
+    const attrs = match[3] || '';
+    const selfClosing = /\/\s*$/.test(attrs) || tag === 'br' || tag === 'hr' || tag === 'input';
+
+    if (tag === 'script' || tag === 'style') {
+      if (!isClose && !selfClosing) skipDepth++;
+      else if (isClose && skipDepth > 0) skipDepth--;
+      continue;
+    }
+    if (skipDepth > 0) continue;
+
+    if (!isClose) {
+      if (tag === 'br') {
+        appendText(tableStack.length ? ' ' : '\n');
+        continue;
+      }
+      if (tag === 'hr') {
+        appendText('\n\n---\n\n');
+        continue;
+      }
+      if (tag === 'input') {
+        if (/\btype\s*=\s*(?:"checkbox"|'checkbox'|checkbox)/i.test(attrs)) {
+          const liFrame = [...stack].reverse().find(f => f.kind === 'li');
+          if (liFrame && liFrame.check === null) {
+            liFrame.check = /\bchecked\b/i.test(attrs);
+          }
+        }
+        continue;
+      }
+      if (selfClosing) continue;
+
+      if (tag === 'pre') {
+        preDepth++;
+        stack.push({ kind: 'pre', text: '' });
+      } else if (tag === 'code') {
+        if (preDepth === 0) stack.push({ kind: 'code', text: '' });
+      } else if (tag === 'strong' || tag === 'b') {
+        stack.push({ kind: 'strong', text: '' });
+      } else if (tag === 'em' || tag === 'i') {
+        stack.push({ kind: 'em', text: '' });
+      } else if (tag === 'del' || tag === 's') {
+        stack.push({ kind: 'del', text: '' });
+      } else if (tag === 'a') {
+        const hrefMatch = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(attrs);
+        const rawHref = hrefMatch ? (hrefMatch[1] ?? hrefMatch[2] ?? hrefMatch[3] ?? '') : '';
+        stack.push({ kind: 'a', text: '', href: resolveMarkdownLinkHref(rawHref) });
+      } else if (/^h([1-6])$/.test(tag)) {
+        stack.push({ kind: tag, level: Number(tag[1]), text: '' });
+      } else if (tag === 'blockquote') {
+        stack.push({ kind: 'blockquote', text: '' });
+      } else if (tag === 'ul' || tag === 'ol') {
+        listStack.push({ type: tag, index: 0 });
+        stack.push({ kind: tag, text: '' });
+      } else if (tag === 'li') {
+        const currentList = listStack[listStack.length - 1];
+        if (currentList) currentList.index++;
+        const marker = currentList && currentList.type === 'ol' ? `${currentList.index}. ` : '- ';
+        stack.push({ kind: 'li', depth: Math.max(1, listStack.length), marker, check: null, text: '' });
+      } else if (tag === 'table') {
+        tableStack.push({ rows: [], currentRow: null, inHeaderSection: false });
+        stack.push({ kind: 'table', text: '' });
+      } else if (tag === 'thead' && tableStack.length) {
+        tableStack[tableStack.length - 1].inHeaderSection = true;
+      } else if (tag === 'tbody' && tableStack.length) {
+        tableStack[tableStack.length - 1].inHeaderSection = false;
+      } else if (tag === 'tr' && tableStack.length) {
+        tableStack[tableStack.length - 1].currentRow = { cells: [], isHeader: tableStack[tableStack.length - 1].inHeaderSection };
+      } else if ((tag === 'th' || tag === 'td') && tableStack.length) {
+        if (tag === 'th' && tableStack[tableStack.length - 1].currentRow) {
+          tableStack[tableStack.length - 1].currentRow.isHeader = true;
+        }
+        stack.push({ kind: tag, text: '' });
+      } else if (tag === 'p' || tag === 'div') {
+        stack.push({ kind: tag, text: '' });
+      }
+      continue;
+    }
+
+    // Closing tags
+    if (tag === 'pre') {
+      const frame = popMatchingFrame('pre');
+      if (preDepth > 0) preDepth--;
+      if (frame) appendText(formatFencedCodeMarkdown(frame.text));
+    } else if (tag === 'code') {
+      if (preDepth === 0) {
+        const frame = popMatchingFrame('code');
+        if (frame) appendText(formatInlineCodeMarkdown(frame.text));
+      }
+    } else if (tag === 'strong' || tag === 'b') {
+      const frame = popMatchingFrame('strong');
+      if (frame) appendText(wrapInlineMarker(frame.text, '**'));
+    } else if (tag === 'em' || tag === 'i') {
+      const frame = popMatchingFrame('em');
+      if (frame) appendText(wrapInlineMarker(frame.text, '*'));
+    } else if (tag === 'del' || tag === 's') {
+      const frame = popMatchingFrame('del');
+      if (frame) appendText(wrapInlineMarker(frame.text, '~~'));
+    } else if (tag === 'a') {
+      const frame = popMatchingFrame('a');
+      if (frame) {
+        const label = frame.text.trim();
+        if (frame.href && label) appendText(`[${label}](${frame.href})`);
+        else appendText(frame.text);
+      }
+    } else if (/^h([1-6])$/.test(tag)) {
+      const frame = popMatchingFrame(tag);
+      if (frame) {
+        const headingText = frame.text.trim();
+        if (headingText) appendText(`\n\n${'#'.repeat(frame.level)} ${headingText}\n\n`);
+      }
+    } else if (tag === 'blockquote') {
+      const frame = popMatchingFrame('blockquote');
+      if (frame) {
+        const inner = frame.text.replace(/\r\n?/g, '\n').trim();
+        if (inner) {
+          const quoted = inner.split('\n').map(line => (line ? `> ${line}` : '>')).join('\n');
+          appendText(`\n\n${quoted}\n\n`);
+        }
+      }
+    } else if (tag === 'ul' || tag === 'ol') {
+      const frame = popMatchingFrame(tag);
+      if (listStack.length) listStack.pop();
+      if (frame) {
+        const content = frame.text.replace(/^\n+|\n+$/g, '');
+        if (content) {
+          if (listStack.length > 0) appendText(`\n${content}`);
+          else appendText(`\n\n${content}\n\n`);
+        }
+      }
+    } else if (tag === 'li') {
+      const frame = popMatchingFrame('li');
+      if (frame) {
+        const raw = frame.text.replace(/^\n+|\n+$/g, '').trim();
+        const indent = '  '.repeat(frame.depth - 1);
+        const checkPrefix = frame.check === null ? '' : (frame.check ? '[x] ' : '[ ] ');
+        const lines = raw.split('\n');
+        const formatted = lines.map((line, idx) => {
+          if (idx === 0) return `${indent}${frame.marker}${checkPrefix}${line}`;
+          if (/^\s*(?:[-*+]|\d+\.)\s/.test(line)) return line;
+          return line.trim() ? `${indent}  ${line.trim()}` : '';
+        }).filter((line, idx, arr) => line !== '' || (idx > 0 && idx < arr.length - 1)).join('\n');
+        appendText(`${formatted}\n`);
+      }
+    } else if ((tag === 'th' || tag === 'td') && tableStack.length) {
+      const frame = popMatchingFrame(tag);
+      const tbl = tableStack[tableStack.length - 1];
+      if (frame && tbl.currentRow) {
+        const cell = frame.text.replace(/\r\n?/g, ' ').replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim().replace(/\|/g, '\\|');
+        tbl.currentRow.cells.push(cell);
+      }
+    } else if (tag === 'tr' && tableStack.length) {
+      const tbl = tableStack[tableStack.length - 1];
+      if (tbl.currentRow && tbl.currentRow.cells.length) {
+        tbl.rows.push(tbl.currentRow);
+      }
+      tbl.currentRow = null;
+    } else if (tag === 'table') {
+      popMatchingFrame('table');
+      const tbl = tableStack.pop();
+      if (tbl && tbl.rows.length) {
+        const colCount = Math.max(...tbl.rows.map(r => r.cells.length));
+        const padRow = cells => {
+          const out = cells.slice();
+          while (out.length < colCount) out.push('');
+          return `| ${out.join(' | ')} |`;
+        };
+        const header = padRow(tbl.rows[0].cells);
+        const sep = `| ${Array(colCount).fill('---').join(' | ')} |`;
+        const bodyRows = tbl.rows.slice(1).map(r => padRow(r.cells));
+        appendText(`\n\n${[header, sep, ...bodyRows].join('\n')}\n\n`);
+      }
+    } else if (tag === 'p' || tag === 'div') {
+      const frame = popMatchingFrame(tag);
+      if (frame) {
+        const inner = frame.text.trim();
+        if (inner) {
+          const inCompactContainer = listStack.length > 0 || tableStack.length > 0;
+          appendText(inCompactContainer ? `${inner}\n` : `\n\n${inner}\n\n`);
+        }
+      }
+    }
+  }
+
+  if (lastIndex < html.length && skipDepth === 0) {
+    const tail = decodeHtmlEntities(html.slice(lastIndex));
+    appendText(preDepth > 0 ? tail : tail.replace(/\r\n?/g, '\n').replace(/[ \t\n]+/g, ' '));
+  }
+
+  while (stack.length > 1) {
+    const orphan = stack.pop();
+    topFrame().text += orphan.text;
+  }
+
+  return stack[0].text
     .replace(/\r\n?/g, '\n')
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
@@ -217,9 +501,9 @@ function parseReleasesAtom(xml) {
       const contentType = ((typeMatch && (typeMatch[1] || typeMatch[2])) || 'text').trim().toLowerCase();
       const rawContent = contentMatch[2] || '';
       if (contentType === 'html') {
-        body = htmlToPlainText(decodeXmlText(rawContent));
+        body = htmlToMarkdown(decodeXmlText(rawContent));
       } else if (contentType === 'xhtml') {
-        body = htmlToPlainText(rawContent);
+        body = htmlToMarkdown(rawContent);
       } else {
         body = decodeXmlText(rawContent)
           .replace(/\r\n?/g, '\n')
@@ -319,9 +603,24 @@ function makeCacheId(tag, releaseId, sha256) {
   return `release-${safeTag}-${releaseId}-${sha256}`;
 }
 
+function matchesTargetVersion(release, targetVersion) {
+  const normTarget = normalizeVersion(targetVersion);
+  if (!normTarget || !release || typeof release.tag !== 'string') return false;
+  const normTag = normalizeVersion(release.tag);
+  if (!normTag) return false;
+  if (normTarget.includes('-')) {
+    return normTag === normTarget;
+  }
+  if (release.prerelease || normTag.includes('-') || !/^\d+(?:\.\d+)*$/.test(normTag)) return false;
+  if (normTag === normTarget) return true;
+  const targetBase = baseClientVersion(normTarget);
+  const tagBase = baseClientVersion(normTag);
+  return Boolean(targetBase && tagBase === targetBase && normTag.startsWith(`${normTarget}.`));
+}
+
 function createReleaseManager({
   workspaceDir,
-  request = https.request,
+  request = proxyHttpsRequest,
   requestTimeoutMs = 20000,
   securityToken,
   writeLock,
@@ -419,7 +718,7 @@ function createReleaseManager({
         if (useToken && mode === 'api' && url.hostname === 'api.github.com' && apiToken) {
           headers.Authorization = `Bearer ${apiToken}`;
         }
-        const requestOptions = { headers };
+        const requestOptions = { headers, timeout: requestTimeoutMs };
         if (url.protocol === 'https:') {
           requestOptions.rejectUnauthorized = true;
         }
@@ -488,7 +787,9 @@ function createReleaseManager({
           activeRes = res;
           doneResolve(res);
         });
-        req.once('error', error => doneReject(error.statusCode ? error : fail('GitHub 请求失败或连接中断')));
+        req.once('error', error => doneReject(error.statusCode ? error : fail(
+          (error && error.proxyDiagnostic) || 'GitHub 请求失败或连接中断'
+        )));
         req.setTimeout(requestTimeoutMs, () => abortWith(fail('GitHub 请求超时')));
         const deadline = setTimeout(() => abortWith(fail('GitHub 请求超过最大时限')), 5 * 60 * 1000);
         deadline.unref();
@@ -810,11 +1111,15 @@ function createReleaseManager({
     const sums = (release.assets || []).find(item => item.name === 'SHA256SUMS.txt');
     if (!sums) throw fail('发布包缺少 SHA256 校验信息，已停止下载');
     const { buffer } = await readBuffer(assetUrl(sums), MAX_SUMS_BYTES);
-    for (const line of buffer.toString('utf8').split(/\r?\n/)) {
-      const gnu = /^([a-f0-9]{64})\s+\*?(.+?)\s*$/i.exec(line);
-      const bsd = /^SHA256\s*\(([^)]+)\)\s*=\s*([a-f0-9]{64})\s*$/i.exec(line);
-      if (gnu && gnu[2] === asset.name) return gnu[1].toLowerCase();
-      if (bsd && bsd[1] === asset.name) return bsd[2].toLowerCase();
+    const sumsText = buffer.toString('utf8').replace(/^\uFEFF/, '');
+    const normalizeSumName = name => name.trim().replace(/^\.\//, '');
+    for (const rawLine of sumsText.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      const gnu = /^([a-f0-9]{64})\s+\*?(.+)$/i.exec(line);
+      const bsd = /^SHA256\s*\(([^)]+)\)\s*=\s*([a-f0-9]{64})$/i.exec(line);
+      if (gnu && normalizeSumName(gnu[2]) === asset.name) return gnu[1].toLowerCase();
+      if (bsd && normalizeSumName(bsd[1]) === asset.name) return bsd[2].toLowerCase();
     }
     throw fail('SHA256SUMS.txt 未包含所选资产的有效校验值');
   }
@@ -1007,7 +1312,10 @@ function createReleaseManager({
     if (download.status === 'downloading' || writeBusy) throw fail('已有下载、安装或缓存操作正在进行', 409);
     writeBusy = true;
     try {
-      const { meta, filePath, fileStat } = await metadataFor(cacheId);
+      let cached;
+      try { cached = await metadataFor(cacheId); }
+      catch (error) { if (error.code === 'ENOENT') throw fail('缓存不存在', 404); throw error; }
+      const { meta, filePath, fileStat } = cached;
       if (await fileHash(filePath) !== meta.sha256) throw fail('缓存 SHA256 校验失败，请重新下载后再安装', 400);
       return await operation({ cacheId, releaseId: meta.releaseId, tag: meta.tag, filename: FILE_NAME,
         path: filePath, size: fileStat.size, sha256: meta.sha256 });
@@ -1068,7 +1376,83 @@ function createReleaseManager({
     return true;
   }
 
-  return { handleRequest, withCachedFile, listFiles, checkLatestRelease };
+  async function listReleasesPage(page = 1) {
+    const pageNum = Number(page);
+    if (!Number.isSafeInteger(pageNum) || pageNum < 1 || pageNum > 1000) {
+      throw fail('page 必须是 1 到 1000 的整数', 400);
+    }
+    return listReleases(pageNum);
+  }
+
+  async function downloadReleaseById(releaseId, { ignoreWriteLock = false } = {}) {
+    if (!Number.isSafeInteger(releaseId) || releaseId <= 0) {
+      throw fail('releaseId 必须是正整数', 400);
+    }
+    if (download.status === 'downloading' || writeBusy || (!ignoreWriteLock && writeLock && writeLock.isLocked())) {
+      throw fail('已有下载、安装或缓存操作正在进行，请等待完成', 409);
+    }
+    download = {
+      status: 'downloading', releaseId, tag: '', filename: FILE_NAME, cacheId: '',
+      receivedBytes: 0, totalBytes: 0, percent: 0, path: '', error: '', sha256: '', verified: false
+    };
+    await downloadRelease(releaseId);
+    if (download.status !== 'completed' || !download.verified || !download.cacheId || !download.path) {
+      throw fail(download.error || '下载失败');
+    }
+    return {
+      cacheId: download.cacheId,
+      releaseId: download.releaseId,
+      tag: download.tag,
+      filename: download.filename,
+      path: download.path,
+      size: download.receivedBytes,
+      sha256: download.sha256,
+      verified: true
+    };
+  }
+
+  async function fetchReleaseForVersion(targetVersion, { maxPages = 3, ignoreWriteLock = false } = {}) {
+    const normTarget = normalizeVersion(targetVersion);
+    if (!normTarget) {
+      return { found: false, downloaded: false, reason: 'VERSION_UNKNOWN', error: '无法识别客户端版本号' };
+    }
+    const pageLimit = Math.max(1, Math.min(5, Number.isSafeInteger(maxPages) ? maxPages : 3));
+    let matched = null;
+    let source = 'api';
+    for (let page = 1; page <= pageLimit; page++) {
+      const listing = await listReleasesPage(page);
+      if (listing && listing.source) source = listing.source;
+      const releases = Array.isArray(listing && listing.releases) ? listing.releases : [];
+      const pageMatches = releases.filter(release => matchesTargetVersion(release, normTarget));
+      if (pageMatches.length > 0) {
+        pageMatches.sort((a, b) => compareNormalizedVersionsDesc(normalizeVersion(a.tag), normalizeVersion(b.tag)));
+        matched = pageMatches[0];
+        break;
+      }
+      if (!listing || !listing.hasMore) break;
+    }
+    if (!matched) {
+      return { found: false, downloaded: false, reason: 'REMOTE_NOT_FOUND', source };
+    }
+    const cached = await downloadReleaseById(matched.id, { ignoreWriteLock });
+    return {
+      found: true,
+      downloaded: true,
+      source,
+      release: matched,
+      ...cached
+    };
+  }
+
+  return {
+    handleRequest,
+    withCachedFile,
+    listFiles,
+    listReleases: listReleasesPage,
+    downloadReleaseById,
+    fetchReleaseForVersion,
+    checkLatestRelease
+  };
 }
 
 module.exports = { createReleaseManager };

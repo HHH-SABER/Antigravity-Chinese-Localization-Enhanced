@@ -76,6 +76,8 @@ fn collect_snapshot(app_dir: &PathBuf, bundle: &PatchBundle) -> Result<Value, St
     let rules_st = get_rules_status_in(&home, &bundle.agents_md);
     Ok(json!({
         "targetVersion": bundle.version,
+        "compatibleVersions": bundle.compatible_versions,
+        "supportedDisplay": bundle.supported_versions_display(),
         "client": client,
         "rules": rules_st,
         "agentsMd": bundle.agents_md,
