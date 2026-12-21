@@ -1,6 +1,6 @@
 # Antigravity 中文汉化与增强套件 (Clean-Room Edition)
 
-专为 **Google Antigravity Desktop（兼容适配 v2.40.0 / v2.40.1 / v2.41.1+）** 打造的**纯净无侵权源码补丁仓库**，基于开源社区 **[antigravity-cn-community/Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)**（MIT 协议）进行二次增强，新增 **提示词增强插件（Prompt Enhancer）**、**AI 思考过程实时汉化** 及 **Windows 体验优化**。
+专为 **Google Antigravity Desktop（兼容适配 v2.40.0 / v2.40.1 / v2.41.1 / v2.42.0+）** 打造的**纯净无侵权源码补丁仓库**，基于开源社区 **[antigravity-cn-community/Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)**（MIT 协议）进行二次增强，新增 **提示词增强插件（Prompt Enhancer）**、**AI 思考过程实时汉化** 及 **Windows 体验优化**。
 
 > [!IMPORTANT]
 > **版权合规与纯净仓库声明（Clean-Room Guarantee）**  
@@ -10,8 +10,8 @@
 
 ## 核心功能一览
 
-1. **Antigravity v2.40.0–v2.41.1 全量界面汉化（继承上游 MIT 引擎）**
-   - 覆盖主界面、5 小时滚动限流提示、规划模式、系统设置、安全沙盒、Remote SSH、Computer Use 桌面控制、原生菜单与托盘等核心模块，严格保持代码编辑器、用户输入与 AI 对话 Markdown 正文物理免疫；已同步上游最新 6,728 条词典与 806 组动态规则、Chrome DevTools MCP 解包修复与零依赖系统代理支持。
+1. **Antigravity v2.40.0–v2.42.0 全量界面汉化（继承上游 MIT 引擎）**
+   - 覆盖主界面、5 小时滚动限流提示、规划模式、系统设置、安全沙盒、Remote SSH、Computer Use 桌面控制、原生菜单与托盘等核心模块，严格保持代码编辑器、用户输入与 AI 对话 Markdown 正文物理免疫；已同步上游最新 6,887 条词典与 815 组动态规则、PR #183/#186/#187/#192 护盾与 Command-ID 菜单翻译。
 2. **Windows 专属体验优化**
    - 自动注入 `lang="zh-CN"` 与微软雅黑 UI 字体回退（不干扰等宽代码字体）；
    - Windows 系统托盘悬停实时显示运行中的智能体数量；
@@ -34,13 +34,13 @@
 ## 快速安装指南
 
 ### 前置条件
-- 已安装官方 **Google Antigravity Desktop**（单文件工具箱现同时适配 `v2.40.0` / `v2.40.1` / `v2.41.1`）；
+- 已安装官方 **Google Antigravity Desktop**（单文件工具箱现同时适配 `v2.40.0` / `v2.40.1` / `v2.41.1` / `v2.42.0`）；
 - 已安装 **Node.js >= 18.18.0**（用于本地解包、注入并重打包你自己的 `app.asar`）。
 
 ### Windows 一键安装
 
 **方式 A：单文件桌面 GUI 工具箱（推荐，无需 Node.js，仅 ~1.1 MB）**
-1. 前往 [Releases](https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced/releases) 下载 **`Antigravity-Toolbox-v2.41.1-win-x64.exe`**；
+1. 前往 [Releases](https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced/releases) 下载 **`Antigravity-Toolbox-v2.42.0-win-x64.exe`**；
 2. 双击直接运行，无需安装，界面内支持一键**全量汉化+增强**、**仅装增强插件**、**安装/还原 `AGENTS.md`** 及**安全还原英文原版**。
 > 本地自行从源码编译工具箱（需 Rust toolchain + Node.js）：运行 `npm run build:gui`。
 

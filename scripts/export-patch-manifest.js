@@ -294,7 +294,7 @@ function main() {
     schemaVersion: 1,
     version: pass1.version,
     releaseVersion: pass1.releaseVersion,
-    compatibleVersions: ['2.40.0', '2.40.1', '2.41.1'],
+    compatibleVersions: ['2.40.0', '2.40.1', '2.41.1', '2.42.0'],
     payloads: PAYLOADS,
     fullOps,
     enhancerOnlyOps,
