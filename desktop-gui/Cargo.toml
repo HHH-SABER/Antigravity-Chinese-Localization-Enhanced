@@ -1,6 +1,6 @@
 [package]
 name = "antigravity-cn-toolbox"
-version = "2.42.0"
+version = "2.43.0"
 edition = "2021"
 description = "Clean-Room MIT single-file portable GUI toolbox for Google Antigravity Chinese Localization, Prompt Enhancer, Thought Translator & AGENTS.md"
 license = "MIT"
