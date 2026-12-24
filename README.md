@@ -40,7 +40,7 @@
 ### Windows 一键安装
 
 **方式 A：单文件桌面 GUI 工具箱（推荐，无需 Node.js，仅 ~1.1 MB）**
-1. 前往 [Releases](https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced/releases) 下载 **`Antigravity-Toolbox-v2.43.0-win-x64.exe`**；
+1. 前往 [Releases](https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced/releases) 下载 **`Antigravity-Toolbox-v2.43.1-win-x64.exe`**；
 2. 双击直接运行，无需安装，界面内支持一键**全量汉化+增强**、**仅装增强插件**、**安装/还原 `AGENTS.md`** 及**安全还原英文原版**。
 > 本地自行从源码编译工具箱（需 Rust toolchain + Node.js）：运行 `npm run build:gui`。
 
