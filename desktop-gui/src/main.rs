@@ -4,11 +4,16 @@ mod asar;
 mod bundle;
 mod patcher;
 mod process;
+mod relay;
 mod rules;
 
 use bundle::PatchBundle;
 use patcher::{check_client_status, install_patch, restore_official, run_verify_cli, PatchMode};
 use process::{default_app_dir, open_folder, pick_folder_dialog};
+use relay::{
+    check_relay_status_in, install_or_update_relay_in, relay_data_dir, relay_plugin_dir,
+    uninstall_relay_in,
+};
 use rules::{get_rules_status_in, install_rules_in, restore_rules_in, user_home_dir};
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -46,6 +51,10 @@ struct IpcRequest {
     app_dir: String,
     #[serde(default)]
     auto_launch: bool,
+    #[serde(default)]
+    relay_mode: String,
+    #[serde(default)]
+    target_kind: String,
 }
 
 fn webview2_data_dir() -> PathBuf {
@@ -80,6 +89,7 @@ fn collect_snapshot(app_dir: &PathBuf, bundle: &PatchBundle) -> Result<Value, St
         "supportedDisplay": bundle.supported_versions_display(),
         "client": client,
         "rules": rules_st,
+        "relay": check_relay_status_in(&home),
         "agentsMd": bundle.agents_md,
     }))
 }
@@ -206,6 +216,64 @@ fn execute_action(
             );
             collect_snapshot(&app_dir, bundle)
         }
+        "install_relay" => {
+            emit_log(proxy, "info", "开始安装/更新 mcp-cli-relay 插件...");
+            let home = user_home_dir()?;
+            let res = install_or_update_relay_in(&home, &req.relay_mode, |lvl, msg| {
+                emit_log(proxy, lvl, msg)
+            })?;
+            if let Some(bak) = &res.backup_path {
+                emit_log(proxy, "info", &format!("原 mcp_config.json 已备份到: {bak}"));
+            }
+            emit_log(
+                proxy,
+                "success",
+                &format!(
+                    "mcp-cli-relay {} 成功（版本: {}，模式: {}，保留原有配置: {}）。",
+                    if res.status == "updated" {
+                        "更新"
+                    } else {
+                        "安装"
+                    },
+                    res.installed_version.clone().unwrap_or_default(),
+                    res.effective_mode,
+                    if res.config_preserved { "是" } else { "否" }
+                ),
+            );
+            emit_log(
+                proxy,
+                "warn",
+                "重要提示：安装/更新后，请在 Antigravity 插件页刷新，或重启 Antigravity 使改动生效。",
+            );
+            collect_snapshot(&app_dir, bundle)
+        }
+        "uninstall_relay" => {
+            let home = user_home_dir()?;
+            let removed = uninstall_relay_in(&home)?;
+            emit_log(
+                proxy,
+                "success",
+                &format!(
+                    "已卸载 mcp-cli-relay 插件（{removed}）。已保留 ~/.local-cli-bridge 个人余额与配置。"
+                ),
+            );
+            emit_log(
+                proxy,
+                "warn",
+                "重要提示：卸载后，请在 Antigravity 插件页刷新，或重启 Antigravity 使改动生效。",
+            );
+            collect_snapshot(&app_dir, bundle)
+        }
+        "open_relay_dir" => {
+            let home = user_home_dir()?;
+            let target = if req.target_kind.as_str() == "data" {
+                relay_data_dir(&home)
+            } else {
+                relay_plugin_dir(&home)
+            };
+            open_folder(&target)?;
+            Ok(Value::Bool(true))
+        }
         other => Err(format!("未知操作: {other}")),
     }
 }
@@ -280,8 +348,8 @@ fn main() {
             "Antigravity 汉化与增强工具箱 v{}",
             bundle.version
         ))
-        .with_inner_size(LogicalSize::new(920.0, 720.0))
-        .with_min_inner_size(LogicalSize::new(760.0, 600.0))
+        .with_inner_size(LogicalSize::new(940.0, 800.0))
+        .with_min_inner_size(LogicalSize::new(780.0, 640.0))
         .build(&event_loop)
         .expect("创建主窗口失败");
 

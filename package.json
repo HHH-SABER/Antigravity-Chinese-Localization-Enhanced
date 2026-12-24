@@ -1,6 +1,6 @@
 ﻿{
   "name": "antigravity-chinese-localization-enhanced",
-  "version": "2.43.2",
+  "version": "2.43.3",
   "private": true,
   "description": "Clean-room MIT Chinese localization patch, Prompt Enhancer, and AI Thought Translator for Google Antigravity (v2.40.0–v2.43.0+)",
   "main": "localize.js",

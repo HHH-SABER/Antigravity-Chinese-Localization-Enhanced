@@ -339,6 +339,96 @@
     justify-content: flex-end;
     gap: 8px;
   }
+
+  .relay-card {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .relay-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .relay-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .relay-path {
+    margin-left: auto;
+    font-size: 11.5px;
+    color: var(--muted);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    user-select: text;
+  }
+  .relay-checks {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .relay-guidance {
+    font-size: 12px;
+    border-radius: 8px;
+    line-height: 1.45;
+  }
+  .relay-guidance.warn-panel {
+    padding: 6px 10px;
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .relay-guidance.warn-panel ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .relay-guidance.ok-panel {
+    padding: 4px 10px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
+  .relay-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .relay-controls label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  select.relay-select {
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
+  }
+  select.relay-select:focus { border-color: var(--primary); }
+  .relay-notice {
+    font-size: 11.5px;
+    color: var(--info);
+    background: var(--info-bg);
+    border-radius: 6px;
+    padding: 4px 8px;
+    line-height: 1.4;
+  }
 </style>
 </head>
 <body>
@@ -432,16 +522,30 @@
     <span id="busy-hint">就绪</span>
   </div>
 
-  <div class="card path-bar" style="padding:8px 12px;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-    <span style="font-size:12px;color:var(--muted);">
-      <strong style="color:var(--text);">进阶生态推荐：</strong>
-      姊妹插件 <strong style="color:var(--primary);">mcp-cli-relay (v0.8.2)</strong> — 多模型 CLI 省额度桥接 + 原生多模型控制台（独立按需安装）
-    </span>
-    <div style="display:flex;gap:6px;">
-      <button class="btn sm" id="btn-copy-relay-url" type="button">复制仓库链接</button>
-      <button class="btn sm" id="btn-copy-relay-cmd" type="button">复制安装命令</button>
+  <section class="card relay-card" id="relay-card">
+    <div class="relay-head">
+      <h2 class="relay-title">多模型 CLI 桥接插件（mcp-cli-relay）</h2>
+      <span class="badge neutral" id="relay-status-badge">未安装</span>
+      <span class="badge" id="relay-mode-badge" style="display:none;"></span>
+      <span class="relay-path" id="relay-path-desc"></span>
     </div>
-  </div>
+    <div class="relay-checks" id="relay-checks"></div>
+    <div id="relay-guidance"></div>
+    <div class="relay-controls">
+      <label for="relay-mode">运行模式</label>
+      <select id="relay-mode" class="relay-select">
+        <option value="auto">自动推荐</option>
+        <option value="python">本机 Python 模式</option>
+        <option value="uvx">uvx 免配模式</option>
+      </select>
+      <button class="btn primary" id="btn-relay-install" type="button">一键安装插件</button>
+      <button class="btn" id="btn-relay-open-plugin" type="button">打开插件目录</button>
+      <button class="btn" id="btn-relay-open-data" type="button">打开配置/余额目录</button>
+      <button class="btn danger" id="btn-relay-uninstall" type="button" disabled>卸载插件</button>
+      <button class="btn sm" id="btn-copy-relay-url" type="button">复制仓库链接</button>
+    </div>
+    <div class="relay-notice">提示：安装/更新或卸载后，请在 Antigravity 插件页刷新，或重启 Antigravity 客户端使改动生效（更新时会自动保留你的个性化 mcp_config.json 与 ~/.local-cli-bridge 余额数据）。</div>
+  </section>
 
   <section class="card log-card">
     <div class="log-head">
@@ -477,6 +581,8 @@
   let nextId = 1;
   let busy = false;
   let agentsPreviewCache = '';
+  let relayInstalled = false;
+  let relayModeTouched = false;
 
   const el = (id) => document.getElementById(id);
   const logBody = el('log-body');
@@ -514,10 +620,14 @@
     el('busy-hint').textContent = flag ? (label || '处理中，请稍候...') : '就绪';
     for (const id of [
       'btn-browse', 'btn-refresh', 'btn-full', 'btn-enhancer',
-      'btn-rules-install', 'btn-rules-restore', 'btn-restore', 'btn-modal-install'
+      'btn-rules-install', 'btn-rules-restore', 'btn-restore', 'btn-modal-install',
+      'btn-relay-install', 'btn-relay-uninstall', 'relay-mode'
     ]) {
       const node = el(id);
       if (node) node.disabled = flag;
+    }
+    if (!flag) {
+      el('btn-relay-uninstall').disabled = !relayInstalled;
     }
   }
 
@@ -610,6 +720,94 @@
     } else {
       rulesDesc.textContent = '目标路径: ' + rules.targetPath + '（更新时自动生成 .bak 备份）';
     }
+
+    renderRelay(data.relay);
+  }
+
+  function renderRelay(relay) {
+    if (!relay) return;
+    relayInstalled = !!relay.installed;
+
+    const statusBadge = el('relay-status-badge');
+    statusBadge.className = 'badge ' + (relay.installed ? 'ok' : 'neutral');
+    statusBadge.textContent = relay.installed
+      ? (relay.installedVersion ? ('已安装 v' + relay.installedVersion) : '已安装')
+      : '未安装';
+
+    const modeBadge = el('relay-mode-badge');
+    if (relay.currentMode === 'python') {
+      modeBadge.textContent = '本机 Python';
+      modeBadge.style.display = '';
+    } else if (relay.currentMode === 'uvx') {
+      modeBadge.textContent = 'uvx 免配';
+      modeBadge.style.display = '';
+    } else {
+      modeBadge.textContent = '';
+      modeBadge.style.display = 'none';
+    }
+
+    el('relay-path-desc').textContent = relay.pluginDir || '';
+    el('relay-path-desc').title = relay.pluginDir || '';
+
+    const checksBox = el('relay-checks');
+    checksBox.innerHTML = '';
+    const checkClsMap = { ok: 'ok', warn: 'warn', missing: 'err' };
+    for (const c of (Array.isArray(relay.checks) ? relay.checks : [])) {
+      const b = makeBadge(c.name || '', checkClsMap[c.status] || 'neutral');
+      if (c.detail) b.title = c.detail;
+      checksBox.appendChild(b);
+    }
+    checksBox.appendChild(relay.hasUserData
+      ? makeBadge('已检测到余额/配置（更新不覆盖）', 'ok')
+      : makeBadge('无历史余额数据', 'neutral'));
+
+    const guidanceBox = el('relay-guidance');
+    guidanceBox.innerHTML = '';
+    const guidanceList = Array.isArray(relay.guidance) ? relay.guidance : [];
+    if (guidanceList.length > 0) {
+      const panel = document.createElement('div');
+      panel.className = 'relay-guidance warn-panel';
+      const ul = document.createElement('ul');
+      for (const item of guidanceList) {
+        const li = document.createElement('li');
+        li.textContent = item;
+        ul.appendChild(li);
+      }
+      panel.appendChild(ul);
+      const copyUvBtn = document.createElement('button');
+      copyUvBtn.type = 'button';
+      copyUvBtn.className = 'btn sm';
+      copyUvBtn.id = 'btn-copy-uv-cmd';
+      copyUvBtn.textContent = '复制 uv 安装命令';
+      copyUvBtn.addEventListener('click', copyUvInstallCmd);
+      panel.appendChild(copyUvBtn);
+      guidanceBox.appendChild(panel);
+    } else if (relay.preflightOk === true) {
+      const okPanel = document.createElement('div');
+      okPanel.className = 'relay-guidance ok-panel';
+      okPanel.textContent = '前置环境已就绪，可直接一键安装或在线更新';
+      guidanceBox.appendChild(okPanel);
+    }
+
+    if (!relayModeTouched) {
+      const modeSel = el('relay-mode');
+      const nextMode = relay.currentMode || relay.recommendedMode || 'auto';
+      if (Array.from(modeSel.options).some(o => o.value === nextMode)) {
+        modeSel.value = nextMode;
+      }
+    }
+    el('btn-relay-install').textContent = relay.installed ? '在线更新插件' : '一键安装插件';
+    el('btn-relay-uninstall').disabled = busy || !relayInstalled;
+  }
+
+  async function copyUvInstallCmd() {
+    const cmd = 'powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"';
+    try {
+      await navigator.clipboard.writeText(cmd);
+      appendLog('info', '已复制 uv 安装命令到剪贴板。');
+    } catch (_) {
+      appendLog('warn', '复制失败，请手动运行：' + cmd);
+    }
   }
 
   async function refreshStatus(quiet = false) {
@@ -681,14 +879,19 @@
       appendLog('warn', '复制失败，请手动访问：' + url);
     }
   });
-  el('btn-copy-relay-cmd').addEventListener('click', async () => {
-    const cmd = 'git clone https://github.com/HHH-SABER/mcp-cli-relay.git && cd mcp-cli-relay && pip install -e . && .\\scripts\\install-plugin.ps1';
-    try {
-      await navigator.clipboard.writeText(cmd);
-      appendLog('info', '已复制 mcp-cli-relay 一键安装命令到剪贴板。');
-    } catch (_) {
-      appendLog('warn', '复制失败，请在终端运行：' + cmd);
-    }
+  el('relay-mode').addEventListener('change', () => { relayModeTouched = true; });
+  el('btn-relay-install').addEventListener('click', () => {
+    runAction('正在安装/更新 mcp-cli-relay...', 'install_relay', { relayMode: el('relay-mode').value });
+  });
+  el('btn-relay-open-plugin').addEventListener('click', () => {
+    callIpc('open_relay_dir', { targetKind: 'plugin' }).catch(e => appendLog('error', e.message));
+  });
+  el('btn-relay-open-data').addEventListener('click', () => {
+    callIpc('open_relay_dir', { targetKind: 'data' }).catch(e => appendLog('error', e.message));
+  });
+  el('btn-relay-uninstall').addEventListener('click', () => {
+    if (!window.confirm('确定要卸载 mcp-cli-relay 插件吗？\n（~/.local-cli-bridge 中的个人配置与余额记录会完整保留）')) return;
+    runAction('正在卸载 mcp-cli-relay...', 'uninstall_relay');
   });
   el('btn-copy-log').addEventListener('click', async () => {
     const txt = Array.from(logBody.querySelectorAll('.log-line')).map(n => n.textContent).join('\n');

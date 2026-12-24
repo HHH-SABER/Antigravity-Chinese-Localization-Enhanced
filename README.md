@@ -28,6 +28,9 @@
 5. **内置中文协作规则模板（`rules/AGENTS.md`）**
    - 内置面向 Antigravity 的全局协作与进度汇报规则模板（简体中文、第一人称队友口吻、每轮工具调用同步汇报、分阶段聚焦重点、大任务切片推进），并附带**按场景触发的资深顾问协作人设**（新需求/复杂/有风险时主动做合理性判断、遗漏补充、风险提示、大白话术语解释与渐进式提问确认，简单小事不硬凑模板）；
    - 双击 **`一键安装协作规则(AGENTS.md).bat`**（或执行 `npm run rules:install`）即可写入 `~/.gemini/config/AGENTS.md`，写入前如发现已有不同规则会自动生成带时间戳的 `.bak` 备份（可用 `npm run rules:restore` 一键还原）。
+6. **内置 `mcp-cli-relay` 轻量插件管理器（工具箱 v2.43.3+）**
+   - 工具箱内直接集成姊妹插件 `mcp-cli-relay`（`v0.8.2`）管理卡片：自动体检本机 `Python 3.10+` / `uvx` / `Git` 环境、给出清晰安装指引与一键复制命令、支持**自动推荐 / 本机 Python / `uvx` 免配**三种模式一键安装、在线更新与卸载；
+   - 更新或切换模式时自动保护个性化 `mcp_config.json`（切换模式前自动备份 `.bak` 并保留全部 `env` 字段），绝不触碰 `~/.local-cli-bridge/` 余额与配置数据，并醒目提示在插件页刷新或重启 Antigravity 生效。
 
 ---
 
@@ -39,9 +42,9 @@
 
 ### Windows 一键安装
 
-**方式 A：单文件桌面 GUI 工具箱（推荐，无需 Node.js，仅 ~1.1 MB）**
-1. 前往 [Releases](https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced/releases) 下载 **`Antigravity-Toolbox-v2.43.2-win-x64.exe`**；
-2. 双击直接运行，无需安装，界面内支持一键**全量汉化+增强**、**仅装增强插件**、**安装/还原 `AGENTS.md`** 及**安全还原英文原版**。
+**方式 A：单文件桌面 GUI 工具箱（推荐，无需 Node.js，仅 ~1.2 MB）**
+1. 前往 [Releases](https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced/releases) 下载 **`Antigravity-Toolbox-v2.43.3-win-x64.exe`**；
+2. 双击直接运行，无需安装，界面内支持一键**全量汉化+增强**、**仅装增强插件**、**安装/还原 `AGENTS.md`**、**管理 `mcp-cli-relay` 插件（含前置体检与配置保护）**及**安全还原英文原版**。
 > 本地自行从源码编译工具箱（需 Rust toolchain + Node.js）：运行 `npm run build:gui`。
 
 **方式 B：开源脚本本地注入（需 Node.js >= 18.18.0）**
