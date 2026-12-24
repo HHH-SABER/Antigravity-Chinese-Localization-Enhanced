@@ -26,7 +26,7 @@
    - 使用安全纯 DOM Markdown 渲染（零 `innerHTML`），完整保留代码块、行内代码、路径、符号名与列表，并可随时点击 **`原文` / `译文`** 秒切；
    - 支持在 ✨ 设置面板勾选 **「自动翻译展开的思考过程」**，展开完成的英文思考链将自动静默翻译并缓存（中文内容自动跳过）。
 5. **内置中文协作规则模板（`rules/AGENTS.md`）**
-   - 内置面向 Antigravity 的全局协作与进度汇报规则模板（简体中文、第一人称队友口吻、每轮工具调用同步汇报、分阶段聚焦重点、大任务切片推进）；
+   - 内置面向 Antigravity 的全局协作与进度汇报规则模板（简体中文、第一人称队友口吻、每轮工具调用同步汇报、分阶段聚焦重点、大任务切片推进），并附带**按场景触发的资深顾问协作人设**（新需求/复杂/有风险时主动做合理性判断、遗漏补充、风险提示、大白话术语解释与渐进式提问确认，简单小事不硬凑模板）；
    - 双击 **`一键安装协作规则(AGENTS.md).bat`**（或执行 `npm run rules:install`）即可写入 `~/.gemini/config/AGENTS.md`，写入前如发现已有不同规则会自动生成带时间戳的 `.bak` 备份（可用 `npm run rules:restore` 一键还原）。
 
 ---
@@ -40,7 +40,7 @@
 ### Windows 一键安装
 
 **方式 A：单文件桌面 GUI 工具箱（推荐，无需 Node.js，仅 ~1.1 MB）**
-1. 前往 [Releases](https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced/releases) 下载 **`Antigravity-Toolbox-v2.43.1-win-x64.exe`**；
+1. 前往 [Releases](https://github.com/HHH-SABER/Antigravity-Chinese-Localization-Enhanced/releases) 下载 **`Antigravity-Toolbox-v2.43.2-win-x64.exe`**；
 2. 双击直接运行，无需安装，界面内支持一键**全量汉化+增强**、**仅装增强插件**、**安装/还原 `AGENTS.md`** 及**安全还原英文原版**。
 > 本地自行从源码编译工具箱（需 Rust toolchain + Node.js）：运行 `npm run build:gui`。
 
